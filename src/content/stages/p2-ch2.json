@@ -1,0 +1,73 @@
+{
+  "chapter": "p2-ch2",
+  "type": "figure",
+  "id": "head-and-shoulders",
+  "title": "Head and shoulders top",
+  "figure": "2.8",
+  "afterFigure": "2.8",
+  "steps": [
+    {
+      "n": 1,
+      "label": "Left shoulder",
+      "text": "Mark the left shoulder, the head, and the right shoulder.",
+      "frame": {
+        "points": 2,
+        "markers": [
+          "1"
+        ],
+        "level": false
+      },
+      "marker": "1"
+    },
+    {
+      "n": 2,
+      "label": "Head",
+      "frame": {
+        "points": 4,
+        "markers": [
+          "3"
+        ],
+        "level": false
+      },
+      "marker": "2"
+    },
+    {
+      "n": 3,
+      "label": "Right shoulder",
+      "frame": {
+        "points": 6,
+        "markers": [
+          "5"
+        ],
+        "level": false
+      },
+      "marker": "3"
+    },
+    {
+      "n": 4,
+      "label": "Neckline",
+      "text": "Draw the neckline through the two troughs.",
+      "frame": {
+        "points": 6,
+        "markers": [
+          "2",
+          "4"
+        ],
+        "level": true
+      },
+      "marker": "4"
+    },
+    {
+      "n": 5,
+      "label": "Break: close below neckline",
+      "text": "Wait for a close below it.",
+      "frame": {
+        "points": 9,
+        "markers": [],
+        "level": true
+      },
+      "note": "Count a breakout only when a candle closes outside the line. A wick alone is not a breakout.",
+      "marker": "5"
+    }
+  ]
+}

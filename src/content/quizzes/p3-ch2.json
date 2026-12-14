@@ -1,0 +1,45 @@
+{
+  "chapter": "p3-ch2",
+  "questions": [
+    {
+      "q": "What do you multiply by all coins in circulation to get market cap?",
+      "options": [
+        "the last traded price",
+        "the real bids",
+        "the order book"
+      ],
+      "answer": 0,
+      "quote": "Market cap is the last traded price times all coins in circulation."
+    },
+    {
+      "q": "What does order book depth measure near the current price?",
+      "options": [
+        "all coins in circulation",
+        "the dollar value of resting buy and sell orders",
+        "The real size of a cascade"
+      ],
+      "answer": 1,
+      "quote": "Order book depth is the dollar value of resting buy and sell orders near the current price."
+    },
+    {
+      "q": "What does a market order take first in the forced sell example?",
+      "options": [
+        "all coins in circulation",
+        "the next group of liquidations",
+        "the best bids"
+      ],
+      "answer": 2,
+      "quote": "A market order takes the best bids first and keeps going until the order is full."
+    },
+    {
+      "q": "What can stop the loop in the cascade diagram?",
+      "options": [
+        "pockets end or real buyers arrive",
+        "Thin bids run out",
+        "Next pocket triggers"
+      ],
+      "answer": 0,
+      "quote": "The loop stops when pockets end or real buyers arrive."
+    }
+  ]
+}

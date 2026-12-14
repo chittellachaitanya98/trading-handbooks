@@ -1,0 +1,87 @@
+{
+ "key": "pb",
+ "order": 4,
+ "roman": "IV",
+ "title": "SriRam's Trading Playbook",
+ "source": "/workspace/trading-playbook/playbook.html",
+ "chapters": [
+  {
+   "id": "pb-ch1",
+   "n": 1,
+   "title": "Golden rules",
+   "file": "chapters/01-golden-rules.html"
+  },
+  {
+   "id": "pb-ch2",
+   "n": 2,
+   "title": "Risk versus reward",
+   "file": "chapters/02-risk-versus-reward.html"
+  },
+  {
+   "id": "pb-ch3",
+   "n": 3,
+   "title": "Prop firm risk",
+   "file": "chapters/03-prop-firm-risk.html"
+  },
+  {
+   "id": "pb-ch4",
+   "n": 4,
+   "title": "Position building",
+   "file": "chapters/04-position-building.html"
+  },
+  {
+   "id": "pb-ch5",
+   "n": 5,
+   "title": "Selling and take-profit",
+   "file": "chapters/05-selling-and-take-profit.html"
+  },
+  {
+   "id": "pb-ch6",
+   "n": 6,
+   "title": "Plan your trade",
+   "file": "chapters/06-plan-your-trade.html"
+  },
+  {
+   "id": "pb-ch7",
+   "n": 7,
+   "title": "Degen accounts",
+   "file": "chapters/07-degen-accounts.html"
+  },
+  {
+   "id": "pb-ch8",
+   "n": 8,
+   "title": "Price, CVD, and OI",
+   "file": "chapters/08-price-cvd-oi.html"
+  },
+  {
+   "id": "pb-ch9",
+   "n": 9,
+   "title": "Missing rules",
+   "file": "chapters/09-missing-rules.html"
+  },
+  {
+   "id": "pb-ch10",
+   "n": 10,
+   "title": "Pre-trade checklist",
+   "file": "chapters/10-pre-trade-checklist.html"
+  },
+  {
+   "id": "pb-ch11",
+   "n": 11,
+   "title": "Scorecard",
+   "file": "chapters/11-scorecard.html"
+  },
+  {
+   "id": "pb-ch12",
+   "n": 12,
+   "title": "Conditions, strengths, and gaps",
+   "file": "chapters/12-conditions-strengths-gaps.html"
+  },
+  {
+   "id": "pb-ch13",
+   "n": 13,
+   "title": "Sources",
+   "file": "chapters/13-sources.html"
+  }
+ ]
+}

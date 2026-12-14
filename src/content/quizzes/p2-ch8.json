@@ -1,0 +1,43 @@
+{
+  "chapter": "p2-ch8",
+  "questions": [
+    {
+      "q": "What does R mean?",
+      "options": [
+        "the price you get",
+        "an average win",
+        "your planned risk in dollars"
+      ],
+      "answer": 2,
+      "quote": "R is your planned risk in dollars."
+    },
+    {
+      "q": "What is the expectancy in the example?",
+      "options": [
+        "0.2R",
+        "2R",
+        "1R"
+      ],
+      "answer": 0,
+      "quote": "Expectancy = 0.4 x 2 - 0.6 x 1 = 0.2R."
+    },
+    {
+      "q": "What is slippage?",
+      "options": [
+        "the gap between the price you expect and the price you get",
+        "your planned risk in dollars"
+      ],
+      "answer": 0,
+      "quote": "Slippage is the gap between the price you expect and the price you get."
+    },
+    {
+      "q": "How many units does the example use for a stop distance of 2.50 dollars?",
+      "options": [
+        "100",
+        "40"
+      ],
+      "answer": 1,
+      "quote": "If the stop distance is 2.50 dollars, buy 40 units."
+    }
+  ]
+}

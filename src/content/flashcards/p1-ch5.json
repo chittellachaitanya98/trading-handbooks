@@ -1,0 +1,36 @@
+{
+  "chapter": "p1-ch5",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "MACD",
+      "question": "What does MACD compare?",
+      "diagram": "none",
+      "statement": "MACD (Moving Average Convergence Divergence) is a momentum indicator that subtracts a 26-period exponential moving average from a 12-period one, so it shows whether the short-term trend is pulling away from, or falling back toward, the longer-term trend.",
+      "footer": "Book I · 04 · MACD: the trend and momentum engine",
+      "takeaway": {
+        "number": "+3.5",
+        "story": [
+          "MACD line = fast - slow",
+          "181.9 - 178.4 = +3.5"
+        ]
+      }
+    },
+    {
+      "strip": [
+        "02",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Histogram",
+      "question": "What can you see before the lines cross?",
+      "diagram": {
+        "figure": "1.7"
+      },
+      "statement": "Shrinking bars warn that momentum is fading before the lines cross.",
+      "footer": "Book I · 04 · MACD: the trend and momentum engine"
+    }
+  ]
+}

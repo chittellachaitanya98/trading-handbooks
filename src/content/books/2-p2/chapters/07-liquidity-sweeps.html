@@ -1,0 +1,79 @@
+---
+{
+ "id": "p2-ch7",
+ "book": "p2",
+ "n": 7,
+ "slug": "liquidity-sweeps",
+ "title": "06 Liquidity sweeps and smart stop-loss placement",
+ "source": "/workspace/trading-fix/p2.txt",
+ "section": "06-liquidity-sweeps-and-smart-stop-loss-placement"
+}
+---
+<p>Definition. A liquidity sweep, also called a stop hunt, is a quick move through an obvious price level that triggers clustered stop orders, then price returns back across the level.</p>
+<h3>Why stops get hit before a reversal</h3>
+<ol class="sequence"><li><span>1.</span><span>Many traders put stops just below an obvious swing low, equal lows, or a round number.</span></li>
+<li><span>2.</span><span>A stop order becomes a market sell order when price touches it. Many stops in one place form a pool of liquidity.</span></li>
+<li><span>3.</span><span>A large buyer needs many sellers to fill a big order. A rush of buying early would push price up and raise the cost.</span></li>
+<li><span>4.</span><span>So price can dip into the pool. The stops fire and give the buyer sellers. The buyer fills, and price can snap back up.</span></li>
+</ol>
+<p>Some videos say that most stops get hit right before a reversal. No source proves that number, so this page does not claim it. A sweep is easy to see after it happens and hard to prove in the moment. Treat it as a risk to plan for.</p>
+<figure class="plate" data-fig="2.13" data-layout="comparison"><div class="plate-art"><svg aria-label="Liquidity sweep and reclaim in four steps next to a real breakdown" role="img" viewBox="0 0 900 450"><text fill="#141414" font-size="16" font-weight="600" text-anchor="start" x="10" y="22">Sweep and reclaim</text><line stroke="#14141466" stroke-dasharray="7 5" stroke-width="1.5" x1="10" x2="440" y1="200" y2="200"></line><text fill="#14141466" font-size="12" font-weight="400" text-anchor="end" x="440" y="219">Support</text><g><line stroke="#FF263C" stroke-dasharray="10 6" stroke-width="2" x1="90" x2="150" y1="214" y2="214"></line><line stroke="#FF263C" stroke-dasharray="10 6" stroke-width="2" x1="90" x2="150" y1="224" y2="224"></line><line stroke="#FF263C" stroke-dasharray="10 6" stroke-width="2" x1="90" x2="150" y1="234" y2="234"></line></g><text fill="#FF263C" font-size="12" font-weight="400" text-anchor="start" x="10" y="238">Stop orders</text><g><g><line stroke="#FF263C" stroke-width="1.5" x1="30" x2="30" y1="125" y2="168"></line><rect fill="#FF263C" fill-opacity="0.8" height="30" stroke="#FF263C" width="14" x="23" y="130"></rect></g><g><line stroke="#1084FE" stroke-width="1.5" x1="56" x2="56" y1="144" y2="166"></line><rect fill="#1084FE" fill-opacity="0.8" height="10" stroke="#1084FE" width="14" x="49" y="150"></rect></g><g><line stroke="#FF263C" stroke-width="1.5" x1="82" x2="82" y1="146" y2="198"></line><rect fill="#FF263C" fill-opacity="0.8" height="28" stroke="#FF263C" width="14" x="75" y="150"></rect></g><g><line stroke="#1084FE" stroke-width="1.5" x1="108" x2="108" y1="160" y2="184"></line><rect fill="#1084FE" fill-opacity="0.8" height="13" stroke="#1084FE" width="14" x="101" y="165"></rect></g><g><line stroke="#FF263C" stroke-width="1.5" x1="134" x2="134" y1="160" y2="200"></line><rect fill="#FF263C" fill-opacity="0.8" height="25" stroke="#FF263C" width="14" x="127" y="165"></rect></g></g><g><g><line stroke="#FF263C" stroke-width="1.5" x1="170" x2="170" y1="184" y2="285"></line><rect fill="#FF263C" fill-opacity="0.8" height="22" stroke="#FF263C" width="14" x="163" y="190"></rect></g><g><line stroke="#1084FE" stroke-width="1.5" x1="200" x2="200" y1="166" y2="218"></line><rect fill="#1084FE" fill-opacity="0.8" height="40" stroke="#1084FE" width="14" x="193" y="172"></rect></g><g><line stroke="#1084FE" stroke-width="1.5" x1="230" x2="230" y1="144" y2="176"></line><rect fill="#1084FE" fill-opacity="0.8" height="22" stroke="#1084FE" width="14" x="223" y="150"></rect></g><g><line stroke="#1084FE" stroke-width="1.5" x1="260" x2="260" y1="116" y2="154"></line><rect fill="#1084FE" fill-opacity="0.8" height="28" stroke="#1084FE" width="14" x="253" y="122"></rect></g><g><line stroke="#1084FE" stroke-width="1.5" x1="290" x2="290" y1="90" y2="126"></line><rect fill="#1084FE" fill-opacity="0.8" height="26" stroke="#1084FE" width="14" x="283" y="96"></rect></g><g><line stroke="#1084FE" stroke-width="1.5" x1="320" x2="320" y1="66" y2="100"></line><rect fill="#1084FE" fill-opacity="0.8" height="24" stroke="#1084FE" width="14" x="313" y="72"></rect></g><g><line stroke="#1084FE" stroke-width="1.5" x1="350" x2="350" y1="46" y2="76"></line><rect fill="#1084FE" fill-opacity="0.8" height="20" stroke="#1084FE" width="14" x="343" y="52"></rect></g></g><g><circle cx="60" cy="262" fill="#fcfcfc" r="11" stroke="#1084FE" stroke-width="1.5"></circle><text fill="#1084FE" font-size="13" font-weight="600" text-anchor="middle" x="60" y="266.5">1</text></g><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="76" y="266">Stops cluster</text><g><circle cx="205" cy="305" fill="#fcfcfc" r="11" stroke="#1084FE" stroke-width="1.5"></circle><text fill="#1084FE" font-size="13" font-weight="600" text-anchor="middle" x="205" y="309.5">2</text></g><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="221" y="309">Sweep fires the stops</text><g><circle cx="200" cy="146" fill="#fcfcfc" r="11" stroke="#1084FE" stroke-width="1.5"></circle><text fill="#1084FE" font-size="13" font-weight="600" text-anchor="middle" x="200" y="150.5">3</text></g><text fill="#141414" font-size="13" font-weight="400" text-anchor="end" x="186" y="150">Reclaim</text><g><circle cx="322" cy="30" fill="#fcfcfc" r="11" stroke="#1084FE" stroke-width="1.5"></circle><text fill="#1084FE" font-size="13" font-weight="600" text-anchor="middle" x="322" y="34.5">4</text></g><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="338" y="34">Reversal rally</text><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="10" y="368">1 Obvious support. Stop orders cluster below it.</text><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="10" y="388">2 A wick sweeps below support. The stops fire.</text><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="10" y="408">3 A candle closes back above support.</text><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="10" y="428">4 Buyers push price up in a reversal rally.</text><text fill="#141414" font-size="16" font-weight="600" text-anchor="start" x="470" y="22">Real breakdown</text><line stroke="#14141466" stroke-dasharray="7 5" stroke-width="1.5" x1="470" x2="890" y1="200" y2="200"></line><text fill="#14141466" font-size="12" font-weight="400" text-anchor="end" x="890" y="192">Support</text><g><line stroke="#FF263C" stroke-dasharray="10 6" stroke-width="2" x1="550" x2="610" y1="214" y2="214"></line><line stroke="#FF263C" stroke-dasharray="10 6" stroke-width="2" x1="550" x2="610" y1="224" y2="224"></line><line stroke="#FF263C" stroke-dasharray="10 6" stroke-width="2" x1="550" x2="610" y1="234" y2="234"></line></g><g><g><line stroke="#FF263C" stroke-width="1.5" x1="490" x2="490" y1="125" y2="168"></line><rect fill="#FF263C" fill-opacity="0.8" height="30" stroke="#FF263C" width="14" x="483" y="130"></rect></g><g><line stroke="#1084FE" stroke-width="1.5" x1="516" x2="516" y1="144" y2="166"></line><rect fill="#1084FE" fill-opacity="0.8" height="10" stroke="#1084FE" width="14" x="509" y="150"></rect></g><g><line stroke="#FF263C" stroke-width="1.5" x1="542" x2="542" y1="146" y2="198"></line><rect fill="#FF263C" fill-opacity="0.8" height="28" stroke="#FF263C" width="14" x="535" y="150"></rect></g><g><line stroke="#1084FE" stroke-width="1.5" x1="568" x2="568" y1="160" y2="184"></line><rect fill="#1084FE" fill-opacity="0.8" height="13" stroke="#1084FE" width="14" x="561" y="165"></rect></g><g><line stroke="#FF263C" stroke-width="1.5" x1="594" x2="594" y1="160" y2="200"></line><rect fill="#FF263C" fill-opacity="0.8" height="25" stroke="#FF263C" width="14" x="587" y="165"></rect></g></g><g><g><line stroke="#FF263C" stroke-width="1.5" x1="640" x2="640" y1="184" y2="268"></line><rect fill="#FF263C" fill-opacity="0.8" height="72" stroke="#FF263C" width="14" x="633" y="190"></rect></g><g><line stroke="#1084FE" stroke-width="1.5" x1="672" x2="672" y1="238" y2="266"></line><rect fill="#1084FE" fill-opacity="0.8" height="18" stroke="#1084FE" width="14" x="665" y="244"></rect></g><g><line stroke="#FF263C" stroke-width="1.5" x1="704" x2="704" y1="240" y2="256"></line><rect fill="#FF263C" fill-opacity="0.8" height="8" stroke="#FF263C" width="14" x="697" y="244"></rect></g><g><line stroke="#FF263C" stroke-width="1.5" x1="736" x2="736" y1="248" y2="290"></line><rect fill="#FF263C" fill-opacity="0.8" height="32" stroke="#FF263C" width="14" x="729" y="252"></rect></g><g><line stroke="#FF263C" stroke-width="1.5" x1="768" x2="768" y1="280" y2="305"></line><rect fill="#FF263C" fill-opacity="0.8" height="16" stroke="#FF263C" width="14" x="761" y="284"></rect></g></g><g><circle cx="640" cy="168" fill="#fcfcfc" r="11" stroke="#1084FE" stroke-width="1.5"></circle><text fill="#1084FE" font-size="13" font-weight="600" text-anchor="middle" x="640" y="172.5">A</text></g><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="656" y="172">Full body closes below</text><g><circle cx="704" cy="224" fill="#fcfcfc" r="11" stroke="#1084FE" stroke-width="1.5"></circle><text fill="#1084FE" font-size="13" font-weight="600" text-anchor="middle" x="704" y="228.5">B</text></g><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="720" y="228">Weak bounce</text><g><circle cx="800" cy="262" fill="#fcfcfc" r="11" stroke="#1084FE" stroke-width="1.5"></circle><text fill="#1084FE" font-size="13" font-weight="600" text-anchor="middle" x="800" y="266.5">C</text></g><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="816" y="266">No reclaim</text><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="470" y="368">A A full candle body closes below support.</text><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="470" y="388">B The bounce is weak.</text><text fill="#141414" font-size="13" font-weight="400" text-anchor="start" x="470" y="408">C Price never reclaims support. Sellers lead.</text></svg></div><figcaption><span class="fig-no">Fig. 2.13</span> Liquidity sweep and reclaim in four steps next to a real breakdown</figcaption></figure>
+<h3>How to place a stop so a sweep does not take you out</h3>
+<ol class="sequence"><li><span>1</span><h3>Use structural invalidation</h3>
+<p>Place the stop beyond the price where your idea is truly wrong. Do not place it at the wick tip or at a round number.</p>
+</li>
+<li><span>2</span><h3>Add a volatility buffer</h3>
+<p>ATR is the average size of a candle over a set period. Put the stop 1x to 1.5x ATR beyond the support or resistance zone.</p>
+</li>
+<li><span>3</span><h3>Wait for the sweep</h3>
+<p>Enter after the grab and after a candle reclaims the level. Then use the sweep low as a tighter invalidation.</p>
+</li>
+<li><span>4</span><h3>Shrink the size, not the stop</h3>
+<p>Keep account risk at 0.5% to 1%. When the stop is wider, buy fewer shares or contracts.</p>
+</li>
+<li><span>5</span><h3>Never widen a stop after entry</h3>
+<p>You may move a stop to cut risk. You must not move it away from price.</p>
+</li>
+</ol>
+<h3>Where sweeps are common</h3>
+<h3>Crypto</h3>
+<p>The market runs 24 hours. Thin weekend books and funding times can draw fast sweeps in BTC and ETH.</p>
+<h3>NASDAQ and SPY</h3>
+<p>The New York open at 9:30 AM ET often gives fast moves in both directions. Wait for the first range.</p>
+<h3>NIFTY 50</h3>
+<p>Expiry day can bring sharp spikes through round strikes and then a return.</p>
+<h3>3 step stop-loss decision rule</h3>
+<ol class="sequence"><li><span>1</span><h3>Set the loss first</h3>
+<p>Max loss = account size x 1%. For a 10,000 dollar account, the max loss is 100 dollars. Decide this before you look at the chart.</p>
+</li>
+<li><span>2</span><h3>Put the stop where the idea is wrong, then size</h3>
+<p>Place the stop at structural invalidation plus the ATR buffer. Then use position size = 100 dollars / stop distance. A wide stop gives a small size.</p>
+</li>
+<li><span>3</span><h3>Run the 2:1 gate</h3>
+<p>Find the next obstacle. Reward must be at least 2 times the stop distance. If it is, take the trade. If it is not, skip the trade.</p>
+</li>
+</ol>
+<table class="matrix cols-3" data-compare-columns><thead><tr><th scope="col">Illustrative example</th><th scope="col">Tight stop</th><th scope="col">Structural stop</th></tr></thead><tbody><tr><th scope="row" data-label="Illustrative example">Entry price</th><td data-label="Tight stop">$50.00</td><td data-label="Structural stop">$50.00</td></tr>
+<tr><th scope="row" data-label="Illustrative example">Stop price</th><td data-label="Tight stop">$49.00</td><td data-label="Structural stop">$47.50</td></tr>
+<tr><th scope="row" data-label="Illustrative example">Stop distance</th><td data-label="Tight stop">$1.00</td><td data-label="Structural stop">$2.50</td></tr>
+<tr><th scope="row" data-label="Illustrative example">Shares: $100 / distance</th><td data-label="Tight stop">100</td><td data-label="Structural stop">40</td></tr>
+<tr><th scope="row" data-label="Illustrative example">Position value</th><td data-label="Tight stop">$5,000</td><td data-label="Structural stop">$2,000</td></tr>
+<tr><th scope="row" data-label="Illustrative example">Dollar risk if stopped</th><td data-label="Tight stop">$100</td><td data-label="Structural stop">$100</td></tr>
+<tr><th scope="row" data-label="Illustrative example">Where the stop sits</th><td data-label="Tight stop">Inside the sweep zone</td><td data-label="Structural stop">Beyond invalidation</td></tr>
+<tr><th scope="row" data-label="Illustrative example">Lowest target for 2:1</th><td data-label="Tight stop">$52.00</td><td data-label="Structural stop">$55.00</td></tr>
+<tr><th scope="row" data-label="Illustrative example">Reward at that target</th><td data-label="Tight stop">$200</td><td data-label="Structural stop">$200</td></tr></tbody></table>
+<aside class="remember"><h3>Take or skip</h3>
+<p>Say the next resistance is at $54.00. The reward is $4.00 a share. That is 1.6 times the $2.50 stop distance. The gate needs 2. Skip the trade. If resistance is at $56.00, the reward is $6.00 a share. That is 2.4 times the stop distance. Take the trade. If a 100 dollar loss feels too large, cut the shares. Do not cut the stop.</p>
+</aside>
+<p>You decide the loss before you enter. The market then decides only whether you win. This removes the guess about whether to risk the trade.</p>
+<div class="proscons"><section class="pc pc-use"><h3>Where it helps</h3>
+<ul><li><span>Use the sweep and reclaim as an entry with a clear stop at the sweep low.</span></li>
+<li><span>Use wider structural stops with smaller size to stay in the trade during noise.</span></li>
+<li><span>Use the 3 step rule to take a trade or to skip it, without guessing.</span></li>
+</ul>
+</section><section class="pc pc-risk"><h3>Trade-off and pitfalls</h3>
+<ul><li><span>A move below support can be a real breakdown. Wait for the candle close to tell them apart.</span></li>
+<li><span>A wide stop makes the reward target farther away. Many setups then fail the 2:1 gate. That is correct.</span></li>
+<li><span>Waiting for the reclaim can mean you miss the move.</span></li>
+</ul>
+</section></div>

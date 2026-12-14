@@ -1,0 +1,54 @@
+{
+  "chapter": "p2-ch7",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book II"
+      ],
+      "title": "Stop hunt",
+      "question": "What happens after price triggers the stops?",
+      "diagram": {
+        "figure": "2.13"
+      },
+      "statement": "A liquidity sweep, also called a stop hunt, is a quick move through an obvious price level that triggers clustered stop orders, then price returns back across the level.",
+      "footer": "Book II · 06 Liquidity sweeps and smart stop-loss placement"
+    },
+    {
+      "strip": [
+        "02",
+        "Book II"
+      ],
+      "title": "Wider stop",
+      "question": "How do you keep the dollar risk the same?",
+      "diagram": "none",
+      "statement": "When the stop is wider, buy fewer shares or contracts.",
+      "footer": "Book II · 06 Liquidity sweeps and smart stop-loss placement",
+      "takeaway": {
+        "number": "100 dollars",
+        "story": [
+          "For a 10,000 dollar account, the max loss is 100 dollars.",
+          "A wide stop gives a small size."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "03",
+        "Book II"
+      ],
+      "title": "The 2:1 gate",
+      "question": "What reward does the gate require?",
+      "diagram": "none",
+      "statement": "Reward must be at least 2 times the stop distance.",
+      "footer": "Book II · 06 Liquidity sweeps and smart stop-loss placement",
+      "takeaway": {
+        "number": "2.4 times",
+        "story": [
+          "If resistance is at $56.00, the reward is $6.00 a share.",
+          "That is 2.4 times the stop distance."
+        ]
+      }
+    }
+  ]
+}

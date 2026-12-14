@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}} — The Trading Handbooks</title>
+  <meta name="description" content="{{TITLE}} for The Trading Handbooks.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F5F1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1320">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{PREFIX}}assets/css/book.css">
+  <script defer src="{{PREFIX}}vendor/motion.min.js"></script>
+  <script defer src="{{PREFIX}}assets/js/motion.js"></script>
+  <script defer src="{{PREFIX}}assets/js/book.js"></script>
+</head>
+<body class="reference">
+  <a class="skip-link" href="#{{ID}}">Skip to {{TITLE}}</a>
+  <nav aria-label="Handbook navigation">
+    <a class="book-link" href="{{PREFIX}}index.html">The Trading Handbooks</a>{{ACTIONS}}
+  </nav>
+  <main class="contents-page">
+    <h1 id="{{ID}}">{{TITLE}}</h1>
+    <div class="{{ID}} toc">{{BODY}}</div>
+  </main>
+  {{DIALOGS}}
+</body>
+</html>

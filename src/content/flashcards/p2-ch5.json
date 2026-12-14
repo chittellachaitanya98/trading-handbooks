@@ -1,0 +1,54 @@
+{
+  "chapter": "p2-ch5",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book II"
+      ],
+      "title": "Wall",
+      "question": "What is a wall?",
+      "diagram": {
+        "figure": "2.11"
+      },
+      "statement": "A wall is a strike with very large open interest.",
+      "footer": "Book II · 04 Option chain"
+    },
+    {
+      "strip": [
+        "02",
+        "Book II"
+      ],
+      "title": "Put-call ratio",
+      "question": "How do you calculate PCR?",
+      "diagram": "none",
+      "statement": "PCR is total put open interest divided by total call open interest.",
+      "footer": "Book II · 04 Option chain",
+      "takeaway": {
+        "number": "0.94",
+        "story": [
+          "Total call OI 485. Total put OI 455.",
+          "PCR = 455 / 485 = 0.94."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "03",
+        "Book II"
+      ],
+      "title": "Max pain",
+      "question": "Which strike gives option buyers the smallest total payout?",
+      "diagram": "none",
+      "statement": "Max pain is the strike where option buyers as a group would collect the least money at expiry.",
+      "footer": "Book II · 04 Option chain",
+      "takeaway": {
+        "number": "24,500",
+        "story": [
+          "Illustrative NIFTY 50 example.",
+          "MP is the max pain strike: 24,500."
+        ]
+      }
+    }
+  ]
+}

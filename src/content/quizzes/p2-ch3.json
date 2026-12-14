@@ -1,0 +1,45 @@
+{
+  "chapter": "p2-ch3",
+  "questions": [
+    {
+      "q": "Which style closes every position on the same day?",
+      "options": [
+        "Day trading",
+        "Swing trading",
+        "Position trading"
+      ],
+      "answer": 0,
+      "quote": "Day trading is opening and closing every position on the same day."
+    },
+    {
+      "q": "How long can a swing trade last?",
+      "options": [
+        "weeks or months",
+        "days or weeks",
+        "seconds or minutes"
+      ],
+      "answer": 1,
+      "quote": "Swing trading is holding a position for days or weeks to catch one swing inside a larger trend."
+    },
+    {
+      "q": "Which strategy expects price to return to its average?",
+      "options": [
+        "Event trading",
+        "Scalping",
+        "Mean reversion"
+      ],
+      "answer": 2,
+      "quote": "Mean reversion is betting that price will return to its average after it moves too far."
+    },
+    {
+      "q": "What costs increase for short styles?",
+      "options": [
+        "fees and slippage",
+        "Overnight gaps",
+        "Deep pullbacks"
+      ],
+      "answer": 0,
+      "quote": "Short styles pay more fees and slippage."
+    }
+  ]
+}

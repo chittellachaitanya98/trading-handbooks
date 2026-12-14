@@ -1,0 +1,50 @@
+{
+  "chapter": "pb-ch7",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Separate account",
+      "question": "Where do you keep these trades?",
+      "statement": "Keep a separate account for these trades.",
+      "diagram": "none",
+      "footer": "Book IV · Degen accounts"
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "Account size",
+      "question": "How much is at risk in the example?",
+      "statement": "Fix: $75 is 1.5% of a $5,000 account.",
+      "diagram": "none",
+      "footer": "Book IV · Degen accounts",
+      "takeaway": {
+        "number": "$75",
+        "story": [
+          "Risk is 1.5%."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "03",
+        "Book IV"
+      ],
+      "title": "Reward target",
+      "question": "Is the reward known?",
+      "statement": "The reward is unknown, with a 1:5 target.",
+      "diagram": "none",
+      "footer": "Book IV · Degen accounts",
+      "takeaway": {
+        "number": "1:5",
+        "story": [
+          "A 1:5 target gives $375."
+        ]
+      }
+    }
+  ]
+}

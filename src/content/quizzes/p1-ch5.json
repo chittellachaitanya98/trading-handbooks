@@ -1,0 +1,32 @@
+{
+  "chapter": "p1-ch5",
+  "questions": [
+    {
+      "q": "Which average do you subtract from the 12-period average?",
+      "options": [
+        "26-period exponential moving average",
+        "9-period EMA of MACD"
+      ],
+      "answer": 0,
+      "quote": "MACD (Moving Average Convergence Divergence) is a momentum indicator that subtracts a 26-period exponential moving average from a 12-period one, so it shows whether the short-term trend is pulling away from, or falling back toward, the longer-term trend."
+    },
+    {
+      "q": "What do shrinking histogram bars warn you about?",
+      "options": [
+        "momentum is turning up",
+        "momentum is fading"
+      ],
+      "answer": 1,
+      "quote": "Shrinking bars warn that momentum is fading before the lines cross."
+    },
+    {
+      "q": "Which bias does MACD above zero show?",
+      "options": [
+        "uptrend bias",
+        "downtrend bias"
+      ],
+      "answer": 0,
+      "quote": "MACD above zero means the fast average is above the slow one: uptrend bias."
+    }
+  ]
+}

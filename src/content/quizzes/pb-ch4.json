@@ -1,0 +1,45 @@
+{
+  "chapter": "pb-ch4",
+  "questions": [
+    {
+      "q": "How much does each entry risk in the example?",
+      "quote": "An example long uses three entries at 0.3% risk each, with SL1, SL2, and SL3.",
+      "options": [
+        "0.9%",
+        "1%",
+        "0.3%"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What is the total risk for the three entries?",
+      "quote": "Fix: three entries at 0.3% each equal 0.9%.",
+      "options": [
+        "0.3%",
+        "0.9%",
+        "1%"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "After which target do you decide whether to move the stop?",
+      "quote": "After TP1, decide whether to move the stop.",
+      "options": [
+        "TP3",
+        "TP1",
+        "TP2"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Where does the middle path move the stop?",
+      "quote": "The middle path takes a partial at TP1, then moves the stop to a structure level.",
+      "options": [
+        "breakeven",
+        "TP3",
+        "a structure level"
+      ],
+      "answer": 2
+    }
+  ]
+}

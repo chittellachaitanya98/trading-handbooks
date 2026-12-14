@@ -1,0 +1,45 @@
+{
+  "chapter": "p1-ch4",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Role reversal",
+      "question": "What changes when price breaks a level?",
+      "diagram": {
+        "figure": "1.4"
+      },
+      "statement": "An S/R flip happens when price breaks through a level and the old resistance becomes new support (bullish flip), or the old support becomes new resistance (bearish flip).",
+      "footer": "Book I · 03 · The S/R flip (role reversal)",
+      "takeaway": {
+        "number": "64,000",
+        "story": [
+          "RESISTANCE 64,000",
+          "now SUPPORT 64,000"
+        ]
+      }
+    },
+    {
+      "strip": [
+        "02",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "The retest",
+      "question": "Why wait for a retest?",
+      "diagram": {
+        "figure": "1.5"
+      },
+      "statement": "A retest entry gives a tight stop and a clear point where the idea is wrong.",
+      "footer": "Book I · 03 · The S/R flip (role reversal)",
+      "takeaway": {
+        "number": "20,950",
+        "story": [
+          "RETEST: price rallies back to 20,950 and stalls.",
+          "Stop above it (21,300); wrong if it fails."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "chapter": "pb-ch6",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Position size",
+      "question": "What sets the size?",
+      "statement": "Set the size from the stop, with total risk at 1% or less.",
+      "diagram": "none",
+      "footer": "Book IV · Plan your trade"
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "Exit plan",
+      "question": "What must you set before entry?",
+      "statement": "Set the stop, the targets, and a time stop before you enter.",
+      "diagram": "none",
+      "footer": "Book IV · Plan your trade"
+    },
+    {
+      "strip": [
+        "03",
+        "Book IV"
+      ],
+      "title": "Trading bias",
+      "question": "What guides your bias?",
+      "statement": "Trade on price action and expected results.",
+      "diagram": "none",
+      "footer": "Book IV · Plan your trade",
+      "takeaway": {
+        "number": "100%",
+        "story": [
+          "Do not require a 100% win."
+        ]
+      }
+    }
+  ]
+}

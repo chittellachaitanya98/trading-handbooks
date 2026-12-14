@@ -1,0 +1,32 @@
+{
+  "chapter": "p2-ch9",
+  "questions": [
+    {
+      "q": "What does a pattern give you?",
+      "options": [
+        "a promise",
+        "a plan"
+      ],
+      "answer": 1,
+      "quote": "A pattern gives a plan, not a promise."
+    },
+    {
+      "q": "Which gate is part of your edge?",
+      "options": [
+        "2:1",
+        "1%"
+      ],
+      "answer": 0,
+      "quote": "Your edge is a stop at the right place, a small size, and a 2:1 gate."
+    },
+    {
+      "q": "What can confirm a move?",
+      "options": [
+        "the next obstacle",
+        "order flow or the option chain"
+      ],
+      "answer": 1,
+      "quote": "Do order flow or the option chain confirm the move, or does price look like a trap?"
+    }
+  ]
+}

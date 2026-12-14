@@ -1,0 +1,49 @@
+{
+  "chapter": "pb-ch8",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Open interest",
+      "question": "What does OI count?",
+      "statement": "Open interest is the number of open positions in the futures market.",
+      "diagram": "none",
+      "footer": "Book IV · Price, CVD, and OI"
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "Volume delta",
+      "question": "How do you calculate CVD?",
+      "statement": "Cumulative volume delta is market buys minus market sells, added over time.",
+      "diagram": "none",
+      "footer": "Book IV · Price, CVD, and OI"
+    },
+    {
+      "strip": [
+        "03",
+        "Book IV"
+      ],
+      "title": "Funding",
+      "question": "What does a high positive funding rate tell you?",
+      "statement": "If the funding rate is high and positive, the long side is crowded.",
+      "diagram": "none",
+      "footer": "Book IV · Price, CVD, and OI"
+    },
+    {
+      "strip": [
+        "04",
+        "Book IV"
+      ],
+      "title": "Combined risk",
+      "question": "When do BTC and ETH add to the same risk?",
+      "statement": "BTC and ETH positions add to the same risk when they move together.",
+      "diagram": "none",
+      "footer": "Book IV · Price, CVD, and OI"
+    }
+  ]
+}

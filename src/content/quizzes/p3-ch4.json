@@ -1,0 +1,45 @@
+{
+  "chapter": "p3-ch4",
+  "questions": [
+    {
+      "q": "Which inputs does the heatmap use?",
+      "options": [
+        "open interest, leverage tiers, and entry price ranges",
+        "Fees and maintenance margin",
+        "distance and size"
+      ],
+      "answer": 0,
+      "quote": "The tool uses open interest, leverage tiers, and entry price ranges."
+    },
+    {
+      "q": "Where are the longs on the map?",
+      "options": [
+        "above price",
+        "below price",
+        "inside the range"
+      ],
+      "answer": 1,
+      "quote": "Longs sit below price."
+    },
+    {
+      "q": "Which band is price more likely to test soon?",
+      "options": [
+        "A bright band close to price",
+        "a far band",
+        "Dark band"
+      ],
+      "answer": 0,
+      "quote": "A bright band close to price is more likely to be tested soon than a far band."
+    },
+    {
+      "q": "What do you wait for after the sweep and before volume?",
+      "options": [
+        "a candle close back inside the range",
+        "a bright band",
+        "A small move"
+      ],
+      "answer": 0,
+      "quote": "Wait for the sweep, then for a candle close back inside the range, then for volume."
+    }
+  ]
+}

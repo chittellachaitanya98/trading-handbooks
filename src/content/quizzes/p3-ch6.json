@@ -1,0 +1,45 @@
+{
+  "chapter": "p3-ch6",
+  "questions": [
+    {
+      "q": "In the key idea, what do pockets show?",
+      "options": [
+        "where stop orders wait",
+        "where forced orders wait",
+        "if traders really act"
+      ],
+      "answer": 0,
+      "quote": "Pockets show where stop orders wait."
+    },
+    {
+      "q": "What does each step filter out?",
+      "options": [
+        "the nearest equal highs",
+        "a weak trade",
+        "the real depth"
+      ],
+      "answer": 1,
+      "quote": "Each step filters out a weak trade."
+    },
+    {
+      "q": "In the example, where does the stop go?",
+      "options": [
+        "at $94,300",
+        "above $94,600",
+        "below the wick, at $94,000"
+      ],
+      "answer": 2,
+      "quote": "Stop goes below the wick, at $94,000."
+    },
+    {
+      "q": "What shows if traders really act?",
+      "options": [
+        "Volume",
+        "A heatmap",
+        "Pockets"
+      ],
+      "answer": 0,
+      "quote": "Volume shows if traders really act."
+    }
+  ]
+}

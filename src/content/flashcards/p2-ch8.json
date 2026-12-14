@@ -1,0 +1,45 @@
+{
+  "chapter": "p2-ch8",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book II"
+      ],
+      "title": "Slippage",
+      "question": "Which prices do you compare?",
+      "diagram": "none",
+      "statement": "Slippage is the gap between the price you expect and the price you get.",
+      "footer": "Book II · 07 Other essential concepts"
+    },
+    {
+      "strip": [
+        "02",
+        "Book II"
+      ],
+      "title": "Expectancy",
+      "question": "What is the result in the example?",
+      "diagram": "none",
+      "statement": "Expectancy = 0.4 x 2 - 0.6 x 1 = 0.2R.",
+      "footer": "Book II · 07 Other essential concepts",
+      "takeaway": {
+        "number": "0.2R",
+        "story": [
+          "Example: a 40% win rate, an average win of 2R, and an average loss of 1R.",
+          "R is your planned risk in dollars."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "03",
+        "Book II"
+      ],
+      "title": "Trade journal",
+      "question": "What do you record for each trade?",
+      "diagram": "none",
+      "statement": "Write the date, market, setup, entry, stop, target, size, and result in R.",
+      "footer": "Book II · 07 Other essential concepts"
+    }
+  ]
+}

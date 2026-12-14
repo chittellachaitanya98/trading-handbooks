@@ -1,0 +1,32 @@
+{
+  "chapter": "p1-ch9",
+  "questions": [
+    {
+      "q": "What sets your size?",
+      "options": [
+        "the stop",
+        "the candle"
+      ],
+      "answer": 0,
+      "quote": "Trade the location, confirm with the candle, check momentum for fuel, and let the stop decide your size."
+    },
+    {
+      "q": "What do you use to confirm the location?",
+      "options": [
+        "momentum",
+        "the candle"
+      ],
+      "answer": 1,
+      "quote": "Trade the location, confirm with the candle, check momentum for fuel, and let the stop decide your size."
+    },
+    {
+      "q": "The checklist asks what price proves you wrong. How big must the reward be?",
+      "options": [
+        "at least twice that risk",
+        "small enough"
+      ],
+      "answer": 0,
+      "quote": "What exact price proves me wrong, and is my reward at least twice that risk?"
+    }
+  ]
+}

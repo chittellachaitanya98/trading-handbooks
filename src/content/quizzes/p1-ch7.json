@@ -1,0 +1,32 @@
+{
+  "chapter": "p1-ch7",
+  "questions": [
+    {
+      "q": "When do you write the stop?",
+      "options": [
+        "before you enter",
+        "before the event"
+      ],
+      "answer": 0,
+      "quote": "Write the stop before you enter, and never move it further away."
+    },
+    {
+      "q": "Which timeframes do you check first?",
+      "options": [
+        "4-hour and daily",
+        "weekly and daily"
+      ],
+      "answer": 1,
+      "quote": "Check the weekly and daily trend first."
+    },
+    {
+      "q": "How many shares does the example give?",
+      "options": [
+        "16 shares",
+        "100"
+      ],
+      "answer": 0,
+      "quote": "Example: 10,000 x 1% = 100 risk; entry 183.6, stop 177.4 is 6.2 per share, so 16 shares."
+    }
+  ]
+}

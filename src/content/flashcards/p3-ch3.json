@@ -1,0 +1,47 @@
+{
+  "chapter": "p3-ch3",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book III"
+      ],
+      "title": "Liquidity pool",
+      "question": "What waits in a liquidity pool?",
+      "statement": "A liquidity pool is a price zone where many resting orders wait, such as stop orders and breakout orders.",
+      "diagram": {
+        "figure": "3.4"
+      },
+      "footer": "Book III · 02 Liquidity pools and pockets"
+    },
+    {
+      "strip": [
+        "02",
+        "Book III"
+      ],
+      "title": "Liquidity pocket",
+      "question": "How narrow is a pocket?",
+      "statement": "A liquidity pocket is a small pool at one exact price.",
+      "diagram": "none",
+      "footer": "Book III · 02 Liquidity pools and pockets"
+    },
+    {
+      "strip": [
+        "03",
+        "Book III"
+      ],
+      "title": "The large buyer",
+      "question": "Where can a large buyer find the many sellers it needs?",
+      "statement": "The stop orders below equal lows give those sellers.",
+      "diagram": "none",
+      "takeaway": {
+        "number": "$300M",
+        "story": [
+          "A large buyer cannot buy $300M at one price.",
+          "The buyer needs many sellers."
+        ]
+      },
+      "footer": "Book III · 02 Liquidity pools and pockets"
+    }
+  ]
+}

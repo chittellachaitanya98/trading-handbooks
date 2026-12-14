@@ -1,0 +1,61 @@
+{
+  "chapter": "pb-ch11",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Mean score",
+      "question": "What is the mean of the notebook scores?",
+      "statement": "The mean of these 16 scores is 7.75 out of 10.",
+      "diagram": "none",
+      "footer": "Book IV · Scorecard",
+      "takeaway": {
+        "number": "7.75",
+        "story": [
+          "It is not a forecast of your results."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "Trading costs",
+      "question": "What do you subtract before you accept the R:R?",
+      "statement": "Subtract fees and slippage before you accept the R:R.",
+      "diagram": "none",
+      "footer": "Book IV · Scorecard"
+    },
+    {
+      "strip": [
+        "03",
+        "Book IV"
+      ],
+      "title": "Open positions",
+      "question": "Which risks count toward the cap?",
+      "statement": "Count all open and correlated risk, including BTC and ETH.",
+      "diagram": "none",
+      "footer": "Book IV · Scorecard",
+      "takeaway": {
+        "number": "1%",
+        "story": [
+          "Cap total risk at 1%"
+        ]
+      }
+    },
+    {
+      "strip": [
+        "04",
+        "Book IV"
+      ],
+      "title": "Trade review",
+      "question": "Which measures do you use to score yourself?",
+      "statement": "Score yourself on average R and expectancy.",
+      "diagram": "none",
+      "footer": "Book IV · Scorecard"
+    }
+  ]
+}

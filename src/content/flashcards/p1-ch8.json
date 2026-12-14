@@ -1,0 +1,27 @@
+{
+  "chapter": "p1-ch8",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Price charts",
+      "question": "What can a chart suggest?",
+      "diagram": "none",
+      "statement": "Charts show where prices have been, where they are now and suggest only the path of least resistance.",
+      "footer": "@PeterLBrandt on X, Nov 16, 2026"
+    },
+    {
+      "strip": [
+        "02",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Breakouts",
+      "question": "What do you do when price breaks far from the level?",
+      "diagram": "none",
+      "statement": "Wait for the retest or skip the trade.",
+      "footer": "Book I · Verified trader quotes from X"
+    }
+  ]
+}

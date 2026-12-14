@@ -1,0 +1,43 @@
+{
+  "chapter": "p2-ch7",
+  "questions": [
+    {
+      "q": "What does a stop order become when price touches it?",
+      "options": [
+        "a pool of liquidity",
+        "a market sell order"
+      ],
+      "answer": 1,
+      "quote": "A stop order becomes a market sell order when price touches it."
+    },
+    {
+      "q": "How far beyond the zone does the volatility buffer put the stop?",
+      "options": [
+        "1x to 1.5x ATR",
+        "2 times the stop distance"
+      ],
+      "answer": 0,
+      "quote": "Put the stop 1x to 1.5x ATR beyond the support or resistance zone."
+    },
+    {
+      "q": "What is the maximum loss in the 10,000 dollar example?",
+      "options": [
+        "$100",
+        "$200",
+        "$2,000"
+      ],
+      "answer": 0,
+      "quote": "For a 10,000 dollar account, the max loss is 100 dollars."
+    },
+    {
+      "q": "What is the minimum reward for the 2:1 gate?",
+      "options": [
+        "2.4 times the stop distance",
+        "2 times the stop distance",
+        "1.6 times the $2.50 stop distance"
+      ],
+      "answer": 1,
+      "quote": "Reward must be at least 2 times the stop distance."
+    }
+  ]
+}

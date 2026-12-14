@@ -1,0 +1,84 @@
+{
+  "chapter": "pb-ch8",
+  "title": "OI and CVD explorer",
+  "layout": "grid",
+  "headers": [
+    "Price",
+    "CVD",
+    "OI"
+  ],
+  "rows": [
+    {
+      "values": [
+        "↑",
+        "↑",
+        "↑"
+      ],
+      "read": "Strong up",
+      "caption": "New longs buy with force."
+    },
+    {
+      "values": [
+        "↑",
+        "↑",
+        "↓"
+      ],
+      "read": "Weak up",
+      "caption": "Shorts close. This is a short squeeze."
+    },
+    {
+      "values": [
+        "↑",
+        "↓",
+        "↑"
+      ],
+      "read": "Caution",
+      "caption": "Absorption, or new shorts fade."
+    },
+    {
+      "values": [
+        "↑",
+        "↓",
+        "↓"
+      ],
+      "read": "Lean down",
+      "caption": "Exhausted rally. Longs take profit."
+    },
+    {
+      "values": [
+        "↓",
+        "↓",
+        "↑"
+      ],
+      "read": "Strong down",
+      "caption": "New shorts sell with force."
+    },
+    {
+      "values": [
+        "↓",
+        "↓",
+        "↓"
+      ],
+      "read": "Flush",
+      "caption": "Long liquidations. A local bottom can follow."
+    },
+    {
+      "values": [
+        "↓",
+        "↑",
+        "↑"
+      ],
+      "read": "Caution",
+      "caption": "Dip buyers absorbed. Longs can stay trapped."
+    },
+    {
+      "values": [
+        "↓",
+        "↑",
+        "↓"
+      ],
+      "read": "Lean up",
+      "caption": "Shorts take profit. Selling becomes weak."
+    }
+  ]
+}

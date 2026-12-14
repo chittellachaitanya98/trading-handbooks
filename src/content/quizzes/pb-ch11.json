@@ -1,0 +1,45 @@
+{
+  "chapter": "pb-ch11",
+  "questions": [
+    {
+      "q": "What is the mean score out of 10?",
+      "quote": "The mean of these 16 scores is 7.75 out of 10.",
+      "options": [
+        "9",
+        "7.75",
+        "8"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What do you subtract before you accept the R:R?",
+      "quote": "Subtract fees and slippage before you accept the R:R.",
+      "options": [
+        "fees and slippage",
+        "planned R and realized R",
+        "all open and correlated risk"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What do you score yourself on?",
+      "quote": "Score yourself on average R and expectancy.",
+      "options": [
+        "the planned 1:2 target",
+        "live win rate",
+        "average R and expectancy"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "When do you cancel the leftover adds?",
+      "quote": "Cancel leftover adds if the first stop hits.",
+      "options": [
+        "before you enter",
+        "if the first stop hits",
+        "After TP1"
+      ],
+      "answer": 1
+    }
+  ]
+}

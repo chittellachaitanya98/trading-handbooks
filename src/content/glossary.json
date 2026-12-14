@@ -1,0 +1,389 @@
+{
+  "terms": [
+    {
+      "term": "Absorption",
+      "book": "p2",
+      "chapter": "p2-ch4",
+      "definition": "Large resting orders take many market orders and price does not move."
+    },
+    {
+      "term": "Asks",
+      "book": "p2",
+      "chapter": "p2-ch4",
+      "definition": "Asks are sellers."
+    },
+    {
+      "term": "ATR",
+      "book": "p2",
+      "chapter": "p2-ch7",
+      "definition": "ATR is the average size of a candle over a set period."
+    },
+    {
+      "term": "BE",
+      "definition": "BE is breakeven.",
+      "book": "pb",
+      "chapter": "pb-ch4"
+    },
+    {
+      "term": "Bids",
+      "book": "p2",
+      "chapter": "p2-ch4",
+      "definition": "Bids are buyers."
+    },
+    {
+      "term": "Breakeven win rate before fees",
+      "definition": "The breakeven win rate before fees is 1 divided by 1 plus R.",
+      "book": "pb",
+      "chapter": "pb-ch2"
+    },
+    {
+      "term": "Breakout trading",
+      "book": "p2",
+      "chapter": "p2-ch6",
+      "definition": "Breakout trading is entering when price closes outside a range or pattern line, with a stop inside the range and a target set by the range height."
+    },
+    {
+      "term": "Buy-side liquidity",
+      "book": "p3",
+      "chapter": "p3-ch3",
+      "definition": "Equal highs. Short stops and breakout buy orders wait above. This is buy-side liquidity.",
+      "context": "A liquidity pool is a price zone where many resting orders wait, such as stop orders and breakout orders."
+    },
+    {
+      "term": "Candlestick",
+      "book": "p1",
+      "chapter": "p1-ch2",
+      "definition": "A candlestick is one price bar for a chosen period (1 minute, 1 day, 1 week) that records four prices: the open, the high, the low and the close."
+    },
+    {
+      "term": "Change in OI",
+      "book": "p2",
+      "chapter": "p2-ch5",
+      "definition": "Change in OI is how much open interest grew or shrank since the last session."
+    },
+    {
+      "term": "Chart pattern",
+      "book": "p2",
+      "chapter": "p2-ch2",
+      "definition": "A chart pattern is a repeated shape that price draws between two lines, and traders use the shape to plan an entry, a stop, and a target."
+    },
+    {
+      "term": "Crossover",
+      "book": "p1",
+      "chapter": "p1-ch5",
+      "definition": "MACD crossing above its signal line means momentum is turning up; crossing below means turning down."
+    },
+    {
+      "term": "Cumulative volume delta (order flow)",
+      "book": "p2",
+      "chapter": "p2-ch4",
+      "definition": "CVD is the running total of market buy volume minus market sell volume."
+    },
+    {
+      "term": "Cumulative volume delta (CVD)",
+      "book": "pb",
+      "chapter": "pb-ch8",
+      "definition": "Cumulative volume delta is market buys minus market sells, added over time. This playbook uses the short name CVD."
+    },
+    {
+      "term": "Day trading",
+      "book": "p2",
+      "chapter": "p2-ch3",
+      "definition": "Day trading is opening and closing every position on the same day."
+    },
+    {
+      "term": "Divergence (MACD)",
+      "book": "p1",
+      "chapter": "p1-ch5",
+      "definition": "Price makes a higher high while MACD makes a lower high (or the reverse at lows)."
+    },
+    {
+      "term": "Event trading",
+      "book": "p2",
+      "chapter": "p2-ch3",
+      "definition": "Event trading is taking a position around a known event such as earnings or a central bank meeting."
+    },
+    {
+      "term": "Expiry pin risk",
+      "book": "p2",
+      "chapter": "p2-ch5",
+      "definition": "Expiry pin risk: price can stick near a big strike, then jump."
+    },
+    {
+      "term": "High-volume node (HVN)",
+      "book": "p3",
+      "chapter": "p3-ch5",
+      "definition": "Much trading here. Price often slows or moves sideways. It acts as a magnet.",
+      "context": "Volume profile shows volume by price instead of volume by time."
+    },
+    {
+      "term": "HL",
+      "definition": "HL is the last higher low for a long.",
+      "book": "pb",
+      "chapter": "pb-ch4"
+    },
+    {
+      "term": "Implied volatility",
+      "book": "p2",
+      "chapter": "p2-ch5",
+      "definition": "IV is the size of the price move that option prices expect, shown as a yearly percent."
+    },
+    {
+      "term": "IV crush",
+      "book": "p2",
+      "chapter": "p2-ch5",
+      "definition": "IV crush: after earnings, IV falls fast and option prices can drop even when you are right."
+    },
+    {
+      "term": "Liquidation cascade",
+      "book": "p3",
+      "chapter": "p3-ch2",
+      "definition": "A liquidation cascade is a chain of forced sells, where each forced sell pushes price into the next group of liquidations."
+    },
+    {
+      "term": "Liquidation heatmap",
+      "book": "p3",
+      "chapter": "p3-ch4",
+      "definition": "A liquidation heatmap is a chart that estimates the price levels where many leveraged positions would close by force."
+    },
+    {
+      "term": "Liquidity pocket",
+      "book": "p3",
+      "chapter": "p3-ch3",
+      "definition": "A liquidity pocket is a small pool at one exact price."
+    },
+    {
+      "term": "Liquidity pool",
+      "book": "p3",
+      "chapter": "p3-ch3",
+      "definition": "A liquidity pool is a price zone where many resting orders wait, such as stop orders and breakout orders."
+    },
+    {
+      "term": "Liquidity sweep",
+      "book": "p2",
+      "chapter": "p2-ch7",
+      "definition": "A liquidity sweep, also called a stop hunt, is a quick move through an obvious price level that triggers clustered stop orders, then price returns back across the level."
+    },
+    {
+      "term": "Long stop",
+      "book": "p3",
+      "chapter": "p3-ch3",
+      "definition": "A long stop is a sell order."
+    },
+    {
+      "term": "Low-volume node (LVN)",
+      "book": "p3",
+      "chapter": "p3-ch5",
+      "definition": "Little trading here. Price often moves fast through this gap.",
+      "context": "Volume profile shows volume by price instead of volume by time."
+    },
+    {
+      "term": "MACD",
+      "book": "p1",
+      "chapter": "p1-ch5",
+      "definition": "MACD (Moving Average Convergence Divergence) is a momentum indicator that subtracts a 26-period exponential moving average from a 12-period one, so it shows whether the short-term trend is pulling away from, or falling back toward, the longer-term trend."
+    },
+    {
+      "term": "Market cap",
+      "book": "p3",
+      "chapter": "p3-ch2",
+      "definition": "Market cap is the last traded price times all coins in circulation."
+    },
+    {
+      "term": "Market order",
+      "book": "p2",
+      "chapter": "p2-ch4",
+      "definition": "An order that trades now at the best price."
+    },
+    {
+      "term": "Max pain",
+      "book": "p2",
+      "chapter": "p2-ch5",
+      "definition": "Max pain is the strike where option buyers as a group would collect the least money at expiry."
+    },
+    {
+      "term": "Mean reversion",
+      "book": "p2",
+      "chapter": "p2-ch3",
+      "definition": "Mean reversion is betting that price will return to its average after it moves too far."
+    },
+    {
+      "term": "Open interest (options)",
+      "book": "p2",
+      "chapter": "p2-ch5",
+      "definition": "OI is the number of option contracts that stay open and are not yet closed."
+    },
+    {
+      "term": "Open interest (OI)",
+      "book": "pb",
+      "chapter": "pb-ch8",
+      "definition": "Open interest is the number of open positions in the futures market. This playbook uses the short name OI."
+    },
+    {
+      "term": "Option chain",
+      "book": "p2",
+      "chapter": "p2-ch5",
+      "definition": "An option chain is a table of every call and put for one stock or index and one expiry date, with strikes, prices, volume, and open interest."
+    },
+    {
+      "term": "Order book",
+      "book": "p2",
+      "chapter": "p2-ch4",
+      "definition": "The list of limit orders that wait at each price."
+    },
+    {
+      "term": "Order book depth",
+      "book": "p3",
+      "chapter": "p3-ch2",
+      "definition": "Order book depth is the dollar value of resting buy and sell orders near the current price."
+    },
+    {
+      "term": "Order flow",
+      "book": "p2",
+      "chapter": "p2-ch4",
+      "definition": "Order flow is the study of live buy and sell orders to see who pushes price and who absorbs it."
+    },
+    {
+      "term": "Point of control (POC)",
+      "book": "p3",
+      "chapter": "p3-ch5",
+      "definition": "The price with the most traded volume."
+    },
+    {
+      "term": "Position trading",
+      "book": "p2",
+      "chapter": "p2-ch3",
+      "definition": "Position trading is holding for weeks or months to follow a major trend."
+    },
+    {
+      "term": "Put-call ratio",
+      "book": "p2",
+      "chapter": "p2-ch5",
+      "definition": "PCR is total put open interest divided by total call open interest."
+    },
+    {
+      "term": "R",
+      "book": "p2",
+      "chapter": "p2-ch8",
+      "definition": "R is your planned risk in dollars."
+    },
+    {
+      "term": "Relative volume (RVOL)",
+      "book": "p3",
+      "chapter": "p3-ch5",
+      "definition": "Relative volume, or RVOL, compares volume now with the normal volume at the same time of day."
+    },
+    {
+      "term": "Resistance",
+      "book": "p1",
+      "chapter": "p1-ch3",
+      "definition": "Support is a price zone where buying demand has repeatedly been strong enough to stop a fall; resistance is a zone where selling supply has repeatedly stopped a rise.",
+      "emphasis": "resistance is a zone where selling supply has repeatedly stopped a rise."
+    },
+    {
+      "term": "RSI",
+      "book": "p1",
+      "chapter": "p1-ch6",
+      "definition": "RSI (Relative Strength Index) is a 0 to 100 momentum oscillator that compares the size of recent up-closes with recent down-closes, over 14 periods by default, to show how strong buying or selling pressure has been."
+    },
+    {
+      "term": "S/R flip",
+      "book": "p1",
+      "chapter": "p1-ch4",
+      "definition": "An S/R flip happens when price breaks through a level and the old resistance becomes new support (bullish flip), or the old support becomes new resistance (bearish flip)."
+    },
+    {
+      "term": "Scalping",
+      "book": "p2",
+      "chapter": "p2-ch3",
+      "definition": "Scalping is trading for very small price moves with many trades that last seconds or minutes."
+    },
+    {
+      "term": "Sell-side liquidity",
+      "book": "p3",
+      "chapter": "p3-ch3",
+      "definition": "Equal lows. Long stops wait below. This is sell-side liquidity.",
+      "context": "A liquidity pool is a price zone where many resting orders wait, such as stop orders and breakout orders."
+    },
+    {
+      "term": "Short stop",
+      "book": "p3",
+      "chapter": "p3-ch3",
+      "definition": "A short stop is a buy order."
+    },
+    {
+      "term": "Slippage",
+      "book": "p2",
+      "chapter": "p2-ch8",
+      "definition": "Slippage is the gap between the price you expect and the price you get."
+    },
+    {
+      "term": "Spoofing",
+      "book": "p2",
+      "chapter": "p2-ch4",
+      "definition": "Spoofing: traders place large orders and cancel them before they fill."
+    },
+    {
+      "term": "Stop hunt",
+      "book": "p2",
+      "chapter": "p2-ch7",
+      "definition": "A liquidity sweep, also called a stop hunt, is a quick move through an obvious price level that triggers clustered stop orders, then price returns back across the level."
+    },
+    {
+      "term": "Stop order",
+      "book": "p3",
+      "chapter": "p3-ch3",
+      "definition": "A stop order is a market order that waits."
+    },
+    {
+      "term": "Support",
+      "book": "p1",
+      "chapter": "p1-ch3",
+      "definition": "Support is a price zone where buying demand has repeatedly been strong enough to stop a fall; resistance is a zone where selling supply has repeatedly stopped a rise."
+    },
+    {
+      "term": "Swing trading",
+      "book": "p2",
+      "chapter": "p2-ch3",
+      "definition": "Swing trading is holding a position for days or weeks to catch one swing inside a larger trend."
+    },
+    {
+      "term": "Technical analysis",
+      "book": "p1",
+      "chapter": "p1-ch1",
+      "definition": "Technical analysis is reading price history (candles, levels and indicators) to decide where a trade has an edge and where it is wrong."
+    },
+    {
+      "term": "Tick volume",
+      "book": "p3",
+      "chapter": "p3-ch5",
+      "definition": "Charts show tick volume, a count of price changes.",
+      "context": "Spot gold has no central tape."
+    },
+    {
+      "term": "Volume",
+      "book": "p3",
+      "chapter": "p3-ch5",
+      "definition": "Volume is the number of units traded in a set time, shown as a bar under each candle."
+    },
+    {
+      "term": "Volume profile",
+      "book": "p3",
+      "chapter": "p3-ch5",
+      "definition": "Volume profile shows volume by price instead of volume by time."
+    },
+    {
+      "term": "Wall",
+      "book": "p2",
+      "chapter": "p2-ch5",
+      "definition": "A wall is a strike with very large open interest."
+    },
+    {
+      "term": "Wick sweep",
+      "book": "p1",
+      "chapter": "p1-ch3",
+      "definition": "A wick sweep is different: price pokes through the zone to hit stop orders, then closes back inside, which is a rejection and not a break.",
+      "emphasis": "price pokes through the zone to hit stop orders, then closes back inside, which is a rejection and not a break."
+    }
+  ]
+}

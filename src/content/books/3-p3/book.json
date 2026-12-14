@@ -1,0 +1,45 @@
+{
+ "key": "p3",
+ "order": 3,
+ "roman": "III",
+ "title": "Trading Handbook Part 3: Liquidity, Heatmaps, and Volume",
+ "source": "/workspace/trading-fix/p3.txt",
+ "chapters": [
+  {
+   "id": "p3-ch1",
+   "n": 1,
+   "title": "Overview map",
+   "file": "chapters/01-overview.html"
+  },
+  {
+   "id": "p3-ch2",
+   "n": 2,
+   "title": "01 Why $1.5B moves a $1T market",
+   "file": "chapters/02-why-1-5b-moves-1t.html"
+  },
+  {
+   "id": "p3-ch3",
+   "n": 3,
+   "title": "02 Liquidity pools and pockets",
+   "file": "chapters/03-liquidity-pools.html"
+  },
+  {
+   "id": "p3-ch4",
+   "n": 4,
+   "title": "03 How to read a liquidation heatmap",
+   "file": "chapters/04-liquidation-heatmap.html"
+  },
+  {
+   "id": "p3-ch5",
+   "n": 5,
+   "title": "04 Volume mastery",
+   "file": "chapters/05-volume-mastery.html"
+  },
+  {
+   "id": "p3-ch6",
+   "n": 6,
+   "title": "05 Putting it all together",
+   "file": "chapters/06-putting-it-together.html"
+  }
+ ]
+}

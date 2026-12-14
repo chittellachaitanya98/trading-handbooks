@@ -1,0 +1,27 @@
+{
+  "chapter": "p3-ch1",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book III"
+      ],
+      "title": "Reading order",
+      "question": "How do you read the map?",
+      "statement": "Read the five boxes from left to right.",
+      "diagram": "none",
+      "footer": "Book III · Overview map"
+    },
+    {
+      "strip": [
+        "02",
+        "Book III"
+      ],
+      "title": "The next box",
+      "question": "How does each box connect to the one before it?",
+      "statement": "Each box fixes a question that the box before it leaves open.",
+      "diagram": "none",
+      "footer": "Book III · Overview map"
+    }
+  ]
+}

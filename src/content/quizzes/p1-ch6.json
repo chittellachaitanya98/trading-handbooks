@@ -1,0 +1,32 @@
+{
+  "chapter": "p1-ch6",
+  "questions": [
+    {
+      "q": "How many periods does RSI use by default?",
+      "options": [
+        "14",
+        "30"
+      ],
+      "answer": 0,
+      "quote": "RSI (Relative Strength Index) is a 0 to 100 momentum oscillator that compares the size of recent up-closes with recent down-closes, over 14 periods by default, to show how strong buying or selling pressure has been."
+    },
+    {
+      "q": "Between which RSI values does RSI usually stay in a strong uptrend?",
+      "options": [
+        "20 and 60",
+        "40 and 80"
+      ],
+      "answer": 1,
+      "quote": "In a strong uptrend RSI tends to live between roughly 40 and 80, and in a downtrend between roughly 20 and 60."
+    },
+    {
+      "q": "What do you check before you read RSI?",
+      "options": [
+        "the regime",
+        "a hammer at support"
+      ],
+      "answer": 0,
+      "quote": "First decide the regime (bull or bear), then read RSI inside that range."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "chapter": "pb-ch6",
+  "questions": [
+    {
+      "q": "What do you use to set the size?",
+      "quote": "Set the size from the stop, with total risk at 1% or less.",
+      "options": [
+        "the stop",
+        "the targets",
+        "the noise"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What do you set with the stop and targets before entry?",
+      "quote": "Set the stop, the targets, and a time stop before you enter.",
+      "options": [
+        "the noise",
+        "expected results",
+        "a time stop"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What do you use to build a bias?",
+      "quote": "Trade on price action and expected results.",
+      "options": [
+        "a time stop",
+        "price action and expected results",
+        "the noise"
+      ],
+      "answer": 1
+    }
+  ]
+}

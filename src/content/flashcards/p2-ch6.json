@@ -1,0 +1,40 @@
+{
+  "chapter": "p2-ch6",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book II"
+      ],
+      "title": "Breakout entry",
+      "question": "Which close confirms the entry?",
+      "diagram": {
+        "figure": "2.12"
+      },
+      "statement": "Enter only after a candle body closes outside the range on higher volume.",
+      "footer": "Book II · 05 Breakout trading"
+    },
+    {
+      "strip": [
+        "02",
+        "Book II"
+      ],
+      "title": "Measured move",
+      "question": "How do you set the target?",
+      "diagram": "none",
+      "statement": "Add the range height to the breakout level.",
+      "footer": "Book II · 05 Breakout trading"
+    },
+    {
+      "strip": [
+        "03",
+        "Book II"
+      ],
+      "title": "Retest",
+      "question": "What can a retest entry improve?",
+      "diagram": "none",
+      "statement": "A retest entry gives a tighter stop and a better reward to risk ratio.",
+      "footer": "Book II · 05 Breakout trading"
+    }
+  ]
+}

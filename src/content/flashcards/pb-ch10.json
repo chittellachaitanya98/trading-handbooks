@@ -1,0 +1,38 @@
+{
+  "chapter": "pb-ch10",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Before entry",
+      "question": "When do you complete the checks?",
+      "statement": "Complete these steps before you enter.",
+      "diagram": "none",
+      "footer": "Book IV · Pre-trade checklist"
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "OI and bias",
+      "question": "What happens if the read disagrees?",
+      "statement": "If the OI read does not agree with your bias, wait.",
+      "diagram": "none",
+      "footer": "Book IV · Pre-trade checklist"
+    },
+    {
+      "strip": [
+        "03",
+        "Book IV"
+      ],
+      "title": "After entry",
+      "question": "What does the checklist say about the strategy?",
+      "statement": "Stay satisfied with the strategy after you enter.",
+      "diagram": "none",
+      "footer": "Book IV · Pre-trade checklist"
+    }
+  ]
+}

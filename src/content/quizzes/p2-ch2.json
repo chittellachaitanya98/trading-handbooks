@@ -1,0 +1,51 @@
+{
+  "chapter": "p2-ch2",
+  "questions": [
+    {
+      "q": "What is the minimum number of touches to draw a line?",
+      "options": [
+        "at least two",
+        "three or more"
+      ],
+      "answer": 0,
+      "quote": "Use at least two touches to draw a line."
+    },
+    {
+      "q": "Which line must be steeper in a rising wedge?",
+      "options": [
+        "upper line",
+        "lower line"
+      ],
+      "answer": 1,
+      "quote": "The lower line must be steeper than the upper line."
+    },
+    {
+      "q": "When do you count a breakout?",
+      "options": [
+        "when a candle closes outside the line",
+        "when price rises into the pattern"
+      ],
+      "answer": 0,
+      "quote": "Count a breakout only when a candle closes outside the line."
+    },
+    {
+      "q": "What do you measure first for a bull flag?",
+      "options": [
+        "the neckline",
+        "the two troughs",
+        "the pole"
+      ],
+      "answer": 2,
+      "quote": "Measure the pole first."
+    },
+    {
+      "q": "Where do you draw the neckline for a head and shoulders top?",
+      "options": [
+        "through the two troughs",
+        "through the highest high between the two lows"
+      ],
+      "answer": 0,
+      "quote": "Draw the neckline through the two troughs."
+    }
+  ]
+}

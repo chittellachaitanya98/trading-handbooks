@@ -1,0 +1,45 @@
+{
+ "chapter": "p1-ch2",
+ "id": "hammer",
+ "type": "ohlc",
+ "afterFigure": "1.2",
+ "title": "Bullish rejection (Hammer), BTC daily",
+ "source": "/workspace/trading-fix/p1.txt StoriesSvg + AnatomySvg (verbatim strings)",
+ "data": {
+  "o": 61500,
+  "h": 62000,
+  "l": 58800,
+  "c": 61800,
+  "label": "O 61,500  H 62,000  L 58,800  C 61,800"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "label": "O 61,500",
+   "focus": "open",
+   "text": "O 61,500  H 62,000  L 58,800  C 61,800"
+  },
+  {
+   "n": 2,
+   "label": "L 58,800",
+   "focus": "low",
+   "text": "Sellers hit the stops and dumped price to 58,800.",
+   "note": "Lower wick: price pushed down, buyers rejected it."
+  },
+  {
+   "n": 3,
+   "label": "C 61,800",
+   "focus": "close",
+   "text": "Buyers absorbed it all and pushed back to close at 61,800.",
+   "note": "Body: open to close. It shows who won the period."
+  },
+  {
+   "n": 4,
+   "label": "Read",
+   "focus": "read",
+   "text": "Read: sellers failed; strongest at support.",
+   "note": "Use a candle as the trigger at a level: a hammer at support or a shooting star at resistance."
+  }
+ ],
+ "verbatimNote": "Steps 2 and 3 come from the two SVG lines 'Sellers hit the stops and dumped price to 58,800. Buyers' / 'absorbed it all and pushed back to close at 61,800.' Step 2 is the first sentence; step 3 is 'Buyers' plus the second line, cut only at the sentence boundary; no words changed."
+}

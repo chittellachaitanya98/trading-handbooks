@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — The Trading Handbooks</title>
+  <link rel="icon" href="data:,">
+  <script>
+    // A Pages error can appear at any depth under the repository.
+    const parts = location.pathname.split('/');
+    const repo = parts.indexOf('trading-handbooks');
+    const route = parts.findIndex(p => ['read', 'glossary', 'contents'].includes(p));
+    const start = repo >= 0 ? repo + 1 : route;
+    if (start >= 0) {
+      const base = document.createElement('base');
+      base.href = '../'.repeat(Math.max(0, parts.length - 1 - start)) || './';
+      document.head.append(base);
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/book.css">
+</head>
+<body class="reference">
+  <main class="contents-page">
+    <p class="label">The Trading Handbooks · 404</p>
+    <h1>Page not found</h1>
+    <p>Check the address. Use the contents to find a chapter.</p>
+    <nav class="actions"><a href="index.html">Open the cover</a><a href="contents/index.html">Open the contents</a></nav>
+  </main>
+</body>
+</html>

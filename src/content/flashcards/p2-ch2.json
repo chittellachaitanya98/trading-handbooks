@@ -1,0 +1,51 @@
+{
+  "chapter": "p2-ch2",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book II"
+      ],
+      "title": "Ascending triangle",
+      "question": "How do you draw the two lines?",
+      "diagram": {
+        "figure": "2.2"
+      },
+      "statement": "Draw a flat line through the highs and a rising line through the lows.",
+      "footer": "Book II · 01 Chart patterns, drawing rules, and breakout odds"
+    },
+    {
+      "strip": [
+        "02",
+        "Book II"
+      ],
+      "title": "Breakout",
+      "question": "What confirms a break?",
+      "diagram": {
+        "figure": "2.8"
+      },
+      "statement": "Count a breakout only when a candle closes outside the line.",
+      "footer": "Book II · 01 Chart patterns, drawing rules, and breakout odds"
+    },
+    {
+      "strip": [
+        "03",
+        "Book II"
+      ],
+      "title": "Triangle touches",
+      "question": "How many touches does Bulkowski ask for?",
+      "diagram": {
+        "figure": "2.2"
+      },
+      "statement": "For triangles, Bulkowski asks for three touches on one line and two touches on the other line.",
+      "footer": "Book II · 01 Chart patterns, drawing rules, and breakout odds",
+      "takeaway": {
+        "number": "three touches",
+        "story": [
+          "on one line",
+          "two touches on the other line"
+        ]
+      }
+    }
+  ]
+}

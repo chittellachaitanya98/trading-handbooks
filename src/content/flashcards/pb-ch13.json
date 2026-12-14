@@ -1,0 +1,27 @@
+{
+  "chapter": "pb-ch13",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Risk and reward",
+      "question": "What must you know for each dollar of risk?",
+      "statement": "For every dollar you risk, you must know the reward.",
+      "diagram": "none",
+      "footer": "Book IV · Sources"
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "Closing note",
+      "question": "What does the final line say about financial advice?",
+      "statement": "Not financial advice.",
+      "diagram": "none",
+      "footer": "Book IV · Sources"
+    }
+  ]
+}

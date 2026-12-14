@@ -1,0 +1,34 @@
+{
+  "chapter": "p1-ch1",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Price history",
+      "question": "What does technical analysis help you decide?",
+      "diagram": "none",
+      "statement": "Technical analysis is reading price history (candles, levels and indicators) to decide where a trade has an edge and where it is wrong.",
+      "footer": "Book I · Overview map"
+    },
+    {
+      "strip": [
+        "02",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "The decision chain",
+      "question": "Which questions lead to the stop?",
+      "diagram": "none",
+      "statement": "Each part answers the question the previous one leaves open: where is the level, who is fighting at it, is there momentum behind it, and what does it cost to be wrong.",
+      "footer": "Book I · Overview map",
+      "takeaway": {
+        "number": "2:1",
+        "story": [
+          "Buy 183.6, stop 177.4, target 196 (reward:risk 2:1)",
+          "risk 1% of account, size from the stop"
+        ]
+      }
+    }
+  ]
+}

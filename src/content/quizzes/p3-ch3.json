@@ -1,0 +1,44 @@
+{
+  "chapter": "p3-ch3",
+  "questions": [
+    {
+      "q": "Which term means a small pool at one exact price?",
+      "options": [
+        "Liquidity pocket",
+        "Liquidity pool",
+        "Round number"
+      ],
+      "answer": 0,
+      "quote": "A liquidity pocket is a small pool at one exact price."
+    },
+    {
+      "q": "What type of order is a long stop?",
+      "options": [
+        "a buy order",
+        "a sell order"
+      ],
+      "answer": 1,
+      "quote": "A long stop is a sell order."
+    },
+    {
+      "q": "What gives the large buyer the sellers it needs?",
+      "options": [
+        "The stop orders below equal lows",
+        "Short stops and breakout buy orders",
+        "Round numbers"
+      ],
+      "answer": 0,
+      "quote": "The stop orders below equal lows give those sellers."
+    },
+    {
+      "q": "Where does the chapter say to place the stop?",
+      "options": [
+        "past the pocket",
+        "at one exact price",
+        "at whole numbers"
+      ],
+      "answer": 0,
+      "quote": "Place the stop past the pocket."
+    }
+  ]
+}

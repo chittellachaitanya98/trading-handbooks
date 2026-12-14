@@ -1,0 +1,51 @@
+{
+  "chapter": "p2-ch6",
+  "questions": [
+    {
+      "q": "Which step comes as the range gets tight?",
+      "options": [
+        "Compression",
+        "Retest",
+        "Continuation"
+      ],
+      "answer": 0,
+      "quote": "Compression: the range gets tight."
+    },
+    {
+      "q": "When do you enter a breakout trade?",
+      "options": [
+        "while candles get smaller",
+        "after a candle body closes outside the range on higher volume"
+      ],
+      "answer": 1,
+      "quote": "Enter only after a candle body closes outside the range on higher volume."
+    },
+    {
+      "q": "What does old resistance become on the retest?",
+      "options": [
+        "support",
+        "the measured move"
+      ],
+      "answer": 0,
+      "quote": "Old resistance becomes support."
+    },
+    {
+      "q": "What do you add to the breakout level for the measured move?",
+      "options": [
+        "the range height",
+        "the stop"
+      ],
+      "answer": 0,
+      "quote": "Add the range height to the breakout level."
+    },
+    {
+      "q": "What makes a fakeout more likely?",
+      "options": [
+        "Thin volume and news events",
+        "higher volume"
+      ],
+      "answer": 0,
+      "quote": "Thin volume and news events make fakeouts more likely."
+    }
+  ]
+}

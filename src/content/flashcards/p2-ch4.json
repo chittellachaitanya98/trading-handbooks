@@ -1,0 +1,40 @@
+{
+  "chapter": "p2-ch4",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book II"
+      ],
+      "title": "Absorption",
+      "question": "What happens when large resting orders absorb market orders?",
+      "diagram": {
+        "figure": "2.10"
+      },
+      "statement": "Large resting orders take many market orders and price does not move.",
+      "footer": "Book II · 03 Order flow"
+    },
+    {
+      "strip": [
+        "02",
+        "Book II"
+      ],
+      "title": "Cumulative volume delta",
+      "question": "How do you calculate CVD?",
+      "diagram": "none",
+      "statement": "CVD is the running total of market buy volume minus market sell volume.",
+      "footer": "Book II · 03 Order flow"
+    },
+    {
+      "strip": [
+        "03",
+        "Book II"
+      ],
+      "title": "Trapped breakout",
+      "question": "How do price and CVD move?",
+      "diagram": "none",
+      "statement": "A trapped breakout shows price above the level while CVD falls.",
+      "footer": "Book II · 03 Order flow"
+    }
+  ]
+}

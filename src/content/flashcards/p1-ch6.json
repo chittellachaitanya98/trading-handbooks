@@ -1,0 +1,43 @@
+{
+  "chapter": "p1-ch6",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Relative strength",
+      "question": "What does RSI compare?",
+      "diagram": "none",
+      "statement": "RSI (Relative Strength Index) is a 0 to 100 momentum oscillator that compares the size of recent up-closes with recent down-closes, over 14 periods by default, to show how strong buying or selling pressure has been.",
+      "footer": "Book I · 05 · RSI: speed and strength of price moves",
+      "takeaway": {
+        "number": "14",
+        "story": [
+          "over 14 periods by default",
+          "the size of recent up-closes with recent down-closes"
+        ]
+      }
+    },
+    {
+      "strip": [
+        "02",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Market regime",
+      "question": "How does the trend affect the RSI range?",
+      "diagram": {
+        "figure": "1.8"
+      },
+      "statement": "In a strong uptrend RSI tends to live between roughly 40 and 80, and in a downtrend between roughly 20 and 60.",
+      "footer": "Book I · 05 · RSI: speed and strength of price moves",
+      "takeaway": {
+        "number": "40-80",
+        "story": [
+          "Bull regime",
+          "dips bought 40-50"
+        ]
+      }
+    }
+  ]
+}

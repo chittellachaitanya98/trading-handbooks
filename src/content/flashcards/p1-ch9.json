@@ -1,0 +1,27 @@
+{
+  "chapter": "p1-ch9",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Trade location",
+      "question": "How do you check a trade?",
+      "diagram": "none",
+      "statement": "Trade the location, confirm with the candle, check momentum for fuel, and let the stop decide your size.",
+      "footer": "Book I · Zoom out"
+    },
+    {
+      "strip": [
+        "02",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Risk and reward",
+      "question": "Which two questions test the risk?",
+      "diagram": "none",
+      "statement": "What exact price proves me wrong, and is my reward at least twice that risk?",
+      "footer": "Book I · Zoom out"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "chapter": "p1-ch8",
+  "questions": [
+    {
+      "q": "What path do charts suggest?",
+      "options": [
+        "the path of least resistance",
+        "a prediction"
+      ],
+      "answer": 0,
+      "quote": "Charts show where prices have been, where they are now and suggest only the path of least resistance."
+    },
+    {
+      "q": "What does the lesson on Brandt's breakout post say to wait for?",
+      "options": [
+        "a breakout",
+        "the retest"
+      ],
+      "answer": 1,
+      "quote": "Wait for the retest or skip the trade."
+    },
+    {
+      "q": "What does the lesson call a divergence?",
+      "options": [
+        "a possibility",
+        "a prediction"
+      ],
+      "answer": 0,
+      "quote": "Lesson for 05: a divergence is a possibility, and where RSI sits decides how much to trust it."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "chapter": "p2-ch5",
+  "questions": [
+    {
+      "q": "Which contracts does OI count?",
+      "options": [
+        "every call and put",
+        "option contracts that stay open and are not yet closed"
+      ],
+      "answer": 1,
+      "quote": "OI is the number of option contracts that stay open and are not yet closed."
+    },
+    {
+      "q": "Which value is the denominator of PCR?",
+      "options": [
+        "total call open interest",
+        "total put open interest"
+      ],
+      "answer": 0,
+      "quote": "PCR is total put open interest divided by total call open interest."
+    },
+    {
+      "q": "Which measure shows the expected move as a yearly percent?",
+      "options": [
+        "PCR",
+        "IV",
+        "OI"
+      ],
+      "answer": 1,
+      "quote": "IV is the size of the price move that option prices expect, shown as a yearly percent."
+    },
+    {
+      "q": "At which strike do option buyers collect the least money as a group at expiry?",
+      "options": [
+        "Resistance wall",
+        "Support wall",
+        "Max pain"
+      ],
+      "answer": 2,
+      "quote": "Max pain is the strike where option buyers as a group would collect the least money at expiry."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "chapter": "p3-ch5",
+  "questions": [
+    {
+      "q": "What does a volume profile use to group trades?",
+      "options": [
+        "price",
+        "time of day",
+        "price changes"
+      ],
+      "answer": 0,
+      "quote": "Volume profile shows volume by price instead of volume by time."
+    },
+    {
+      "q": "Which description goes with the point of control?",
+      "options": [
+        "Little trading here.",
+        "The price with the most traded volume.",
+        "Much trading here."
+      ],
+      "answer": 1,
+      "quote": "The price with the most traded volume."
+    },
+    {
+      "q": "What does RVOL compare with volume now?",
+      "options": [
+        "the last bar",
+        "Volume so far today",
+        "the normal volume at the same time of day"
+      ],
+      "answer": 2,
+      "quote": "Relative volume, or RVOL, compares volume now with the normal volume at the same time of day."
+    },
+    {
+      "q": "How does chart C describe the bar with a long upper wick?",
+      "options": [
+        "a short volume bar",
+        "The largest volume bar",
+        "a tall volume bar"
+      ],
+      "answer": 1,
+      "quote": "The largest volume bar comes with a long upper wick."
+    },
+    {
+      "q": "What does tick volume count?",
+      "options": [
+        "shares",
+        "price changes",
+        "traders"
+      ],
+      "answer": 1,
+      "quote": "Charts show tick volume, a count of price changes."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "chapter": "pb-ch2",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Trading costs",
+      "question": "What must stay below the reward?",
+      "statement": "Risk plus fees must stay below the reward.",
+      "diagram": "none",
+      "footer": "Book IV · Risk versus reward"
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "Total risk",
+      "question": "What is the total risk limit?",
+      "statement": "Total risk must be 1% of portfolio value.",
+      "diagram": "none",
+      "footer": "Book IV · Risk versus reward",
+      "takeaway": {
+        "number": "1%",
+        "story": [
+          "This 1% limit covers all open entries together."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "03",
+        "Book IV"
+      ],
+      "title": "Reward multiple",
+      "question": "Which setup is the general target?",
+      "statement": "Generally find 1:2 setups.",
+      "diagram": "none",
+      "footer": "Book IV · Risk versus reward",
+      "takeaway": {
+        "number": "1:2",
+        "story": [
+          "At 1:2, the breakeven win rate before fees is 33.3%."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "04",
+        "Book IV"
+      ],
+      "title": "Breakeven",
+      "question": "How do you calculate the breakeven win rate before fees?",
+      "statement": "The breakeven win rate before fees is 1 divided by 1 plus R.",
+      "diagram": "none",
+      "footer": "Book IV · Risk versus reward",
+      "takeaway": {
+        "number": "33.3%",
+        "story": [
+          "At 1:2, that rate is 33.3%."
+        ]
+      }
+    }
+  ]
+}

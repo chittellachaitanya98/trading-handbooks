@@ -1,0 +1,35 @@
+{
+  "chapter": "pb-ch7",
+  "questions": [
+    {
+      "q": "What amount is 1.5% of the example account?",
+      "quote": "Fix: $75 is 1.5% of a $5,000 account.",
+      "options": [
+        "$375",
+        "$75",
+        "$5,000"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What does a 1:5 target give in the example?",
+      "quote": "A 1:5 target gives $375.",
+      "options": [
+        "$75",
+        "$375",
+        "$5,000"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What amount does the 1:5 target give?",
+      "quote": "A 1:5 target gives $375.",
+      "options": [
+        "$375",
+        "$75",
+        "$5,000"
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "chapter": "p1-ch4",
+  "questions": [
+    {
+      "q": "In a bullish flip, what does old resistance become?",
+      "options": [
+        "new support",
+        "new resistance"
+      ],
+      "answer": 0,
+      "quote": "An S/R flip happens when price breaks through a level and the old resistance becomes new support (bullish flip), or the old support becomes new resistance (bearish flip)."
+    },
+    {
+      "q": "When do traders on the wrong side of the break act?",
+      "options": [
+        "on big volume",
+        "when price returns to their entry"
+      ],
+      "answer": 1,
+      "quote": "Why it works: traders on the wrong side of the break act when price returns to their entry."
+    },
+    {
+      "q": "What does a retest entry give you?",
+      "options": [
+        "a tight stop",
+        "a guarantee"
+      ],
+      "answer": 0,
+      "quote": "A retest entry gives a tight stop and a clear point where the idea is wrong."
+    }
+  ]
+}

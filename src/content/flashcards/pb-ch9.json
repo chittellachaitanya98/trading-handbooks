@@ -1,0 +1,38 @@
+{
+  "chapter": "pb-ch9",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Stop placement",
+      "question": "Where do you set stops?",
+      "statement": "Set stops at structure plus an ATR buffer, away from round numbers.",
+      "diagram": "none",
+      "footer": "Book IV · Missing rules"
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "Daily loss",
+      "question": "What do you do if you hit the daily loss?",
+      "statement": "If you hit the daily loss, stop for the day.",
+      "diagram": "none",
+      "footer": "Book IV · Missing rules"
+    },
+    {
+      "strip": [
+        "03",
+        "Book IV"
+      ],
+      "title": "Trade journal",
+      "question": "What belongs in the journal?",
+      "statement": "Record the reason, the planned R, the realized R, the emotion, and one process lesson per session.",
+      "diagram": "none",
+      "footer": "Book IV · Missing rules"
+    }
+  ]
+}

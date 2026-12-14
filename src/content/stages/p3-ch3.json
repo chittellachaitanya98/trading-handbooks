@@ -1,0 +1,80 @@
+{
+  "chapter": "p3-ch3",
+  "type": "figure",
+  "id": "liquidity-pools",
+  "title": "Why a large buyer needs the stop orders below equal lows.",
+  "afterFigure": "3.5",
+  "figure": "3.4",
+  "steps": [
+    {
+      "n": 1,
+      "label": "Equal highs.",
+      "text": "Buy-side liquidity. Short stops wait above.",
+      "frame": {
+        "levelKey": "Equal highs. Buy-side",
+        "candles": 9
+      }
+    },
+    {
+      "n": 2,
+      "label": "Equal lows and swing low.",
+      "text": "Sell-side liquidity. Long stops wait below.",
+      "frame": {
+        "levelKey": "Equal lows and swing low.",
+        "candles": 9
+      }
+    },
+    {
+      "n": 3,
+      "label": "Big buyer wants $300M of BTC",
+      "text": "Buying at once would push price up.",
+      "frame": {
+        "flow": "3.5",
+        "box": 1,
+        "candles": 9
+      }
+    },
+    {
+      "n": 4,
+      "label": "Needs many sellers",
+      "text": "Sellers are rare at one price.",
+      "frame": {
+        "flow": "3.5",
+        "box": 2,
+        "candles": 9
+      }
+    },
+    {
+      "n": 5,
+      "label": "Looks below equal lows",
+      "text": "Long stop orders are sell orders there.",
+      "frame": {
+        "flow": "3.5",
+        "box": 3,
+        "levelKey": "Equal lows and swing low.",
+        "candles": 9
+      }
+    },
+    {
+      "n": 6,
+      "label": "Fills with less slippage",
+      "text": "Stops supply sellers. Price can then rise.",
+      "note": "Sweep: long stops hit, then price turns",
+      "frame": {
+        "flow": "3.5",
+        "box": 4,
+        "levelKey": "Equal lows and swing low.",
+        "candles": 11
+      }
+    },
+    {
+      "n": 7,
+      "label": "Break above the equal highs: buy orders fill",
+      "text": "Short stops and breakout buy orders wait above.",
+      "frame": {
+        "levelKey": "Equal highs. Buy-side",
+        "candles": 12
+      }
+    }
+  ]
+}

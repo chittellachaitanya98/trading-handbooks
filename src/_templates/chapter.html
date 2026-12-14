@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}} — The Trading Handbooks</title>
+  <meta name="description" content="{{TITLE}} from Book {{ROMAN}} of The Trading Handbooks.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F5F1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1320">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{PREFIX}}assets/css/book.css">
+  <script defer src="{{PREFIX}}vendor/motion.min.js"></script>
+  <script defer src="{{PREFIX}}assets/js/motion.js"></script>
+  <script defer src="{{PREFIX}}vendor/svg.min.js"></script>
+  <script defer src="{{PREFIX}}assets/js/rr-math.js"></script>
+  <script defer src="{{PREFIX}}assets/js/study.js"></script>
+  <script defer src="{{PREFIX}}assets/js/explorer.js"></script>
+  {{PLAYBOOK}}
+  <script defer src="{{PREFIX}}assets/js/plates.js"></script>
+  <script defer src="{{PREFIX}}assets/js/book.js"></script>
+</head>
+<body class="reader" data-chapter="{{ID}}">
+  <a class="skip-link" href="#chapter">Skip to chapter</a>
+  <header class="running-head">
+    <button type="button" class="contents-button" aria-label="Contents" aria-controls="drawer" aria-expanded="false" hidden>
+      <svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true">
+        <path d="M1 3h20M1 9h20M1 15h14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </button>
+    <noscript><a href="{{PREFIX}}contents/index.html">Contents</a></noscript>
+    <span class="folio">Book {{ROMAN}} · {{TITLE}}</span>
+    <span class="progress" aria-hidden="true"><span data-progress="{{ID}}"></span></span>
+  </header>
+  <dialog id="drawer" aria-label="Contents"></dialog>
+  <nav class="rail" id="rail" aria-label="Contents">
+    <div class="rail-top">
+      <a class="book-link" href="{{PREFIX}}index.html#contents">The Trading Handbooks</a>
+      <button class="close-drawer" aria-label="Close contents" hidden>Close</button>
+    </div>
+    <div class="toc">{{TOC}}</div>
+    {{ACTIONS}}
+  </nav>
+  <main id="chapter" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs">
+      <a href="{{PREFIX}}contents/index.html#book-{{KEY}}">Book {{ROMAN}} · {{BOOK}}</a>
+      <span aria-hidden="true">›</span><span aria-current="page">{{TITLE}}</span>
+    </nav>
+    {{OUTLINE}}
+    <article>
+      <header class="opener">
+        <p class="label">Book {{ROMAN}}{{CHAPTER_LABEL}}</p>
+        {{NUMERAL}}
+        <h1 id="{{TITLE_ID}}">{{HEADING}}</h1>
+      </header>
+      <div class="prose">
+<!--CONTENT-->{{BODY}}<!--CONTENT-->
+      </div>
+      {{QUIZ}}
+      {{PAGER}}
+    </article>
+  </main>
+  {{DIALOGS}}
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "chapter": "p2-ch1",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book II"
+      ],
+      "title": "Market regime and structure",
+      "question": "What do you mark after you name the regime?",
+      "diagram": "none",
+      "statement": "Mark key levels.",
+      "footer": "Book II · Overview map"
+    },
+    {
+      "strip": [
+        "02",
+        "Book II"
+      ],
+      "title": "Risk and execution",
+      "question": "What do you set in the last step?",
+      "diagram": "none",
+      "statement": "Set the stop, the size, and the 2:1 gate.",
+      "footer": "Book II · Overview map",
+      "takeaway": {
+        "number": "2:1",
+        "story": [
+          "the stop, the size, and the 2:1 gate"
+        ]
+      }
+    }
+  ]
+}

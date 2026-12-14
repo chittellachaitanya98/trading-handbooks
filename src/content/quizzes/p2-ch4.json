@@ -1,0 +1,41 @@
+{
+  "chapter": "p2-ch4",
+  "questions": [
+    {
+      "q": "What does a market sell hit?",
+      "options": [
+        "bids",
+        "asks"
+      ],
+      "answer": 0,
+      "quote": "A market sell hits bids."
+    },
+    {
+      "q": "Which volume do you subtract from market buy volume to get CVD?",
+      "options": [
+        "Resting limit bids",
+        "market sell volume"
+      ],
+      "answer": 1,
+      "quote": "CVD is the running total of market buy volume minus market sell volume."
+    },
+    {
+      "q": "Which orders absorb many market orders while price stays still?",
+      "options": [
+        "Large resting orders",
+        "Market sell"
+      ],
+      "answer": 0,
+      "quote": "Large resting orders take many market orders and price does not move."
+    },
+    {
+      "q": "What does CVD do in a trapped breakout?",
+      "options": [
+        "CVD rises",
+        "CVD falls"
+      ],
+      "answer": 1,
+      "quote": "A trapped breakout shows price above the level while CVD falls."
+    }
+  ]
+}

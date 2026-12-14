@@ -1,0 +1,35 @@
+{
+  "chapter": "pb-ch1",
+  "questions": [
+    {
+      "q": "What does the playbook ask you to check for each dollar of risk?",
+      "quote": "For every $ you risk, how much is your reward?",
+      "options": [
+        "price action",
+        "the direction",
+        "your reward"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What do we trade on?",
+      "quote": "We all trade on price action and expected results.",
+      "options": [
+        "70% win rate",
+        "price action and expected results",
+        "100% win"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which win rate does the playbook call “legend”?",
+      "quote": "Try to be consistent: 60% win rate is way good, even 50% win rate is good, 70% win rate – legend.",
+      "options": [
+        "70%",
+        "50%",
+        "60%"
+      ],
+      "answer": 0
+    }
+  ]
+}

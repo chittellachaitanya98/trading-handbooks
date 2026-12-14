@@ -1,0 +1,45 @@
+{
+  "chapter": "pb-ch12",
+  "questions": [
+    {
+      "q": "When does the rule for layered entries work?",
+      "quote": "All adds were planned, and the thesis still holds.",
+      "options": [
+        "All adds were planned, and the thesis still holds.",
+        "You add to a loser after the idea breaks, or during news.",
+        "You widen the stop or ignore costs."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What can go wrong if you try to protect a high win rate?",
+      "quote": "You cut winners to protect a high win rate.",
+      "options": [
+        "You spread losses across days",
+        "You follow written exit rules",
+        "You cut winners"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What sets the prop risk budget?",
+      "quote": "You size prop risk from the $300 static drawdown, not from a raw 1% that would be $100 per trade.",
+      "options": [
+        "a raw 1%",
+        "the $300 static drawdown",
+        "$100 per trade"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How do you measure the 1% better habit?",
+      "quote": "Use it to measure the 1% better habit, with one process lesson per session.",
+      "options": [
+        "one process lesson per session",
+        "a P&L quota",
+        "1% account growth"
+      ],
+      "answer": 0
+    }
+  ]
+}

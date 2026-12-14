@@ -1,0 +1,174 @@
+.study, .quiz {
+  --pad: clamp(16px, 4cqi, 32px);
+  margin-block: 3rem; padding: var(--pad);
+}
+.study h2, .quiz h2 { font-size: clamp(1.6rem, 5cqi, 2.2rem); }
+.study header, .quiz header { flex-wrap: wrap; margin-bottom: 1.25rem; }
+.study .label, .quiz .label { color: var(--cobalt); }
+.controls { display: flex; gap: 10px; align-items: center; }
+.controls button, .advance {
+  border: 1px solid var(--ink-2); border-radius: 999px; min-height: 44px;
+  min-width: 44px; padding: 8px 20px;
+}
+.controls button:not([aria-disabled=true]):hover { background: var(--cobalt-soft); color: var(--cobalt); border-color: currentColor; }
+.controls .primary, .advance {
+  color: var(--card); border-color: var(--cobalt); background: var(--cobalt);
+}
+.controls [aria-disabled="true"] {
+  cursor: default; background: var(--base); color: var(--ink-2); border-color: var(--line);
+}
+
+/* Lesson */
+.lesson { position: relative; }
+.lesson > span[id] { position: absolute; top: 0; left: 0; }
+.steps { padding-left: 1.25em; }
+.steps.marked { list-style: none; padding: 0; }
+.steps strong { font-family: var(--display); }
+.walkthrough {
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: var(--pad); margin-top: 1.5rem;
+}
+.diagram, .front svg {
+  background-color: var(--base);
+  background-image: radial-gradient(var(--line) .9px, transparent 1px);
+  background-size: 16px 16px; background-position: center;
+  border-radius: 14px;
+}
+.diagram { display: grid; place-items: center; overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 270px; max-width: 360px; height: auto; }
+.phase-chip { transform-box: fill-box; transform-origin: center; }
+.step-panel { display: flex; flex-direction: column; font-size: 18px; line-height: 1.45; }
+.step-panel .label { margin-bottom: .7rem; }
+.step-panel h3 { font-size: 2rem; margin-bottom: .75rem; }
+.step-panel .controls { margin-top: auto; }
+.note, .exercise blockquote {
+  font: 500 16px/1.45 var(--display); padding: 14px 16px; border-radius: 14px;
+  color: var(--ink); background: var(--cobalt-soft);
+}
+.timeline {
+  grid-column: 1 / -1; display: flex; justify-content: space-between; margin-inline: 0;
+  background: linear-gradient(var(--line),var(--line)) center / calc(100% - 44px) 2px no-repeat;
+}
+.timeline button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.timeline span {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--card); border: 1px solid var(--ink-2); font: 500 14px var(--mono);
+}
+.timeline .passed span, .timeline button:hover span { color: var(--cobalt); background: var(--cobalt-soft); border-color: currentColor; }
+.timeline [aria-current] span { color: var(--card); background: var(--cobalt); border-color: var(--cobalt); box-shadow: 0 0 0 5px var(--cobalt-soft); }
+@container (width < 630px) {
+  .walkthrough { grid-template-columns: minmax(0,1fr); }
+  .diagram svg { max-width: 282px; }
+  .step-panel h3 { font-size: 1.75rem; }
+  .step-panel .controls button { flex: 1; }
+}
+
+/* The static deck shows both sides. Only the enhanced deck stacks them. */
+.deck { padding: 0; box-shadow: none; background: none; }
+.deck .controls button { font-size: 19px; padding: 0; }
+.deck .controls .label { letter-spacing: .03em; }
+.flashcard {
+  background: var(--card); border-radius: 20px; box-shadow: var(--shadow);
+  position: relative; perspective: 1400px; margin-block: 1rem; padding-bottom: var(--pad);
+}
+.flashcard .strip {
+  color: #F6F8FF; background: var(--card-dark);
+  border-radius: 20px 20px 0 0; padding: 16px var(--pad); overflow-wrap: anywhere;
+}
+.front, .back-face { padding: var(--pad) var(--pad) 0; }
+.interactive .faces { display: grid; transform-style: preserve-3d; }
+.interactive :is(.front,.back-face) {
+  grid-area: 1 / 1; backface-visibility: hidden; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.interactive .back-face { transform: rotateY(180deg); }
+.front { text-align: center; }
+.front h3 { font-size: clamp(2rem, 7cqi, 3.7rem); line-height: 1; text-wrap: balance; letter-spacing: -.035em; }
+.front p { margin: 1.25rem auto; max-width: 44ch; line-height: 1.45; text-wrap: balance; }
+.front svg { display: block; width: 100%; height: clamp(140px, 24cqi, 188px); margin-inline: auto; padding: 12px; }
+.back-face p { line-height: 1.45; }
+.back-face p + p { color: var(--ink-2); font-style: italic; }
+.takeaway {
+  padding: clamp(16px, 4cqi, 28px); background: var(--card-dark); color: #F6F8FF;
+  font: 500 16px/1.45 var(--display); border-radius: 14px;
+}
+.takeaway strong {
+  display: block; color: #A5B7FF; font: 800 clamp(2.6rem, 10cqi, 5rem)/1 var(--display);
+  letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-bottom: 1rem;
+}
+.takeaway span { display: block; }
+.flashcard footer {
+  border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 14px;
+  color: var(--ink-2); font: 400 12px/1.5 var(--mono);
+}
+.flip { display: block; min-height: 44px; margin: 1rem auto -8px; color: var(--cobalt); }
+.interactive .flashcard { cursor: pointer; overflow: clip; }
+.flip:hover { text-decoration: underline; }
+.flashcard:has(.flip:focus-visible) { outline: 3px solid var(--cobalt); outline-offset: 4px; }
+
+/* Self-check */
+.questions { padding-left: 1.25rem; }
+.questions > li { margin-bottom: 2rem; }
+.questions summary { padding-block: .75rem; color: var(--cobalt); }
+.quiz blockquote { margin: .7rem 0; }
+.prompt { font-size: 21px; line-height: 1.42; }
+.options button {
+  display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 10px;
+  border: 1px solid var(--ink-2); padding: 14px 16px; min-height: 48px;
+  font: 550 17px/1.4 var(--display); text-align: left;
+}
+.options button:not(:disabled):hover { border-color: var(--cobalt); background: var(--cobalt-soft); }
+.options button:disabled { color: var(--ink-2); cursor: default; opacity: 1; }
+.options .correct:disabled { background: var(--cobalt); border-color: var(--cobalt); color: var(--card); }
+.options .correct::after { content: "✓"; margin-left: auto; }
+.options .wrong:disabled { color: var(--ink); border-color: currentColor; text-decoration: line-through; }
+.exercise [role="status"]:not(:empty) { padding-block: 12px; font: 700 17px/1.4 var(--display); }
+
+.lesson[data-type="figure"] .walkthrough { grid-template-columns: minmax(0, 1fr); }
+.lesson[data-type="figure"] .diagram { display: block; background: var(--card); }
+.lesson[data-type="figure"] .diagram svg { min-width: 0; max-width: 100%; }
+.lesson[data-type="figure"] .diagram text { font-family: var(--text); }
+.lesson[data-type="figure"] .diagram > svg { max-width: 490px; margin: auto; }
+.lesson[data-type="figure"] .diagram { overflow: visible; }
+.lesson[data-type="figure"] .step-panel { padding-top: 1em; border-top: 1px solid var(--line); }
+.step-help { grid-column: 1 / -1; text-align: center; font: 500 15px/1.4 var(--display); margin: 0; color: var(--ink-2); }
+.timeline button { min-width: 24px; }
+@container (width < 410px) {
+  .timeline span { width: 29px; height: 29px; }
+}
+
+.explorer-tray { font: 500 15px/1.4 var(--display); color: var(--ink-2); padding-bottom: 12px; }
+.explorer-tray output {
+  display: block; min-height: 4.5em; margin-top: 10px; padding: 12px;
+  border-radius: 12px; background: var(--cobalt-soft); color: var(--ink); font-weight: 700;
+}
+.study .explorer-row { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px; font: 500 16px/1.45 var(--display); }
+.explorer-row[role] { cursor: pointer; }
+.explorer-row[aria-pressed="true"], .matrix .chosen {
+  background: var(--cobalt-soft); color: var(--cobalt); box-shadow: inset 4px 0 var(--cobalt);
+}
+.column-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2rem; }
+.column-switch button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--ink-2); border-radius: 24px; }
+.column-switch [aria-pressed="true"] { background: var(--cobalt); color: var(--card); border-color: var(--cobalt); }
+.column-switch + .matrix { margin-top: 12px; }
+
+/* Keep source casing in the data and the answer quotes. */
+:is([data-chapter^="p2-"], [data-chapter^="p3-"], [data-chapter^="pb-"]) :is(.options button > span, .questions ol li)::first-letter { text-transform: uppercase; }
+
+.combo { margin-bottom: 1.25rem; }
+.combo p { font: 500 16px/1.5 var(--display); color: var(--ink-2); margin: 1em 0; }
+.combo .column-switch { margin-top: 0; }
+.combo .column-switch button { flex: 1; max-width: 9rem; font-size: 17px; }
+.combo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-block: 16px; }
+.combo-grid .explorer-row {
+  min-height: 92px; display: grid; gap: 6px; align-content: center;
+  font: 700 clamp(17px, 3cqi, 21px)/1.2 var(--display); border: 1px solid var(--line);
+}
+.combo-grid button:hover, .combo-grid [aria-pressed=true] { border-color: var(--cobalt); }
+.combo span { display: block; font: 500 clamp(13px, 2.3cqi, 16px)/1.5 var(--mono); }
+.combo output { display: block; border-top: 1px solid var(--line); padding-top: 16px; min-height: 8em; }
+.combo output span { color: var(--ink-2); }
+.combo output strong { display: block; font: 750 24px/1.25 var(--display); color: var(--cobalt); margin: .3em 0; }
+@media (scripting: none) {
+  .combo { padding: 0; background: transparent; box-shadow: none; }
+}

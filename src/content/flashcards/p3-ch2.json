@@ -1,0 +1,46 @@
+{
+  "chapter": "p3-ch2",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book III"
+      ],
+      "title": "Market cap",
+      "question": "How do you calculate market cap?",
+      "statement": "Market cap is the last traded price times all coins in circulation.",
+      "diagram": "none",
+      "footer": "Book III · 01 Why $1.5B moves a $1T market"
+    },
+    {
+      "strip": [
+        "02",
+        "Book III"
+      ],
+      "title": "Order book depth",
+      "question": "Which orders count toward depth?",
+      "statement": "Order book depth is the dollar value of resting buy and sell orders near the current price.",
+      "diagram": {
+        "figure": "3.2"
+      },
+      "takeaway": {
+        "number": "1% to 2%",
+        "story": [
+          "Traders often measure it within 1% to 2% of price."
+        ]
+      },
+      "footer": "Book III · 01 Why $1.5B moves a $1T market"
+    },
+    {
+      "strip": [
+        "03",
+        "Book III"
+      ],
+      "title": "Liquidation cascade",
+      "question": "How can one forced sell lead to another?",
+      "statement": "A liquidation cascade is a chain of forced sells, where each forced sell pushes price into the next group of liquidations.",
+      "diagram": "none",
+      "footer": "Book III · 01 Why $1.5B moves a $1T market"
+    }
+  ]
+}

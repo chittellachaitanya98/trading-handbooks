@@ -1,0 +1,34 @@
+{
+  "chapter": "p3-ch1",
+  "questions": [
+    {
+      "q": "Where do you start to read the five boxes?",
+      "options": [
+        "left",
+        "right"
+      ],
+      "answer": 0,
+      "quote": "Read the five boxes from left to right."
+    },
+    {
+      "q": "What does the previous box leave open?",
+      "options": [
+        "a question",
+        "the five boxes",
+        "Trade decision"
+      ],
+      "answer": 0,
+      "quote": "Each box fixes a question that the box before it leaves open."
+    },
+    {
+      "q": "Complete the volume confirmation question. Do ___ really act?",
+      "options": [
+        "bids",
+        "orders",
+        "traders"
+      ],
+      "answer": 2,
+      "quote": "Do traders really act?"
+    }
+  ]
+}

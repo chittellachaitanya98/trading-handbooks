@@ -1,0 +1,35 @@
+{
+  "source": "/workspace/trading-playbook/playbook.html (Golden rules)",
+  "rules": [
+    {
+      "n": "01",
+      "title": "Risk and reward",
+      "text": "Those who understand & master it will compound very fast. For every $ you risk, how much is your reward?",
+      "sourceTitle": "Master risk versus reward"
+    },
+    {
+      "n": "02",
+      "title": "Selling and take-profit",
+      "text": "Master this you will be undefeated.",
+      "sourceTitle": "Master selling and take-profit"
+    },
+    {
+      "n": "03",
+      "title": "Price direction",
+      "text": "No one knows the direction. We all trade on price action and expected results. So don't look for 100% win.",
+      "sourceTitle": "Build your bias"
+    },
+    {
+      "n": "04",
+      "title": "Win rates",
+      "text": "Try to be consistent: 60% win rate is way good, even 50% win rate is good, 70% win rate – legend.",
+      "sourceTitle": "Stay consistent"
+    },
+    {
+      "n": "05",
+      "title": "Degen accounts",
+      "text": "Name: Degen accounts. $75 → $375.",
+      "sourceTitle": "Keep a Degen account"
+    }
+  ]
+}

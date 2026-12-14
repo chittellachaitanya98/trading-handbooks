@@ -1,0 +1,25 @@
+{
+  "chapter": "p2-ch10",
+  "questions": [
+    {
+      "q": "Which words complete “Head and shoulders ___”?",
+      "options": [
+        "triangle statistics",
+        "top statistics",
+        "double bottoms"
+      ],
+      "answer": 1,
+      "quote": "Head and shoulders top statistics"
+    },
+    {
+      "q": "Which words complete “Eve and Eve ___”?",
+      "options": [
+        "triangle statistics",
+        "top statistics",
+        "double bottoms"
+      ],
+      "answer": 2,
+      "quote": "Eve and Eve double bottoms"
+    }
+  ]
+}

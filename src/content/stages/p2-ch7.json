@@ -1,0 +1,101 @@
+{
+  "chapter": "p2-ch7",
+  "type": "figure",
+  "id": "liquidity-sweep",
+  "title": "Liquidity sweep and reclaim in four steps next to a real breakdown",
+  "figure": "2.13",
+  "afterFigure": "2.13",
+  "steps": [
+    {
+      "n": 1,
+      "marker": "1",
+      "label": "Stops cluster",
+      "text": "1 Obvious support. Stop orders cluster below it.",
+      "frame": {
+        "panel": "Sweep and reclaim",
+        "markers": [
+          "1"
+        ],
+        "candles": 5
+      }
+    },
+    {
+      "n": 2,
+      "marker": "2",
+      "label": "Sweep fires the stops",
+      "text": "2 A wick sweeps below support. The stops fire.",
+      "frame": {
+        "panel": "Sweep and reclaim",
+        "markers": [
+          "2"
+        ],
+        "candles": 6
+      }
+    },
+    {
+      "n": 3,
+      "marker": "3",
+      "label": "Reclaim",
+      "text": "3 A candle closes back above support.",
+      "frame": {
+        "panel": "Sweep and reclaim",
+        "markers": [
+          "3"
+        ],
+        "candles": 7
+      }
+    },
+    {
+      "n": 4,
+      "marker": "4",
+      "label": "Reversal rally",
+      "text": "4 Buyers push price up in a reversal rally.",
+      "frame": {
+        "panel": "Sweep and reclaim",
+        "markers": [
+          "4"
+        ],
+        "candles": 12
+      }
+    },
+    {
+      "n": 5,
+      "marker": "A",
+      "label": "Full body closes below",
+      "text": "A A full candle body closes below support.",
+      "frame": {
+        "panel": "Real breakdown",
+        "markers": [
+          "A"
+        ],
+        "candles": 6
+      }
+    },
+    {
+      "n": 6,
+      "marker": "B",
+      "label": "Weak bounce",
+      "text": "B The bounce is weak.",
+      "frame": {
+        "panel": "Real breakdown",
+        "markers": [
+          "B"
+        ],
+        "candles": 7
+      }
+    },
+    {
+      "n": 7,
+      "marker": "C",
+      "label": "No reclaim",
+      "text": "C Price never reclaims support. Sellers lead.",
+      "frame": {
+        "panel": "Real breakdown",
+        "markers": [
+          "C"
+        ],
+        "candles": 10
+      }
+    }
+  ]
+}

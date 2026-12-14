@@ -1,0 +1,41 @@
+{
+  "chapter": "p1-ch7",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Position size",
+      "question": "How do you calculate position size?",
+      "diagram": "none",
+      "statement": "Position size = (account x risk %) / (entry - stop).",
+      "footer": "Book I · 06 · What to consider while trading",
+      "takeaway": {
+        "number": "16 shares",
+        "story": [
+          "10,000 x 1% = 100 risk",
+          "entry 183.6, stop 177.4 is 6.2 per share"
+        ]
+      }
+    },
+    {
+      "strip": [
+        "02",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "The stop",
+      "question": "When do you set the stop?",
+      "diagram": "none",
+      "statement": "Write the stop before you enter, and never move it further away.",
+      "footer": "Book I · 06 · What to consider while trading",
+      "takeaway": {
+        "number": "177.4",
+        "story": [
+          "No stop-loss price, no trade.",
+          "entry 183.6, stop 177.4 is 6.2 per share"
+        ]
+      }
+    }
+  ]
+}

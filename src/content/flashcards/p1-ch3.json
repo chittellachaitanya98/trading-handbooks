@@ -1,0 +1,37 @@
+{
+  "chapter": "p1-ch3",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Wick sweep",
+      "question": "How does the close show rejection?",
+      "diagram": {
+        "figure": "1.3"
+      },
+      "statement": "A wick sweep is different: price pokes through the zone to hit stop orders, then closes back inside, which is a rejection and not a break.",
+      "footer": "Book I · 02 · Support and resistance: zones, not thin lines"
+    },
+    {
+      "strip": [
+        "02",
+        "Trading Technical Analysis Handbook"
+      ],
+      "title": "Repeated tests",
+      "question": "How do more tests affect a level?",
+      "diagram": "none",
+      "statement": "The more a level is tested, the weaker it gets, so the fourth bounce is not safer than the first.",
+      "footer": "Book I · 02 · Support and resistance: zones, not thin lines",
+      "takeaway": {
+        "number": "15%",
+        "story": [
+          "4th test",
+          "about 15% left",
+          "The bars are an illustration of the idea, not a measurement"
+        ]
+      }
+    }
+  ]
+}

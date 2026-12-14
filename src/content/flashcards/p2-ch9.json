@@ -1,0 +1,27 @@
+{
+  "chapter": "p2-ch9",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book II"
+      ],
+      "title": "The edge",
+      "question": "What gives you an edge?",
+      "diagram": "none",
+      "statement": "Your edge is a stop at the right place, a small size, and a 2:1 gate.",
+      "footer": "Book II · Zoom out"
+    },
+    {
+      "strip": [
+        "02",
+        "Book II"
+      ],
+      "title": "Position size",
+      "question": "Which question checks your risk?",
+      "diagram": "none",
+      "statement": "Is my size set so a stopped trade costs no more than 1% of the account?",
+      "footer": "Book II · Zoom out"
+    }
+  ]
+}

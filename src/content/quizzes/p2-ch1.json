@@ -1,0 +1,34 @@
+{
+  "chapter": "p2-ch1",
+  "questions": [
+    {
+      "q": "How many patterns does the index ask you to draw?",
+      "options": [
+        "eight",
+        "Six"
+      ],
+      "answer": 0,
+      "quote": "Draw eight patterns."
+    },
+    {
+      "q": "What do you wait for after you draw the pattern?",
+      "options": [
+        "a strategy",
+        "a safe stop",
+        "a close"
+      ],
+      "answer": 2,
+      "quote": "Wait for a close."
+    },
+    {
+      "q": "What does the strategy selection step match to your time and regime?",
+      "options": [
+        "the style",
+        "the stop",
+        "the size"
+      ],
+      "answer": 0,
+      "quote": "Match the style to your time and regime."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "chapter": "p3-ch4",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book III"
+      ],
+      "title": "Liquidation heatmap",
+      "question": "What does the chart estimate?",
+      "statement": "A liquidation heatmap is a chart that estimates the price levels where many leveraged positions would close by force.",
+      "diagram": {
+        "figure": "3.6"
+      },
+      "footer": "Book III · 03 How to read a liquidation heatmap"
+    },
+    {
+      "strip": [
+        "02",
+        "Book III"
+      ],
+      "title": "A bright band",
+      "question": "Can the band disappear before price gets there?",
+      "statement": "A bright band can vanish before price arrives.",
+      "diagram": "none",
+      "footer": "Book III · 03 How to read a liquidation heatmap"
+    },
+    {
+      "strip": [
+        "03",
+        "Book III"
+      ],
+      "title": "Entry checks",
+      "question": "What is the order of the checks?",
+      "statement": "Wait for the sweep, then for a candle close back inside the range, then for volume.",
+      "diagram": "none",
+      "footer": "Book III · 03 How to read a liquidation heatmap"
+    }
+  ]
+}

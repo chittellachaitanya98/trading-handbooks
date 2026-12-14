@@ -1,0 +1,45 @@
+{
+  "chapter": "p3-ch6",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book III"
+      ],
+      "title": "Forced orders",
+      "question": "What does a heatmap estimate?",
+      "statement": "A heatmap estimates where forced orders wait.",
+      "diagram": "none",
+      "footer": "Book III · 05 Putting it all together"
+    },
+    {
+      "strip": [
+        "02",
+        "Book III"
+      ],
+      "title": "Trade size",
+      "question": "What do you use to size the trade?",
+      "statement": "Size the trade from the stop.",
+      "diagram": "none",
+      "footer": "Book III · 05 Putting it all together"
+    },
+    {
+      "strip": [
+        "03",
+        "Book III"
+      ],
+      "title": "The example stop",
+      "question": "Where does the stop go in the example?",
+      "statement": "Stop goes below the wick, at $94,000.",
+      "diagram": "none",
+      "takeaway": {
+        "number": "$94,000",
+        "story": [
+          "Price wicks to $94,200.",
+          "Candle closes above $94,600."
+        ]
+      },
+      "footer": "Book III · 05 Putting it all together"
+    }
+  ]
+}

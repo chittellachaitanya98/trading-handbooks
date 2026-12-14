@@ -1,0 +1,25 @@
+{
+  "chapter": "pb-ch13",
+  "questions": [
+    {
+      "q": "What must you know for every dollar you risk?",
+      "quote": "For every dollar you risk, you must know the reward.",
+      "options": [
+        "the reward",
+        "volume",
+        "funding"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which words complete the last line? “Not ___.”",
+      "options": [
+        "trading journals",
+        "financial advice",
+        "R and R-multiples"
+      ],
+      "answer": 1,
+      "quote": "Not financial advice."
+    }
+  ]
+}

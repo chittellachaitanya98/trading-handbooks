@@ -1,0 +1,50 @@
+{
+  "chapter": "pb-ch5",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Personal target",
+      "question": "What range does the playbook give for the portfolio?",
+      "statement": "Your chosen personal target is 5% to 10% monthly on the portfolio.",
+      "diagram": "none",
+      "footer": "Book IV · Selling and take-profit",
+      "takeaway": {
+        "number": "5% to 10%",
+        "story": [
+          "Never force trades to hit a number."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "Daily practice",
+      "question": "What does daily improvement mean?",
+      "statement": "Get 1% better every day is a skill and process habit, not 1% account growth.",
+      "diagram": "none",
+      "footer": "Book IV · Selling and take-profit",
+      "takeaway": {
+        "number": "1%",
+        "story": [
+          "Measure it with your journal: one process lesson per session."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "03",
+        "Book IV"
+      ],
+      "title": "Turbo account",
+      "question": "What limits risk per trade on Turbo?",
+      "statement": "On a prop Turbo account, let the 3% drawdown limit risk per trade.",
+      "diagram": "none",
+      "footer": "Book IV · Selling and take-profit"
+    }
+  ]
+}

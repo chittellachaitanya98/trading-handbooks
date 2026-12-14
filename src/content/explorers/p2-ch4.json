@@ -1,0 +1,78 @@
+{
+  "chapter": "p2-ch4",
+  "figure": "2.10",
+  "title": "Order book",
+  "rows": [
+    {
+      "values": [
+        "97,050",
+        "4"
+      ],
+      "caption": "Resting limit asks: sellers wait"
+    },
+    {
+      "values": [
+        "97,040",
+        "7"
+      ],
+      "caption": "Resting limit asks: sellers wait"
+    },
+    {
+      "values": [
+        "97,030",
+        "9"
+      ],
+      "caption": "Resting limit asks: sellers wait"
+    },
+    {
+      "values": [
+        "97,020",
+        "14"
+      ],
+      "caption": "Resting limit asks: sellers wait"
+    },
+    {
+      "values": [
+        "97,010",
+        "22"
+      ],
+      "caption": "Market buy"
+    },
+    {
+      "values": [
+        "97,000",
+        "18"
+      ],
+      "caption": "Resting limit bids: buyers wait"
+    },
+    {
+      "values": [
+        "96,990",
+        "11"
+      ],
+      "caption": "Resting limit bids: buyers wait"
+    },
+    {
+      "values": [
+        "96,980",
+        "60"
+      ],
+      "caption": "Large bid absorbs the sellers"
+    },
+    {
+      "values": [
+        "96,970",
+        "8"
+      ],
+      "caption": "Resting limit bids: buyers wait"
+    },
+    {
+      "values": [
+        "96,960",
+        "5"
+      ],
+      "caption": "Resting limit bids: buyers wait"
+    }
+  ],
+  "initial": 7
+}

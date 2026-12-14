@@ -1,0 +1,32 @@
+{
+  "chapter": "p1-ch2",
+  "questions": [
+    {
+      "q": "What does the candle body show?",
+      "options": [
+        "the result",
+        "the attempts that were rejected"
+      ],
+      "answer": 0,
+      "quote": "The body shows the result and the wicks show the attempts that were rejected."
+    },
+    {
+      "q": "Where can a hammer act as a trigger?",
+      "options": [
+        "resistance",
+        "support"
+      ],
+      "answer": 1,
+      "quote": "Use a candle as the trigger at a level: a hammer at support or a shooting star at resistance."
+    },
+    {
+      "q": "For a long entry, must the next candle move above the signal candle's high or low?",
+      "options": [
+        "high",
+        "low"
+      ],
+      "answer": 0,
+      "quote": "Wait for the next candle to trade beyond the signal candle's high (long) or low (short) before entering."
+    }
+  ]
+}

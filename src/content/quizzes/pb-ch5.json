@@ -1,0 +1,44 @@
+{
+  "chapter": "pb-ch5",
+  "questions": [
+    {
+      "q": "What monthly range does the personal target use?",
+      "quote": "Your chosen personal target is 5% to 10% monthly on the portfolio.",
+      "options": [
+        "1%",
+        "5% to 10%",
+        "3%"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What does 5% of the example portfolio equal?",
+      "quote": "On a $100,000 personal portfolio, 5% is $5,000.",
+      "options": [
+        "$5,000",
+        "$100,000"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What does the daily 1% refer to?",
+      "quote": "Get 1% better every day is a skill and process habit, not 1% account growth.",
+      "options": [
+        "account growth",
+        "main income",
+        "a skill and process habit"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How do you measure daily improvement?",
+      "quote": "Measure it with your journal: one process lesson per session.",
+      "options": [
+        "a P&L target",
+        "one process lesson per session",
+        "account growth"
+      ],
+      "answer": 1
+    }
+  ]
+}

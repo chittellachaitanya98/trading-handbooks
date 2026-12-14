@@ -1,0 +1,27 @@
+{
+  "chapter": "p2-ch10",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book II"
+      ],
+      "title": "Double bottoms",
+      "question": "Which citation names a double bottom pattern?",
+      "diagram": "none",
+      "statement": "Eve and Eve double bottoms",
+      "footer": "Book II · Sources"
+    },
+    {
+      "strip": [
+        "02",
+        "Book II"
+      ],
+      "title": "Top pattern",
+      "question": "Which citation names a top pattern?",
+      "diagram": "none",
+      "statement": "Head and shoulders top statistics",
+      "footer": "Book II · Sources"
+    }
+  ]
+}

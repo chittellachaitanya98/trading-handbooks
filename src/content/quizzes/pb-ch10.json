@@ -1,0 +1,34 @@
+{
+  "chapter": "pb-ch10",
+  "questions": [
+    {
+      "q": "When do you use the checklist?",
+      "quote": "Use this list before each trade.",
+      "options": [
+        "before each trade",
+        "after you enter"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What do you do if the OI read disagrees with your bias?",
+      "quote": "If the OI read does not agree with your bias, wait.",
+      "options": [
+        "Build bias",
+        "wait",
+        "Enter trade"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What does the checklist combine with the four steps?",
+      "quote": "It combines your four steps with zones, sessions, and the OI read.",
+      "options": [
+        "zones, sessions, and the OI read",
+        "the strategy",
+        "the stops"
+      ],
+      "answer": 0
+    }
+  ]
+}

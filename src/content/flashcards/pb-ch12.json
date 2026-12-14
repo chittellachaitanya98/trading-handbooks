@@ -1,0 +1,44 @@
+{
+  "chapter": "pb-ch12",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Layered entries",
+      "question": "What risk does the chapter identify?",
+      "statement": "Layered entries can become adding to a loser.",
+      "diagram": "none",
+      "footer": "Book IV · Conditions, strengths, and gaps"
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "Prop risk",
+      "question": "What sets the prop risk budget?",
+      "statement": "You size prop risk from the $300 static drawdown, not from a raw 1% that would be $100 per trade.",
+      "diagram": "none",
+      "footer": "Book IV · Conditions, strengths, and gaps"
+    },
+    {
+      "strip": [
+        "03",
+        "Book IV"
+      ],
+      "title": "Journal process",
+      "question": "How do you track the daily habit?",
+      "statement": "You log one process lesson per session.",
+      "diagram": "none",
+      "footer": "Book IV · Conditions, strengths, and gaps",
+      "takeaway": {
+        "number": "1%",
+        "story": [
+          "Use it to measure the 1% better habit, with one process lesson per session."
+        ]
+      }
+    }
+  ]
+}

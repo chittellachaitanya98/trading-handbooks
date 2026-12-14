@@ -1,0 +1,56 @@
+{
+  "chapter": "pb-ch3",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Risk per trade",
+      "question": "What determines the risk per trade?",
+      "statement": "On a prop firm, set risk from the number of trades you want inside the drawdown.",
+      "diagram": "none",
+      "footer": "Book IV · Prop firm risk",
+      "takeaway": {
+        "number": "$40",
+        "story": [
+          "Budget the $40 with fees included."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "Drawdown",
+      "question": "What do $40 of risk and a $300 max drawdown give?",
+      "statement": "On a 10K Turbo account, $40 of risk and a $300 max drawdown give 7.5.",
+      "diagram": "none",
+      "footer": "Book IV · Prop firm risk",
+      "takeaway": {
+        "number": "7",
+        "story": [
+          "That is 7 full losses."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "03",
+        "Book IV"
+      ],
+      "title": "Daily limit",
+      "question": "When does the daily loss limit reset?",
+      "statement": "The daily loss limit is 3% and resets at 7:30 PM ET.",
+      "diagram": "none",
+      "footer": "Book IV · Prop firm risk",
+      "takeaway": {
+        "number": "$300",
+        "story": [
+          "On 10K, both limits are $300."
+        ]
+      }
+    }
+  ]
+}

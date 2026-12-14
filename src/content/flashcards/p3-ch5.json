@@ -1,0 +1,50 @@
+{
+  "chapter": "p3-ch5",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book III"
+      ],
+      "title": "Volume",
+      "question": "What does the bar under each candle show?",
+      "statement": "Volume is the number of units traded in a set time, shown as a bar under each candle.",
+      "diagram": {
+        "figure": "3.8"
+      },
+      "footer": "Book III · 04 Volume mastery"
+    },
+    {
+      "strip": [
+        "02",
+        "Book III"
+      ],
+      "title": "Volume profile",
+      "question": "How does a profile group the trades?",
+      "statement": "Volume profile shows volume by price instead of volume by time.",
+      "diagram": {
+        "figure": "3.9"
+      },
+      "footer": "Book III · 04 Volume mastery"
+    },
+    {
+      "strip": [
+        "03",
+        "Book III"
+      ],
+      "title": "Relative volume",
+      "question": "Which comparison does RVOL make?",
+      "statement": "Relative volume, or RVOL, compares volume now with the normal volume at the same time of day.",
+      "diagram": "none",
+      "takeaway": {
+        "number": "1.5",
+        "story": [
+          "Example, illustrative: NVDA trades 18M shares by 11:00 AM ET.",
+          "The 20-day average at that time is 12M shares.",
+          "RVOL is 1.5."
+        ]
+      },
+      "footer": "Book III · 04 Volume mastery"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "chapter": "pb-ch8",
+  "questions": [
+    {
+      "q": "What does open interest count?",
+      "quote": "Open interest is the number of open positions in the futures market.",
+      "options": [
+        "market sells",
+        "open positions",
+        "market buys"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which calculation gives cumulative volume delta?",
+      "quote": "Cumulative volume delta is market buys minus market sells, added over time.",
+      "options": [
+        "market buys minus market sells, added over time",
+        "the number of open positions in the futures market",
+        "the funding rate"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "When do you read Price, CVD, and OI together?",
+      "quote": "Read Price, CVD, and OI together on closed candles.",
+      "options": [
+        "on closed candles",
+        "over time",
+        "when they move together"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which side is crowded when funding is high and positive?",
+      "quote": "If the funding rate is high and positive, the long side is crowded.",
+      "options": [
+        "Dip buyers",
+        "the long side",
+        "Shorts"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What can follow long liquidations in the Flush cell?",
+      "quote": "A local bottom can follow.",
+      "options": [
+        "A local bottom",
+        "a short squeeze",
+        "Exhausted rally"
+      ],
+      "answer": 0
+    }
+  ]
+}

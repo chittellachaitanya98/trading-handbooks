@@ -1,0 +1,38 @@
+{
+  "chapter": "p2-ch3",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book II"
+      ],
+      "title": "Scalping",
+      "question": "How long do the trades last?",
+      "diagram": "none",
+      "statement": "Scalping is trading for very small price moves with many trades that last seconds or minutes.",
+      "footer": "Book II · 02 Types of trading strategies"
+    },
+    {
+      "strip": [
+        "02",
+        "Book II"
+      ],
+      "title": "Event trading",
+      "question": "What can trigger an event trade?",
+      "diagram": "none",
+      "statement": "Event trading is taking a position around a known event such as earnings or a central bank meeting.",
+      "footer": "Book II · 02 Types of trading strategies"
+    },
+    {
+      "strip": [
+        "03",
+        "Book II"
+      ],
+      "title": "Full-time job",
+      "question": "Which styles fit a full-time work schedule?",
+      "diagram": "none",
+      "statement": "Swing trading and position trading fit a full-time W-2 schedule best.",
+      "footer": "Book II · 02 Types of trading strategies"
+    }
+  ]
+}

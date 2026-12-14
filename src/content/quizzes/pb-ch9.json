@@ -1,0 +1,35 @@
+{
+  "chapter": "pb-ch9",
+  "questions": [
+    {
+      "q": "Where do you set stops?",
+      "quote": "Set stops at structure plus an ATR buffer, away from round numbers.",
+      "options": [
+        "structure plus an ATR buffer",
+        "round numbers",
+        "the planned R"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What do you do at the daily loss limit?",
+      "quote": "If you hit the daily loss, stop for the day.",
+      "options": [
+        "trade to recover a loss",
+        "widen a stop",
+        "stop for the day"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What do you record with the reason and the planned R?",
+      "quote": "Record the reason, the planned R, the realized R, the emotion, and one process lesson per session.",
+      "options": [
+        "a time stop",
+        "the realized R",
+        "an ATR buffer"
+      ],
+      "answer": 1
+    }
+  ]
+}

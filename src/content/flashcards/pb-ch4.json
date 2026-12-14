@@ -1,0 +1,50 @@
+{
+  "chapter": "pb-ch4",
+  "cards": [
+    {
+      "strip": [
+        "01",
+        "Book IV"
+      ],
+      "title": "Three entries",
+      "question": "What is the total risk in the example?",
+      "statement": "Fix: three entries at 0.3% each equal 0.9%.",
+      "diagram": "none",
+      "footer": "Book IV · Position building",
+      "takeaway": {
+        "number": "0.9%",
+        "story": [
+          "This fits under the 1% total risk limit."
+        ]
+      }
+    },
+    {
+      "strip": [
+        "02",
+        "Book IV"
+      ],
+      "title": "Breakeven",
+      "question": "How can a wick affect the trade?",
+      "statement": "A move to breakeven protects capital, but a wick can stop the trade more often.",
+      "diagram": "none",
+      "footer": "Book IV · Position building"
+    },
+    {
+      "strip": [
+        "03",
+        "Book IV"
+      ],
+      "title": "Middle path",
+      "question": "What happens to the stop after the partial exit?",
+      "statement": "The middle path takes a partial at TP1, then moves the stop to a structure level.",
+      "diagram": "none",
+      "footer": "Book IV · Position building",
+      "takeaway": {
+        "number": "HL",
+        "story": [
+          "HL is the last higher low for a long."
+        ]
+      }
+    }
+  ]
+}

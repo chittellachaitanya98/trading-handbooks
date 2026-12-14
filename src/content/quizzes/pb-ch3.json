@@ -1,0 +1,43 @@
+{
+  "chapter": "pb-ch3",
+  "questions": [
+    {
+      "q": "How much risk does the example allow per trade?",
+      "quote": "On a 10K Turbo account, $40 of risk and a $300 max drawdown give 7.5.",
+      "options": [
+        "$40",
+        "$300",
+        "$20"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many full losses fit in the example?",
+      "quote": "That is 7 full losses.",
+      "options": [
+        "7.5",
+        "3",
+        "7"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What is the daily loss limit as a percentage?",
+      "quote": "The daily loss limit is 3% and resets at 7:30 PM ET.",
+      "options": [
+        "0.04%",
+        "3%"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What is the fee per side in the example?",
+      "quote": "Fees of about 0.04% per side add to each loss.",
+      "options": [
+        "0.04%",
+        "3%"
+      ],
+      "answer": 0
+    }
+  ]
+}
