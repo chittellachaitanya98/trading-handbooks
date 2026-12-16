@@ -2,7 +2,6 @@
   'use strict';
   const one = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-  const { observe, reveal } = window.BookMotion;
   const drawer = one('#drawer');
   const search = one('#search');
   const input = one('input', search);
@@ -169,6 +168,9 @@
     if (modified ? key === 'k' : !typing && key === '/') {
       event.preventDefault();
       openDialog('search');
+    } else if (current && !modified && !typing && key === 'r' && !one('dialog[open]')) {
+      event.preventDefault();
+      one('.reading-toggle').click();
     } else if (!modified && !typing && key === 'g') {
       event.preventDefault();
       openDialog('golden-rules');
@@ -206,61 +208,8 @@
     });
   }
 
-  function setupQuiz(quiz) {
-    const questions = all('[data-answer]', quiz);
-    const prompt = one('.prompt', quiz);
-    const options = one('.options', quiz);
-    const feedback = one('[role="status"]', quiz);
-    const next = one('.advance', quiz);
-    let step = 0;
-    function show() {
-      const question = questions[step];
-      const answer = Number(question.dataset.answer);
-      one('.counter', quiz).textContent = (step + 1) + ' / ' + questions.length;
-      prompt.textContent = one('p', question).textContent;
-      feedback.replaceChildren();
-      next.hidden = true;
-      options.replaceChildren();
-      // Review fix (loop 3): shuffle display order so the answer is not always first.
-      const items = all('li', question);
-      const order = items.map((_, k) => k);
-      for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
-      const correct = order.indexOf(answer);
-      order.map(k => items[k]).forEach((item, i) => {
-        const button = document.createElement('button');
-        const label = document.createElement('span');
-        label.textContent = item.textContent;
-        button.append(label);
-        button.addEventListener('click', () => {
-          for (const option of options.children) option.disabled = true;
-          options.children[correct].className = 'correct';
-          if (i !== correct) button.className = 'wrong';
-          const verdict = i === correct ? 'Correct.' : 'Incorrect. The correct answer is “' + options.children[correct].textContent + '”.';
-          feedback.append(verdict, one('blockquote', question).cloneNode(true));
-          const last = step === questions.length - 1;
-          if (last) one('.counter', quiz).textContent += ' done';
-          next.textContent = last ? 'Try again' : 'Next question';
-          next.hidden = false;
-          next.focus({ preventScroll: true });
-          if (next.matches(':focus-visible')) next.scrollIntoView({ block: 'nearest' });
-          reveal([feedback, next]);
-        });
-        options.append(button);
-      });
-    }
-    next.addEventListener('click', () => {
-      step = (step + 1) % questions.length;
-      show();
-      prompt.focus();
-      reveal([prompt, ...options.children]);
-    });
-    show();
-    one('.questions', quiz).hidden = true;
-    one('.exercise', quiz).hidden = false;
-  }
-
   function setupOutline() {
-    const links = all('[data-anchor]');
+    const links = all('a[data-anchor]');
     if (!links.length) return;
     const topics = all('[data-topic]');
     const targets = all('.prose h3[id], .prose figure, .study, #self-check');
@@ -286,8 +235,10 @@
         else link.removeAttribute('aria-current');
       }
     }
-    const observer = new IntersectionObserver(spy, { threshold: [0, .25, .75, 1] });
-    targets.forEach(target => observer.observe(target));
+    if (window.IntersectionObserver) {
+      const observer = new IntersectionObserver(spy, { threshold: [0, .25, .75, 1] });
+      targets.forEach(target => observer.observe(target));
+    }
     // Also cover jumps across the entire observer band and the end of short pages.
     window.addEventListener('scroll', spy, { passive: true });
     window.addEventListener('resize', spy);
@@ -295,48 +246,11 @@
     spy();
   }
 
-  function progress() {
-    const key = id => 'handbooks.progress.' + id;
-    const meters = all('[data-progress]');
-    const chapterMeters = meters.filter(m => m.dataset.progress === current);
-    function stored(id) {
-      try { return Math.max(0, Math.min(1, Number(localStorage.getItem(key(id))) || 0)); }
-      catch { return 0; }
-    }
-    function restore() {
-      for (const meter of meters) {
-        const value = stored(meter.dataset.progress);
-        meter.style.transform = 'scaleX(' + value + ')';
-      }
-    }
-    restore();
-    window.addEventListener('pageshow', event => {
-      if (event.persisted) restore();
-    });
-    if (!current) return;
-    let last = stored(current);
-    function update() {
-      const range = document.documentElement.scrollHeight - innerHeight;
-      const value = Math.max(0, Math.min(1, scrollY / range || 0));
-      if (value <= last) return;
-      last = value;
-      for (const meter of chapterMeters) {
-        meter.style.transform = 'scaleX(' + value + ')';
-      }
-      try { localStorage.setItem(key(current), String(value)); } catch { /* Private storage */ }
-    }
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('pageshow', update);
-  }
-
   if (drawer) setupDrawer();
   const filter = one('.glossary input');
   if (filter) setupGlossary(filter);
-  const quiz = one('.quiz');
-  if (quiz) setupQuiz(quiz);
-  progress();
   if (current) {
     setupOutline();
   }
-  observe();
+  window.BookMotion?.observe();
 })();

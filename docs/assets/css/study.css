@@ -120,7 +120,7 @@
 .options button:not(:disabled):hover { border-color: var(--cobalt); background: var(--cobalt-soft); }
 .options button:disabled { color: var(--ink-2); cursor: default; opacity: 1; }
 .options .correct:disabled { background: var(--cobalt); border-color: var(--cobalt); color: var(--card); }
-.options .correct::after { content: "✓"; margin-left: auto; }
+.options .correct:disabled::after { content: "✓"; margin-left: auto; }
 .options .wrong:disabled { color: var(--ink); border-color: currentColor; text-decoration: line-through; }
 .exercise [role="status"]:not(:empty) { padding-block: 12px; font: 700 17px/1.4 var(--display); }
 
@@ -151,9 +151,6 @@
 .column-switch button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--ink-2); border-radius: 24px; }
 .column-switch [aria-pressed="true"] { background: var(--cobalt); color: var(--card); border-color: var(--cobalt); }
 .column-switch + .matrix { margin-top: 12px; }
-
-/* Keep source casing in the data and the answer quotes. */
-:is([data-chapter^="p2-"], [data-chapter^="p3-"], [data-chapter^="pb-"]) :is(.options button > span, .questions ol li)::first-letter { text-transform: uppercase; }
 
 .combo { margin-bottom: 1.25rem; }
 .combo p { font: 500 16px/1.5 var(--display); color: var(--ink-2); margin: 1em 0; }

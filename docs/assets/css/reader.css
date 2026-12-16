@@ -62,12 +62,12 @@ summary:hover, .toc summary a:hover { color: var(--cobalt); }
 }
 .branch summary { gap: calc((var(--target) - 8px) / 2); }
 .branch .toc-row { flex: 1; min-width: 0; }
-.topics a, [data-anchor] {
+.topics a, a[data-anchor] {
   display: flex; flex-direction: column; justify-content: center;
   min-height: var(--target); color: var(--ink-2); font: 500 15px/1.35 var(--display);
   padding: 7px 0 7px 14px; border-left: 2px solid var(--line);
 }
-.topics a[aria-current], [data-anchor][aria-current] { color: var(--cobalt); font-weight: 700; border-color: currentColor; }
+.topics a[aria-current], a[data-anchor][aria-current] { color: var(--cobalt); font-weight: 700; border-color: currentColor; }
 
 /* The tree scrolls independently of the tools. */
 .rail {
@@ -312,3 +312,14 @@ a.citation { color: var(--cobalt); min-height: 32px; padding-block: 6px; }
 }
 .related { font: 650 16px/1.4 var(--display); }
 .glossary dd p { margin-bottom: .5em; color: var(--ink-2); }
+
+.clip-list ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 24px; }
+.clip-list a {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: 12px;
+  font: 650 18px/1.3 var(--display); color: var(--ink);
+}
+.clip-list a:hover { color: var(--cobalt); }
+.clip-list img {
+  grid-column: 1 / -1; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: 14px; box-shadow: var(--shadow); background: var(--card);
+}

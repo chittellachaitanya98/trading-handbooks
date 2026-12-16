@@ -65,9 +65,13 @@
       for (const group of svg.querySelectorAll(':scope > g')) observer.observe(group);
     } else observer.observe(svg);
   }
+  function finish() {
+    for (const runner of running) runner.finish();
+  }
+  window.addEventListener('beforeprint', finish);
   reduced.addEventListener('change', () => {
     if (!reduced.matches) return;
     observer.disconnect();
-    for (const runner of running) runner.finish();
+    finish();
   });
 })();

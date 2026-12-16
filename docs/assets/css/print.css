@@ -1,0 +1,41 @@
+@media print {
+  :root {
+    color-scheme: light;
+    --ink: black; --ink-2: black; --base: white; --card: white; --card-dark: white;
+    --line: #aaa; --line-soft: #eee; --cobalt: black; --cobalt-soft: #eee; --shadow: none;
+  }
+  *, *::before, *::after { transition: none !important; animation: none !important; box-shadow: none !important; }
+  body, .reader { margin: 0; padding: 0; background: white; color: black; font-size: 12pt; }
+  .reader #chapter, article, .contents-page { display: block; width: 100%; max-width: none; }
+  .rail, .outline, .compact-outline, .breadcrumbs, .running-head, .pager, .skip-link, .permalink,
+  .reference > nav, .actions, dialog, button, .controls, .exercise, .counter, .best, .walkthrough,
+  .key-help, .step-help, .fib-ui, .fib-readout, .fib-toggle, .column-switch, .explorer-tray,
+  .explorer-hint, .combo, .rr-controls, fieldset, input, .glossary > label, .review-tools, .session-tools,
+  .results, .reset, .read-count, .read-mark, .jacket, .questions summary, .frame.live > svg {
+    display: none !important;
+  }
+  .reader .prose, .reader .prose > *, .title-page { max-width: none; min-height: 0; }
+  .questions[hidden], .steps[hidden], .fib-steps[hidden], .variant[hidden], .quiz[hidden],
+  .deck[hidden], .flashcard[hidden], .interactive .faces, .interactive .front, .interactive .back-face {
+    display: block !important; transform: none !important; opacity: 1 !important;
+  }
+  :is(.questions, .clip) details::details-content { content-visibility: visible; display: block; }
+  .clip video, .clip summary::after { display: none; }
+  .clip-print { display: block; }
+  figure.clip { break-inside: auto; }
+  .clip-print, .clip summary { break-after: avoid; }
+  .clip li, .clip-list li { break-inside: avoid; }
+  .flashcard .strip, .takeaway, .takeaway strong { color: black; background: white; }
+  .steps, .fib-steps, .study, .quiz, .pager, .opener > *, .flashcard, .toc-column > *, .glossary dl > * {
+    transform: none !important; scale: none !important; opacity: 1 !important;
+  }
+  .study, .quiz, figure { margin-block: 1em; padding: 0; }
+  .prose .table-scroll { overflow: visible; }
+  .prose table { min-width: 0; table-layout: fixed; }
+  .prose tbody th { white-space: normal; }
+  figure, table, tr, .flashcard, .questions > li, .glossary dl > div { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  figure svg { max-height: 75vh; }
+  .print-url { display: block !important; border-top: 1px solid; padding-top: .5rem; font: 10pt var(--mono); overflow-wrap: anywhere; }
+  .fib-plate .print-only ~ .plate-art, .source-link, .done, #rr-readout { display: none !important; }
+}

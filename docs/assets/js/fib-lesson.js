@@ -28,7 +28,26 @@
 
   // ---------- Try it: draw the afternoon fib ----------
   const lab = document.querySelector('[data-fib-lab]');
-  if (lab) setupLab(lab);
+  if (lab) {
+    // Keep the list usable until the lab approaches the viewport.
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      observer?.disconnect();
+      setupLab(lab);
+      window.removeEventListener('hashchange', jump);
+    };
+    const jump = () => { if (/^#fib-(?:step-[1-5]|lab)$/.test(location.hash)) start(); };
+    const observer = window.IntersectionObserver && new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) start();
+    }, { rootMargin: '600px' });
+    if (observer) {
+      observer.observe(lab);
+      window.addEventListener('hashchange', jump);
+      jump();
+    } else start();
+  }
 
   function setupLab(root) {
     const data = JSON.parse(document.getElementById('fib-data').textContent);
@@ -45,7 +64,8 @@
     const after = data.candles.length - 1 - iL;
     slider.max = after;
 
-    let svg, g, geo, fs = 12, current = -1, drawn = false, revealCount = after, timer = null;
+    let svg, g, geo, fs = 12, current = -1, revealCount = after, timer = null;
+    const hint = root.querySelector('.fib-panel .hint');
 
     function build() {
       const small = narrow();
@@ -55,13 +75,13 @@
       fs = Math.ceil(12.5 * Math.max(1, k));
       const L = small ? 66 : Math.round(84 * Math.max(1, k * 0.8)), R = small ? 404 : W - Math.round(220 * Math.max(1, k * 0.8)), T = 40;
       const B = small ? 420 : H - 44;
-      const HH = small ? B + 40 + 4 * (fs + 9) + 10 : H;
+      const HH = small ? B + 5 * fs + 66 : H;
       const pmin = 43900, pmax = 46050;
       const y = p => B - (p - pmin) / (pmax - pmin) * (B - T);
       const n = data.candles.length, step = (R - L) / n;
       const x = i => L + (i + 0.5) * step;
       geo = { W, H, L, R, y, x, step, small };
-      svg = el('svg', { viewBox: '0 0 ' + W + ' ' + HH, class: 'fib-chart', role: 'img' });
+      svg = el('svg', { viewBox: '0 0 ' + W + ' ' + HH, class: 'fib-chart', role: 'group' });
       svg.setAttribute('aria-label', 'Interactive afternoon fib chart. ' + steps[Math.max(0, current)].querySelector('strong').textContent);
       for (const p of [44000, 44500, 45000, 45500, 46000]) {
         svg.append(el('line', { x1: L, x2: R, y1: y(p), y2: y(p), stroke: LINE, 'stroke-width': 1 }));
@@ -87,12 +107,12 @@
       });
       if (!small) g.levels.append(el('text', { x: R - 8, y: y(data.gp[0]) + fs + 10, fill: COB, 'font-size': fs, 'font-weight': 700, 'text-anchor': 'end' }, 'golden pocket'));
       if (small) {
-        const yy = B + fs + 10 + fs + 26;
-        svg.append(el('text', { x: L, y: yy - fs - 8, fill: COB, 'font-size': fs, 'font-weight': 700 }, 'golden pocket'));
+        const yy = B + 3 * fs + 32;
+        svg.append(el('text', { x: 36, y: yy - fs - 8, fill: COB, 'font-size': fs, 'font-weight': 700 }, 'golden pocket'));
         const order = [5, 4, 3, 2, 1, 0].map(i => data.levels[i]);
         order.forEach((lv, kk) => {
           const col = Math.floor(kk / 3), rown = kk % 3; const gp = data.gp.includes(lv.price);
-          const t = el('text', { x: L + col * 180, y: yy + rown * (fs + 9), fill: gp ? COB : INK, 'font-size': fs, 'font-weight': gp ? 700 : 500, class: 'lvl-key', 'data-price': lv.price }, lv.label);
+          const t = el('text', { x: 36 + col * 190, y: yy + rown * (fs + 9), fill: gp ? COB : INK, 'font-size': fs, 'font-weight': gp ? 700 : 500, class: 'lvl-key', 'data-price': lv.price }, lv.label);
           svg.append(t);
         });
       }
@@ -112,8 +132,7 @@
       });
       // anchors
       for (const [i, p, label, dy] of [[iH, data.high.p, '45,850', -10], [iL, data.low.p, '44,100', 20]]) {
-        const a = el('g', { class: 'anchor', 'data-anchor': p, tabindex: 0, role: 'button' });
-        a.setAttribute('aria-label', label + ' anchor');
+        const a = el('g', { class: 'anchor', 'data-anchor': p });
         a.append(el('circle', { cx: x(i), cy: y(p), r: 16, fill: 'transparent' }));
         a.append(el('circle', { cx: x(i), cy: y(p), r: 7, fill: 'var(--card)', stroke: COB, 'stroke-width': 2.2, class: 'ring' }));
         a.append(el('text', { x: x(i) + 12, y: y(p) + dy, fill: INK, 'font-size': fs, 'font-weight': 700 }, label));
@@ -134,9 +153,22 @@
 
     function paint(rebuild) {
       const s = current;
-      g.marks.querySelectorAll('.anchor').forEach(a => a.classList.toggle('armed', s === 1));
+      g.marks.querySelectorAll('.anchor').forEach(a => {
+        const active = s <= 1 && Number(a.dataset.anchor) === data.high.p;
+        a.classList.toggle('armed', active && s === 1);
+        if (active) {
+          a.setAttribute('role', 'button');
+          a.setAttribute('tabindex', '0');
+          a.setAttribute('aria-label', 'Draw the fib from ' + fmt(data.high.p) + ' to ' + fmt(data.low.p));
+        } else {
+          if (document.activeElement === a) next.focus({ preventScroll: true });
+          a.removeAttribute('role');
+          a.removeAttribute('tabindex');
+          a.removeAttribute('aria-label');
+        }
+      });
       g.fib.replaceChildren();
-      if (s >= 2 || (s === 1 && drawn)) {
+      if (s >= 2) {
         const line = el('line', { x1: geo.x(iH), y1: geo.y(data.high.p), x2: geo.x(iL), y2: geo.y(data.low.p), stroke: COB, 'stroke-width': 1.8, 'stroke-dasharray': '6 5' });
         g.fib.append(line);
         if (!rebuild && s === 2) draw(line, {}, 700);
@@ -159,13 +191,18 @@
       slider.value = revealCount;
     }
 
+    function alignChart() {
+      const top = document.querySelector('.running-head').getBoundingClientRect().height;
+      root.style.setProperty('--fib-offset', (top + 12) + 'px');
+      box.scrollIntoView({ block: 'start' });
+    }
+
     function show(i, push) {
       i = Math.max(0, Math.min(steps.length - 1, i));
       if (i === current) return;
       const prev = current;
       current = i;
-      if (i < 1) drawn = false;
-      if (i >= 2) drawn = true;
+      drag = null;
       if (i === 4 && prev !== 4) revealCount = after;
       stopReplay();
       const li = steps[i];
@@ -173,11 +210,15 @@
       root.querySelector('.fib-panel h4').textContent = li.querySelector('strong').textContent;
       root.querySelector('.fib-panel .line').textContent = li.querySelectorAll('p')[0].textContent;
       root.querySelector('.fib-panel .note').textContent = li.querySelectorAll('p')[1].textContent;
-      root.querySelector('.fib-panel .hint').textContent = li.querySelector('.hint').textContent;
+      hint.classList.remove('retry');
+      hint.textContent = li.querySelector('.hint').textContent;
       back.setAttribute('aria-disabled', i === 0); next.setAttribute('aria-disabled', i === steps.length - 1);
       dots.forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); d.tabIndex = k === i ? 0 : -1; d.classList.toggle('passed', k < i); });
       if (svg) { svg.setAttribute('aria-label', 'Interactive afternoon fib chart. ' + li.querySelector('strong').textContent); paint(false); }
-      if (push) history.replaceState(null, '', '#fib-step-' + (i + 1));
+      if (push) {
+        history.replaceState(null, '', '#fib-step-' + (i + 1));
+        if (narrow() && !drag) alignChart();
+      }
     }
 
     function stopReplay() { if (timer) { clearInterval(timer); timer = null; } }
@@ -188,8 +229,15 @@
       timer = setInterval(() => { revealCount++; paint(true); if (revealCount >= after) stopReplay(); }, 260);
     }
 
-    // drag between anchors
+    // A downtrend starts at the high. Keep the low available as the drop target.
     let drag = null;
+    function startAtHigh(anchor) {
+      if (current < 1) { show(1, false); history.replaceState(null, '', '#fib-step-2'); }
+      const high = Number(anchor.dataset.anchor) === data.high.p;
+      hint.classList.toggle('retry', !high);
+      if (!high) hint.textContent = steps[1].querySelector('.hint').textContent;
+      return high;
+    }
     function svgPoint(ev) {
       const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
       return pt.matrixTransform(svg.getScreenCTM().inverse());
@@ -197,34 +245,39 @@
     function bindDrag() {
       g.marks.querySelectorAll('.anchor').forEach(a => {
         a.addEventListener('pointerdown', ev => {
-          if (current > 1) return;
-          if (current < 1) show(1, true);
+          if (current > 1 || drag || !startAtHigh(a)) return;
           ev.preventDefault();
           a.setPointerCapture?.(ev.pointerId);
           const p = svgPoint(ev);
-          drag = { from: a, line: el('line', { x1: p.x, y1: p.y, x2: p.x, y2: p.y, stroke: COB, 'stroke-width': 1.8, 'stroke-dasharray': '6 5' }) };
+          drag = { pointerId: ev.pointerId, line: el('line', { x1: p.x, y1: p.y, x2: p.x, y2: p.y, stroke: COB, 'stroke-width': 1.8, 'stroke-dasharray': '6 5' }) };
           g.fib.replaceChildren(drag.line);
         });
         a.addEventListener('keydown', ev => {
-          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (current <= 1) { drawn = true; show(2, true); } }
+          if (a.hasAttribute('tabindex') && (ev.key === 'Enter' || ev.key === ' ')) {
+            ev.preventDefault();
+            show(2, true);
+          }
         });
       });
-      svg.addEventListener('pointermove', ev => { if (!drag) return; const p = svgPoint(ev); drag.line.setAttribute('x2', p.x); drag.line.setAttribute('y2', p.y); });
+      svg.addEventListener('pointermove', ev => { if (drag?.pointerId !== ev.pointerId) return; const p = svgPoint(ev); drag.line.setAttribute('x2', p.x); drag.line.setAttribute('y2', p.y); });
       const end = ev => {
-        if (!drag) return;
+        if (drag?.pointerId !== ev.pointerId) return;
         const p = svgPoint(ev);
-        const other = Array.from(g.marks.querySelectorAll('.anchor')).find(a => a !== drag.from);
-        const c = other.querySelector('.ring');
-        const hit = Math.hypot(p.x - Number(c.getAttribute('cx')), p.y - Number(c.getAttribute('cy'))) < 34;
+        const hit = Math.hypot(p.x - geo.x(iL), p.y - geo.y(data.low.p)) < 34;
         drag = null;
-        if (hit) { drawn = true; show(2, true); } else { g.fib.replaceChildren(); }
+        if (hit) show(2, true);
+        else g.fib.replaceChildren();
       };
       svg.addEventListener('pointerup', end);
-      svg.addEventListener('pointercancel', () => { drag = null; g.fib.replaceChildren(); });
+      svg.addEventListener('pointercancel', ev => {
+        if (drag?.pointerId !== ev.pointerId) return;
+        drag = null;
+        g.fib.replaceChildren();
+      });
     }
 
     back.addEventListener('click', () => show(current - 1, true));
-    next.addEventListener('click', () => { if (current === 1) drawn = true; show(current + 1, true); });
+    next.addEventListener('click', () => show(current + 1, true));
     dots.forEach((d, k) => d.addEventListener('click', () => show(k, true)));
     replay.querySelector('.replay').addEventListener('click', play);
     slider.addEventListener('input', () => { stopReplay(); revealCount = Number(slider.value); paint(true); });
@@ -232,10 +285,17 @@
       if (!['ArrowLeft', 'ArrowRight'].includes(ev.key) || ev.target.matches('input') || ev.altKey || ev.metaKey || ev.ctrlKey) return;
       ev.preventDefault();
       const k = current + (ev.key === 'ArrowLeft' ? -1 : 1);
-      show(k, true); dots[current]?.focus();
+      show(k, true); dots[current]?.focus({ preventScroll: true });
     });
-    window.addEventListener('hashchange', () => { const m = /^#fib-step-(\d)$/.exec(location.hash); if (m) show(Number(m[1]) - 1, false); });
+    window.addEventListener('hashchange', () => { const m = /^#fib-step-(\d)$/.exec(location.hash); if (m) { show(Number(m[1]) - 1, false); alignChart(); } });
 
+    // Keep native fragment navigation working when the step list is hidden.
+    for (const step of steps) {
+      const target = document.createElement('span');
+      target.id = step.id;
+      step.removeAttribute('id');
+      ui.prepend(target);
+    }
     root.querySelector('.fib-steps').hidden = true;
     ui.hidden = false;
     root.classList.add('live');
@@ -243,9 +303,12 @@
     current = -1;
     show(m ? Number(m[1]) - 1 : 0, false);
     build();
-    let wasNarrow = narrow();
+    if (m) {
+      alignChart();
+      document.fonts.ready.then(() => { if (location.hash === m[0]) alignChart(); });
+    }
     let lastW = box.clientWidth;
-    new ResizeObserver(() => { if (Math.abs(box.clientWidth - lastW) > 8) { lastW = box.clientWidth; wasNarrow = narrow(); build(); } }).observe(box);
+    new ResizeObserver(() => { if (Math.abs(box.clientWidth - lastW) > 8) { lastW = box.clientWidth; build(); } }).observe(box);
   }
 
   // ---------- Bounce-size comparison toggle ----------
@@ -254,6 +317,10 @@
   function setupBounce(fig) {
     const data = JSON.parse(document.getElementById('fib-data').textContent);
     const toggle = fig.querySelector('.fib-toggle'), readout = fig.querySelector('.fib-readout');
+    const initial = fig.querySelector('.plate-art').cloneNode(true);
+    initial.classList.add('print-only');
+    window.addEventListener('beforeprint', () => fig.prepend(initial));
+    window.addEventListener('afterprint', () => initial.remove());
     toggle.hidden = false;
     toggle.addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b) return;
@@ -262,10 +329,13 @@
       fig.querySelectorAll('svg.fib-chart').forEach(svg => paintBounce(svg, view, data));
     });
     fig.querySelectorAll('svg.fib-chart').forEach(svg => {
+      svg.setAttribute('role', 'group');
       svg.querySelectorAll('rect[rx="6"]').forEach((r, k) => {
         r.setAttribute('tabindex', '0'); r.setAttribute('role', 'img');
         const d = data.bounce[k % 3];
-        const say = () => { readout.hidden = false; readout.textContent = d.name + ' · ' + d.retLabel + ' · ' + d.mean; };
+        const label = d.name + ' · ' + d.retLabel + ' · ' + d.mean;
+        r.setAttribute('aria-label', label);
+        const say = () => { readout.hidden = false; readout.textContent = label; };
         r.addEventListener('pointerenter', say); r.addEventListener('focus', say); r.addEventListener('click', say);
       });
     });
@@ -273,23 +343,19 @@
   function paintBounce(svg, view, data) {
     const rects = Array.from(svg.querySelectorAll('rect[rx="6"]'));
     if (!rects.length) return;
-    const vb = svg.viewBox.baseVal;
-    const base = Number(rects[0].getAttribute('y')) + Number(rects[0].getAttribute('height')) > 0 ? Number(rects[0].getAttribute('y')) + Number(rects[0].getAttribute('height')) : 0;
     // baseline is the x-axis line y
     const axis = svg.querySelector('line');
     const baseY = Number(axis.getAttribute('y1'));
-    const maxh = baseY - 70;
-    const peaks = data.bounce.map(d => d.peak);
+    const maxh = baseY - (svg.viewBox.baseVal.width === 420 ? 100 : 70);
     const lo = 45000, hi = 46300;
     rects.forEach((r, k) => {
       const d = data.bounce[k];
       const frac = view === 'ret' ? d.ret / 100 : (d.peak - lo) / (hi - lo);
       const h = Math.max(4, maxh * frac);
       r.setAttribute('y', baseY - h); r.setAttribute('height', h);
-      const label = r.parentNode; // unused
     });
     // value labels are the bold texts above bars
-    const labels = Array.from(svg.querySelectorAll('text')).filter(t => /^(~|peak)/.test(t.textContent) && t.getAttribute('font-weight') === '800');
+    const labels = Array.from(svg.querySelectorAll('text')).filter(t => t.getAttribute('font-weight') === '800');
     labels.forEach((t, k) => {
       const d = data.bounce[k];
       const frac = view === 'ret' ? d.ret / 100 : (d.peak - lo) / (hi - lo);

@@ -4,27 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found — The Trading Handbooks</title>
-  <link rel="icon" href="data:,">
   <script>
     // A Pages error can appear at any depth under the repository.
     const parts = location.pathname.split('/');
     const repo = parts.indexOf('trading-handbooks');
-    const route = parts.findIndex(p => ['read', 'glossary', 'contents'].includes(p));
-    const start = repo >= 0 ? repo + 1 : route;
-    if (start >= 0) {
+    const route = parts.findIndex(p => ['read', 'glossary', 'contents', 'review', 'practice'].includes(p));
+    const start = repo >= 0 ? repo + 1 : Math.max(1, route);
+    if (location.protocol !== 'file:') {
       const base = document.createElement('base');
       base.href = '../'.repeat(Math.max(0, parts.length - 1 - start)) || './';
       document.head.append(base);
     }
   </script>
+  
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F5F1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1320">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="preload" href="assets/fonts/Newsreader-normal-300_700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/book.css">
+  
+  <link rel="stylesheet" media="print" href="assets/css/print.css">
+  <script defer src="assets/js/install.js"></script>
 </head>
 <body class="reference">
   <main class="contents-page">
     <p class="label">The Trading Handbooks · 404</p>
-    <h1>Page not found</h1>
+    <h1 id="not-found">Page not found</h1>
     <p>Check the address. Use the contents to find a chapter.</p>
     <nav class="actions"><a href="index.html">Open the cover</a><a href="contents/index.html">Open the contents</a></nav>
   </main>
+  <footer class="print-url" hidden>404.html</footer>
 </body>
 </html>

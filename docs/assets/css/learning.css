@@ -1,0 +1,59 @@
+.read-mark {
+  display: inline-grid; place-content: center; align-self: center; flex: none;
+  width: 16px; height: 16px; border: 1.5px solid var(--ink-2); border-radius: 50%;
+  font: 700 12px/1 var(--display);
+}
+.read-mark.read { color: var(--card); background: var(--cobalt); border-color: var(--cobalt); }
+.read-count { display: block; font: 500 12px/1.5 var(--mono); letter-spacing: normal; color: var(--ink-2); margin-top: 4px; }
+.glossary dd .source-context { margin: .8rem 0 0; border-left: 2px solid var(--line); padding-left: .9em; }
+.source-context strong { display: block; font: 650 15px/1.6 var(--display); }
+.reading-toggle, .chips button, .review-tools select {
+  padding: 9px 16px; background: var(--card); color: var(--ink);
+  border-radius: 999px; border: 1px solid var(--line); min-height: 44px;
+}
+.reading-toggle { margin-left: auto; color: var(--cobalt); }
+.reading-toggle kbd { font: 500 12px var(--mono); }
+.reading-toggle[aria-pressed=true], .chips [aria-pressed=true] {
+  background: var(--cobalt-soft); color: var(--cobalt); border-color: var(--cobalt);
+}
+.reader.reading { margin-left: 0; }
+.reading #chapter { display: block; font-size: 21px; max-width: 70ch; margin-inline: auto; }
+.reading .prose > :is(p,ul,ol,.proscons,aside) { max-width: none; }
+.reading > .rail, .reading .outline, .reading .compact-outline { display: none; }
+@media (width < 768px) {
+  .reading #chapter { font-size: 20px; }
+  .reading-toggle { margin: 8px 0; }
+}
+.contents-page:has(> .practice, > .review, > .contents) { max-width: 46rem; }
+.practice, .review { container-type: inline-size; }
+.session-tools, .review-tools, .done {
+  padding: clamp(18px, 4cqi, 32px); background: var(--card);
+  box-shadow: var(--shadow); border-radius: 20px;
+}
+.session-tools fieldset { display: block; padding: 0; border: 0; min-width: 0; margin: 0 0 1.6rem; }
+.session-tools legend { margin-bottom: .65rem; padding: 0; color: var(--ink-2); }
+.chips, .review-tools, .review-tools label, .practice .controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
+}
+.session-tools .controls { gap: 1rem; padding-top: 1.3rem; border-top: 1px solid var(--line); }
+.session-tools .start { min-width: 7rem; }
+.session-tools button:disabled { cursor: default; background: var(--line-soft); color: var(--ink-2); border-color: var(--line); }
+.available, .review-tools select, .source-link, .reset, .review .key-help { font: 500 16px/1.45 var(--display); }
+.practice-best { color: var(--cobalt); margin: 1rem 0 0; }
+.practice-best:empty { display: none; }
+.reset { margin-top: 2rem; color: var(--ink-2); }
+.reset button, .source-link, .results a, .questions > li > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cobalt); }
+.results p { margin: 1rem 0; }
+.review-tools { justify-content: space-between; }
+.review-tools select { max-width: 100%; }
+.due { color: var(--cobalt); }
+.review .deck, .practice .quiz { margin-top: 1.25rem; }
+.review .flashcard { margin-top: .5rem; }
+.ratings { justify-content: center; }
+.ratings button { min-width: 7rem; }
+.review .key-help { margin: 1rem auto; color: var(--ink-2); text-align: center; }
+@media (hover: none) and (pointer: coarse) {
+  .step-help, .key-help, kbd { display: none !important; }
+}
+.reading-help { color: var(--ink-2); font: 500 13px/1.5 var(--display); }
+.practice .quiz header .best { flex: 1 0 100%; order: 3; text-transform: none; letter-spacing: 0; }

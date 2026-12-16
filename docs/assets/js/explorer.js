@@ -2,10 +2,16 @@
 (() => {
   'use strict';
   // Price selects the row, OI the column. Keep both when CVD changes.
+  function keyboard(text) {
+    const hint = document.createElement('span');
+    hint.className = 'key-help';
+    hint.textContent = ' ' + text;
+    return hint;
+  }
   function grid(root, { rows, headers, initial = 0 }, current) {
     const directions = ['↑', '↓'];
     const hint = document.createElement('p');
-    hint.textContent = 'Select CVD. Select a cell or use the arrow keys.';
+    hint.append('Select CVD. Select a cell.', keyboard('Use the arrow keys to move.'));
     const switches = document.createElement('div');
     switches.className = 'column-switch';
     switches.setAttribute('role', 'group');
@@ -88,12 +94,12 @@
     if (below) {
       const hint = document.createElement('div');
       hint.className = 'explorer-hint';
-      hint.textContent = 'Select a bar. Use the up and down arrow keys to move.';
+      hint.append('Select a bar.', keyboard('Use the up and down arrow keys to move.'));
       list.before(hint);
       tray.append(current);
       list.after(tray);
     } else {
-      tray.append('Select a row. Use the up and down arrow keys to move.', current);
+      tray.append('Select a row.', keyboard('Use the up and down arrow keys to move.'), current);
       if (root.classList.contains('study')) root.querySelector('h2').after(tray);
       else list.prepend(tray);
     }

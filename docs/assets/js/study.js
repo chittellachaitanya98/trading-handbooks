@@ -207,74 +207,6 @@
     window.addEventListener('hashchange', () => { const i = hashes.indexOf(location.hash); if (i >= 0) show(i); });
   }
 
-  function setupDeck(root) {
-    const cards = all(root, '.flashcard');
-    const [prev, next] = all(root, '.controls button');
-    let current = 0;
-    const resets = [];
-    const announcement = one(root, ':scope > [aria-live]');
-    const counter = one(root, '.controls span');
-    const name = document.createElement('span');
-    name.className = 'visually-hidden';
-    function select(index) {
-      if (!cards[index]) return;
-      const moveFocus = cards[current].contains(document.activeElement);
-      announcement.textContent = '';
-      resets[current]();
-      current = index;
-      cards.forEach((card, i) => { card.hidden = index !== i; });
-      prev.setAttribute('aria-disabled', index === 0);
-      next.setAttribute('aria-disabled', index === cards.length - 1);
-      name.textContent = ' · ' + one(cards[index], 'h3').textContent;
-      counter.replaceChildren((index + 1) + ' / ' + cards.length, name);
-      if (moveFocus) one(cards[index], '.flip').focus();
-    }
-    cards.forEach(card => {
-      const faces = one(card, '.faces');
-      const button = one(card, '.flip');
-      const number = one(card, '.takeaway strong');
-      const value = number?.textContent || '';
-      let flipped = false, rotation = 0, animation;
-      function rotate(angle) {
-        rotation = angle;
-        faces.style.transform = 'rotateY(' + angle + 'deg)';
-      }
-      function flip(toBack, instant = false) {
-        flipped = toBack;
-        const target = flipped ? 180 : 0;
-        animation?.stop();
-        one(card, '.front').setAttribute('aria-hidden', flipped);
-        one(card, '.back-face').setAttribute('aria-hidden', !flipped);
-        button.textContent = flipped ? 'Show question' : 'Show answer';
-        if (!instant) announcement.textContent = one(card, flipped ? '.back-face p' : '.front p').textContent;
-        if (instant || reduced.matches || !window.Motion) rotate(target);
-        else animation = animate(rotation, target, { onUpdate: rotate, onComplete: () => rotate(target) });
-        if (flipped && /^\d[\d,]*$/.test(value)) {
-          roll(number, 0, Number(value.replaceAll(',', '')), n => price(Math.round(n)), value);
-        }
-      }
-      const reset = () => flip(false, true);
-      resets.push(reset);
-      reset();
-      button.hidden = false;
-      // Native button activation bubbles here for Enter and Space as well.
-      card.addEventListener('click', event => {
-        if (window.getSelection()?.toString() && (event.detail || event.target !== button)) return;
-        flip(!flipped);
-      });
-    });
-    root.classList.add('interactive');
-    one(root, '.controls').hidden = false;
-    prev.addEventListener('click', () => select(current - 1));
-    next.addEventListener('click', () => select(current + 1));
-    root.addEventListener('keydown', event => {
-      if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
-      event.preventDefault();
-      select(current + (event.key === 'ArrowLeft' ? -1 : 1));
-    });
-    select(0);
-  }
-
   function setupRR(controls) {
     const { rewardWidth, fmtPct, breakeven, readout } = window.RRMath;
     const buttons = all(controls, 'button');
@@ -362,9 +294,7 @@
   }
 
 
-  const deck = document.querySelector('.deck');
   const rr = document.querySelector('.rr-controls');
-  if (deck) setupDeck(deck);
   if (window.SVG) all(document, '.lesson').forEach(setupLesson);
   if (rr && window.SVG && window.RRMath) setupRR(rr);
 })();
