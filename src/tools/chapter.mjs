@@ -45,7 +45,7 @@ function plate(inner, attrs, fallback, views) {
 
   const compact = views?.[number] ?? '';
   if (attrs.includes('data-layout=') && !compact) throw Error('Missing narrow view for ' + label);
-  return { title, text, html: playbookPlate(art) + compact + legend };
+  return { number, title, text, html: playbookPlate(art) + compact + legend };
 }
 
 // Add anchors without reserializing the chapter text or the SVGs.
@@ -95,6 +95,7 @@ export function annotate(chapter, nextFigure) {
     if (!existing) attrs += ` id="${id}"`;
     if (tag === 'h3' || figure) outline.push({ id, title, isFigure: !!figure });
     if (figure) {
+      if (!attrs.includes('data-fig=')) attrs += ` data-fig="${escape(figure.number)}"`;
       const item = entry(id, title);
       if (figure.text) item.snippets.push(figure.text);
       for (const [, label] of inner.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/gi)) {

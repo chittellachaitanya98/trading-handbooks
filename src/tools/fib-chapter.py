@@ -31,7 +31,7 @@ data = dict(
 need('~80%'); need('~64%')
 steps = [
   ('Find the swing', need('Find a clear, completed swing. One big move with an obvious start and end.'), need('Anchor on the wick tips, not the candle bodies.'), 'Look at the two ringed points. They are the 45,850 high and the 44,100 low.'),
-  ('Draw from high to low', need('Downtrend: drag the fib tool from the swing HIGH to the swing LOW.'), need('Uptrend: from the swing LOW to the swing HIGH.'), 'Drag the dot at 45,850 down to the dot at 44,100. You can start at either dot. You can also press Next.'),
+  ('Draw from high to low', need('Downtrend: drag the fib tool from the swing HIGH to the swing LOW.'), need('Uptrend: from the swing LOW to the swing HIGH.'), 'Drag the dot at 45,850 down to the dot at 44,100. You can also press Next.'),
   ('Levels appear', need('Read the levels as zones, not exact lines.'), need('Formula (downtrend bounce): level = low + (high - low) × ratio.'), 'Each line shows the price that the lesson states.'),
   ('Golden pocket', need('61.8%–65% = the "golden pocket", the most-watched zone'), need('61.8% = 45,182'), 'The band runs from 45,182 to 45,238.'),
   ('Price reacts', need('Weaker. Rejected inside the golden pocket. Price ~44,933 at 11:45 PM'), need('Rejection: long upper wicks, shooting star or bearish engulfing at the level means sellers are defending it.'), 'Press Replay. Or move the slider. Watch the candles after the low.'),

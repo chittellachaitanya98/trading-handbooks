@@ -5,7 +5,8 @@
       "q": "How many patterns does the index ask you to draw?",
       "options": [
         "eight",
-        "Six"
+        "Six",
+        "one"
       ],
       "answer": 0,
       "quote": "Draw eight patterns."

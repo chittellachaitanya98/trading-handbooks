@@ -5,7 +5,8 @@
       "q": "When do you write the stop?",
       "options": [
         "before you enter",
-        "before the event"
+        "before the event",
+        "on breaks"
       ],
       "answer": 0,
       "quote": "Write the stop before you enter, and never move it further away."
@@ -22,8 +23,9 @@
     {
       "q": "How many shares does the example give?",
       "options": [
-        "16 shares",
-        "100"
+        "16",
+        "100",
+        "10,000"
       ],
       "answer": 0,
       "quote": "Example: 10,000 x 1% = 100 risk; entry 183.6, stop 177.4 is 6.2 per share, so 16 shares."

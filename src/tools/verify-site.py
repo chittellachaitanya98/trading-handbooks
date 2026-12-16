@@ -1,4 +1,5 @@
 """Offline checks for dist-pages. Run from site/ after the build."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -31,17 +32,47 @@ def check_link(path, ref):
 
 assert {p.name for p in ROOT.iterdir()} == {
     'index.html', '404.html', 'contents', 'glossary', 'read', 'search-index.json',
-    'assets', 'vendor', '.nojekyll'}
+    'assets', 'vendor', '.nojekyll', 'review', 'practice', 'offline.html',
+    'manifest.webmanifest', 'sw.js'}
 assert not (ROOT / '.nojekyll').read_bytes()
+manifest = json.loads((ROOT / 'manifest.webmanifest').read_text())
+assert manifest['start_url'] == manifest['scope'] == './'
+assert manifest['name'] == 'The Trading Handbooks' and manifest['display'] == 'standalone'
+for icon in manifest['icons']:
+    check_link(ROOT / 'manifest.webmanifest', icon['src'])
+    image = (ROOT / icon['src']).read_bytes()
+    assert image.startswith(b'\x89PNG\r\n\x1a\n')
+    width, height = int.from_bytes(image[16:20], 'big'), int.from_bytes(image[20:24], 'big')
+    assert icon['sizes'] == f'{width}x{height}'
+assert not (ROOT / 'assets/fonts-src').exists()
+assert (ROOT / 'vendor/three.trim.min.js').is_file()
+assert not (ROOT / 'vendor/three.module.min.js').exists()
+clips = json.loads(Path('content/clips.json').read_text())
+clip_dir = ROOT / 'assets/clips'
+assert len(clips) == len({c['id'] for c in clips}) == 6
+clip_files = {clip_dir / (c['id'] + '.' + ext) for c in clips
+              for ext in ('mp4', 'poster.webp', 'poster.jpg', 'vtt')}
+assert set(clip_dir.iterdir()) == clip_files
+assert all(f.is_file() and f.stat().st_size and f.read_bytes() == Path(f.relative_to(ROOT)).read_bytes()
+           for f in clip_files)
+clip_bytes = sum(f.stat().st_size for f in clip_files)
+assert clip_bytes < 30_000_000
+assert 'assets/clips/' not in (ROOT / 'sw.js').read_text()
 for path in ROOT.rglob('*'):
     if path.name != '.nojekyll':
         assert not path.name.startswith('.'), path
         if path.is_file():
-            assert path.suffix in {'.html', '.js', '.css', '.woff2'} or path in (ROOT / 'search-index.json', ROOT / 'vendor/LICENSES.txt'), path
+            assert path.suffix in {'.html', '.js', '.css', '.woff2', '.png', '.webmanifest'} or path in clip_files or path in (ROOT / 'search-index.json', ROOT / 'vendor/LICENSES.txt'), path
 
 pages = {p: parse(p) for p in ROOT.rglob('*.html')}
 anchors = {}
 for path, doc in pages.items():
+    assert doc.select_one('link[rel=manifest]') and doc.select_one('link[rel=apple-touch-icon]')
+    assert doc.select_one('meta[name=theme-color]')
+    assert len(doc.select('link[rel=preload][as=font]')) <= 2
+    assert all(script.has_attr('defer') for script in doc.select('script[src]'))
+    for img in doc.select('img'):
+        assert img.get('loading') == 'lazy' and img.get('decoding') == 'async'
     ids = [node['id'] for node in doc.select('[id]')]
     assert len(ids) == len(set(ids)), f'Duplicate ID in {path}'
     anchors[path] = set(ids)
@@ -60,6 +91,9 @@ for css in ROOT.rglob('*.css'):
         check_link(css, asset)
 
 records = json.loads((ROOT / 'search-index.json').read_text())
+indexed = {r['href'] for r in records}
+assert {'practice/index.html#practice', 'review/index.html#review',
+        'offline.html#offline', 'contents/index.html#clips'} <= indexed
 for item in records:
     check_link(ROOT / 'index.html', item['href'])
     assert item['anchor'] and item['href'].endswith('#' + item['anchor'])
@@ -70,11 +104,57 @@ for path, doc in pages.items():
     found = {r['anchor'] for r in entries}
     for heading in doc.select('article h1, .prose h3[id], .prose figure'):
         assert heading['id'] in found, (path, heading['id'])
+    for figure in doc.select('.prose figure:not(.clip)'):
+        for outline in ('.outline', '.compact-outline'):
+            link = doc.select_one(f'{outline} [data-anchor="{figure["id"]}"]')
+            assert compact(link['title']) == compact(figure.figcaption.text)
+            assert link.select_one('.fig-no') and len(link.text) <= 60
     text = compact(' '.join(s for r in entries for s in r['snippets']))
     for p in doc.select('.prose p, .prose li'):
         if p.find_parent(class_='study') or p.find('h3'):
             continue
         assert compact(p.text) in text, (path, p.text)
+
+
+def check_clips():
+    contents = pages[ROOT / 'contents/index.html']
+    assert len(contents.select('.clip-list a')) == len(clips)
+    assert sum(len(page.select('figure.clip')) for page in pages.values()) == len(clips)
+    for clip in clips:
+        cid = clip['id']
+        anchor = 'clip-' + cid
+        path, = [p for p, doc in pages.items() if doc.body.get('data-chapter') == clip['chapter']]
+        page = pages[path]
+        plate = page.select_one(f'figure.plate.clip#{anchor}')
+        previous = plate.find_previous_sibling()
+        assert previous is page.select_one('.prose figure') and previous['data-fig'] == clip['afterFigure']
+        for outline in ('.outline', '.compact-outline'):
+            assert page.select_one(f'{outline} a[href="#{anchor}"]').text == 'Explainer clip'
+        href = str(path.relative_to(ROOT)) + '#' + anchor
+        entry, = [r for r in records if r['href'] == href]
+        assert entry['snippets'] == [line for scene in clip['transcript'] for line in scene]
+        link = contents.select_one(f'.clip-list a[href="../{href}"]')
+        assert link.span.text == clip['title'] and link.img['src'] == f'../assets/clips/{cid}.poster.webp'
+        minutes, seconds = divmod(clip['duration_s'], 60)
+        assert link.time.text == plate.time.text == f'{minutes}:{seconds:02d}'
+        assert plate.summary.text == 'Transcript'
+        assert [[p.text for p in li.select('p')] for li in plate.select('details li')] == clip['transcript']
+        base = '../../../assets/clips/' + cid
+        assert plate.select_one('img.clip-print')['src'] == base + '.poster.jpg'
+        assert page.select_one('meta[property="og:image"]')['content'] == base + '.poster.jpg'
+        assert 'poster' not in plate.video
+        for video, attr in [(plate.video, 'data-poster'), (plate.noscript.video, 'poster')]:
+            assert video[attr] == base + '.poster.webp'
+            assert video.has_attr('controls') and video.has_attr('playsinline') and 'autoplay' not in video
+            assert (video['preload'], video['width'], video['height']) == ('none', '1280', '720')
+            assert video.source['src'] == video.a['href'] == base + '.mp4'
+            assert video.source['type'] == 'video/mp4'
+            assert video.track['src'] == base + '.vtt' and 'default' not in video.track
+            assert (video.track['kind'], video.track['srclang'], video.track['label']) == ('captions', 'en', 'English')
+    print(f'Checked {len(clips)} clips, transcripts, posters and captions ({clip_bytes:,} bytes).')
+
+
+check_clips()
 for item in pages[ROOT / 'glossary/index.html'].select('dl > div'):
     assert any(r['href'] == 'glossary/index.html#' + item['id'] for r in records)
 for rule in pages[ROOT / 'index.html'].select('#golden-rules li'):
@@ -197,7 +277,7 @@ def check_book(key, expected_chapters, expected_diagrams, expected_links):
             for label in labels:
                 assert label in strings, (path, label)
                 strings.remove(label)
-        for node in body.select('.study, .narrow-art, figcaption, .related'):
+        for node in body.select('.study, .narrow-art, figcaption, .related, .clip'):
             node.decompose()
         assert compact(page.h1.text + body.text) == compact(source.text), path
         for cell, original in zip(body.select('th,td'), source.select('[data-table-col]'), strict=True):
@@ -235,16 +315,17 @@ def check_playbook():
         assert len(page.select('.questions > li')) in range(2 if n == 13 else 3, 6)
         for sentence in page.select('.questions blockquote, .back-face p'):
             assert sentence.text.endswith(('.', '?', '!')) and compact(sentence.text) in compact(source.text)
-        for q in page.select('.questions > li'):
-            options = [li.text for li in q.select('ol li')]
-            assert options[int(q['data-answer'])] in q.blockquote.text
+        original_quiz = json.loads(Path(f'content/quizzes/pb-ch{n}.json').read_text())['questions']
+        for q, raw in zip(page.select('.questions > li'), original_quiz, strict=True):
+            answer = raw['options'][int(q['data-answer'])]
+            assert answer in q.blockquote.text
         if n == 8:
             data = json.loads(body.select_one('[data-explorer]')['data-explorer'])
             assert len(data['rows']) == 8
             assert compact(''.join(data['headers']) + ''.join(
                 ''.join(r['values']) + r['read'] + r['caption'] for r in data['rows']
             )) == compact(source.select_one('#fig-oi').text)
-        for extra in body.select('.study, .fig-no'):
+        for extra in body.select('.study, .fig-no, .clip'):
             extra.decompose()
         assert citations(body) == citations(source)
         for cell, expected in zip(body.select('th,td'), source.select('th,td'), strict=True):
@@ -276,14 +357,28 @@ def check_playbook():
 
 check_playbook()
 contents = pages[ROOT / 'contents/index.html']
-assert [c.text for c in contents.select('.count')] == ['9', '10', '6', '13']
-assert len(contents.select('.toc-row[href]')) == 38
+assert [c.text for c in contents.select('.count')] == ['9', '10', '6', '13', '1']
+assert len(contents.select('.toc-row[href]')) == 39
 for link in contents.select('.toc-row'):
     page = pages[(ROOT / 'contents' / link['href']).resolve()]
     targets = {a['href'] for a in link.parent.select('.topics a')}
     for heading in page.select('.prose h3[id]'):
         assert link['href'] + '#' + heading['id'] in targets
-assert pages[ROOT / 'index.html'].select_one('.kicker').text == 'Four VOLUMES · 38 CHAPTERS'
+assert pages[ROOT / 'index.html'].select_one('.kicker').text == 'Four VOLUMES · ONE DESK'
+lesson = pages[ROOT / 'read/ll/fib-live-btc/index.html']
+assert lesson.body['data-chapter'] == 'll-ch1'
+assert len(lesson.select('.prose figure:not(.clip)')) == 3
+fib = lesson.select_one('figure[data-fig="L.2"]')
+for outline in ('.outline', '.compact-outline'):
+    link = lesson.select_one(f'{outline} [data-anchor="{fib["id"]}"]')
+    assert link.get_text(' ', strip=True) == 'Fig. L.2 Afternoon fib drawn from the 45,850 high'
+assert len(lesson.select('[data-fib-lab] .fib-steps li')) == 5
+assert lesson.select('.quiz .questions > li') and lesson.select('.deck .flashcard')
+overview = lesson.select_one('[data-fig="L.1"] .fib-narrow')
+assert set('45,885 43,652 46,150 44,620 45,850 44,100 45,222'.split()) <= {t.text for t in overview.select('text')}
+assert len(pages[ROOT / 'index.html'].select('.hud .volumes li')) == 4
+assert 'Live lessons' in contents.select_one('#book-ll').text
+print('Four volumes (38 chapters) + Live lessons (1 chapter, 3 figures and a lab).')
 assert not any(re.search(r'\bpending\b', doc.get_text(), re.I) for doc in pages.values())
 assert (ROOT / 'vendor/LICENSES.txt').read_bytes() == Path('vendor/LICENSES.txt').read_bytes()
 order = []
@@ -301,3 +396,28 @@ for i, page in enumerate(order):
         else:
             assert link is None
 print(f'Checked {len(pages)} pages, {len(records)} search targets and {len(rules)} Golden Rules.')
+
+review = pages[ROOT / 'review/index.html']
+cards = json.loads(review.select_one('#review-data').string)
+assert len(review.select('.flashcard')) == len(cards)
+assert len({c['id'] for c in cards}) == len(cards)
+for item in cards:
+    digest = hashlib.sha256(item['statement'].encode()).hexdigest()[:16]
+    assert item['id'] == item['chapter'] + ':' + digest
+    check_link(ROOT / 'review/index.html', item['href'])
+practice = pages[ROOT / 'practice/index.html']
+by_chapter = {doc.body['data-chapter']: doc for doc in pages.values() if doc.article}
+for chapter, page in by_chapter.items():
+    raw = json.loads(Path(f'content/flashcards/{chapter}.json').read_text())['cards']
+    deck = [c for c in cards if c['chapter'] == chapter]
+    for card, expected in zip(deck, raw, strict=True):
+        assert all(card[k] == v for k, v in expected.items())
+    questions = json.loads(Path(f'content/quizzes/{chapter}.json').read_text())['questions']
+    for li, q in zip(page.select('.questions > li'), questions, strict=True):
+        initial_case = {o.text[0].isupper() for o in li.select('ol li') if o.text[0].isalpha()}
+        assert len(initial_case) <= 1, (chapter, q)
+        assert q['answer'] == int(li['data-answer']) and q['quote'] == li.blockquote.text
+        for option, source in zip(li.select('ol li'), q['options'], strict=True):
+            assert option.text in (source, source[:1].upper() + source[1:])
+assert len(practice.select('.questions > li')) == sum(len(doc.select('.questions > li')) for doc in by_chapter.values())
+print(f"Review has {len(cards)} cards. Practice has {len(practice.select('.questions > li'))} questions.")

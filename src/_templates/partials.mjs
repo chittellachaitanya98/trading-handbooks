@@ -2,7 +2,7 @@ export const sectionName = book => book.kind === 'section' ? e(book.label ?? boo
 import { escape as e, slug } from '../tools/chapter.mjs';
 
 const roman = book => book.kind === 'section' ? `<span class="roman section-mark" aria-hidden="true">●</span>` : `<span class="roman"><span class="volume-label">Volume </span>${e(book.roman)}</span>`;
-const progress = id => `<span class="progress" aria-hidden="true"><span data-progress="${id}"></span></span>`;
+const progress = id => `<span class="read-mark" data-progress="${id}" hidden></span>`;
 
 function row(chapter, prefix, current, full) {
   const active = chapter === current;
@@ -22,7 +22,7 @@ function row(chapter, prefix, current, full) {
 export function tree(books, prefix, current, full = false) {
   const groups = books.map(book => {
     const href = book.chapters.find(c => c.href)?.href ?? `contents/index.html#book-${book.key}`;
-    const label = `${roman(book)}<a href="${prefix}${href}">${e(book.title)}</a><span class="count" aria-label="${book.chapters.length} chapters">${book.chapters.length}</span>`;
+    const label = `${roman(book)}<a href="${prefix}${href}"><span>${e(book.title)}<span class="read-count" hidden></span></span></a><span class="count" aria-label="${book.chapters.length} chapters">${book.chapters.length}</span>`;
     const rows = book.chapters.map(c => row(c, prefix, current, full)).join('\n');
     const id = `book-${book.key}`;
     if (full) return `<section><h2 id="${id}">${label}</h2><ol>${rows}</ol></section>`;
@@ -36,9 +36,18 @@ export function tree(books, prefix, current, full = false) {
 
 export function outline(chapter) {
   if (!chapter.outline.length) return '';
-  const list = chapter.outline.map(({ id, title }) => {
-    const label = e(title).replace(/^(Fig\. \S+)/, '<span class="fig-no">$1</span>');
-    return `<li><a href="#${encodeURIComponent(id)}" data-anchor="${e(id)}">${label}</a></li>`;
+  const list = chapter.outline.map(({ id, title, isFigure }) => {
+    let label = e(title);
+    if (isFigure) {
+      const [, number, caption] = /^(Fig\. \S+)\s*(.*)$/.exec(title);
+      let name = caption.split(/(?<!\d),|,(?!\d)|:| with | and the |—/i)[0].trim();
+      if (name.length > 48) {
+        const cut = name.lastIndexOf(' ', 47);
+        name = name.slice(0, cut > 0 ? cut : 47) + '…';
+      }
+      label = `<span class="fig-no">${e(number)}</span> ${e(name)}`;
+    }
+    return `<li><a href="#${encodeURIComponent(id)}" data-anchor="${e(id)}"${isFigure ? ` title="${e(title)}"` : ''}>${label}</a></li>`;
   }).join('');
   return `<nav class="outline" aria-label="On this page">
     <p class="label">On this page</p><ol>${list}</ol></nav>
@@ -55,14 +64,22 @@ export function pager(prev, next) {
   return `<nav class="pager" aria-label="Chapters">${card(prev, '← Previous', 'prev')}${card(next, 'Next →', 'next')}</nav>`;
 }
 
-export function quiz(data) {
+function optionList(options) {
+  const mixed = options.some(s => /^[A-Z]/.test(s)) && options.some(s => /^[a-z]/.test(s));
+  return options.map(option => {
+    const label = mixed ? option[0].toUpperCase() + option.slice(1) : option;
+    return `<li>${e(label)}</li>`;
+  }).join('');
+}
+
+export function quiz(data, practice = false) {
   if (!data?.questions.length) return '';
-  const list = data.questions.map(question => `<li data-answer="${question.answer}">
-    <p>${e(question.q)}</p><ol>${question.options.map(option => `<li>${e(option)}</li>`).join('')}</ol>
+  const list = data.questions.map(question => `<li data-answer="${question.answer}"${practice ? ` data-book="${question.book}"` : ''}>
+    <p>${e(question.q)}</p><ol>${optionList(question.options)}</ol>
     <details><summary>Answer</summary><strong>${e(question.options[question.answer])}</strong>
-    <blockquote>${e(question.quote)}</blockquote></details></li>`).join('');
+    <blockquote>${e(question.quote)}</blockquote></details>${practice ? `<a href="../${question.href}#self-check">${e(question.title)}</a>` : ''}</li>`).join('');
   return `<section class="quiz" aria-labelledby="self-check">
-    <header><h2 id="self-check">Self-check</h2><span class="counter label"></span></header>
+    <header><h2 id="self-check">${practice ? 'Questions' : 'Self-check'}</h2><span class="best label"></span><span class="counter label"></span></header>
     <ol class="questions">${list}</ol>
     <div class="exercise" hidden>
       <p class="prompt" tabindex="-1"></p><div class="options"></div>
@@ -74,11 +91,13 @@ export function glossary(books, terms) {
   const entries = terms.map(item => {
     const book = books.find(b => b.key === item.book);
     const chapter = book.chapters.find(c => c.id === item.chapter);
-    const href = chapter.href;
+    const entry = item.context && chapter.entries.find(entry => entry.snippets.some(s => s.includes(item.context)));
+    const href = entry?.href ?? chapter.href;
     const definition = item.emphasis
       ? `${e(item.emphasis)}<details><summary>Full sentence</summary>${e(item.definition)}</details>`
       : e(item.definition);
-    return `<div id="${slug(item.term)}"><dt>${e(item.term)}</dt><dd>${item.context ? `<p>${e(item.context)}</p>` : ''}${definition}
+    return `<div id="${slug(item.term)}"><dt>${e(item.term)}</dt><dd>${definition}
+      ${item.context ? `<p class="source-context"><strong>In the source:</strong> ${e(item.context)}</p>` : ''}
       <a href="../${href}">${book.kind === 'section' ? e(book.label ?? book.title) : 'Book ' + e(book.roman)} · ${e(chapter.title)}</a></dd></div>`;
   }).join('\n');
   return `<label class="label" hidden>Filter glossary<input type="search" autocomplete="off"></label>
@@ -87,9 +106,12 @@ export function glossary(books, terms) {
 
 export function actions(prefix, path) {
   return `<div class="actions">
+    ${path === 'contents/index.html' ? '<a href="#clips">Clips</a>' : ''}
     ${path === 'contents/index.html' ? '' : `<a href="${prefix}contents/index.html">Full contents</a>`}
     ${path === 'glossary/index.html' ? '' : `<a href="${prefix}glossary/index.html">Glossary</a>`}
     <button type="button" data-dialog="golden-rules" hidden>Golden Rules <kbd>[G]</kbd></button>
+    ${path === 'review/index.html' ? '' : `<a href="${prefix}review/index.html">Review</a>`}
+    ${path === 'practice/index.html' ? '' : `<a href="${prefix}practice/index.html">Practice</a>`}
     <button type="button" data-dialog="search" hidden>Search <kbd>[Ctrl K]</kbd></button>
   </div>`;
 }

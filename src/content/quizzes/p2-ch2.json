@@ -5,7 +5,8 @@
       "q": "What is the minimum number of touches to draw a line?",
       "options": [
         "at least two",
-        "three or more"
+        "three or more",
+        "one"
       ],
       "answer": 0,
       "quote": "Use at least two touches to draw a line."
@@ -20,10 +21,11 @@
       "quote": "The lower line must be steeper than the upper line."
     },
     {
-      "q": "When do you count a breakout?",
+      "q": "Count a breakout only when ___.",
       "options": [
-        "when a candle closes outside the line",
-        "when price rises into the pattern"
+        "a candle closes outside the line",
+        "price rises into the pattern",
+        "Both lines rise"
       ],
       "answer": 0,
       "quote": "Count a breakout only when a candle closes outside the line."
@@ -42,7 +44,9 @@
       "q": "Where do you draw the neckline for a head and shoulders top?",
       "options": [
         "through the two troughs",
-        "through the highest high between the two lows"
+        "through the highest high between the two lows",
+        "through the highs",
+        "through candle bodies"
       ],
       "answer": 0,
       "quote": "Draw the neckline through the two troughs."

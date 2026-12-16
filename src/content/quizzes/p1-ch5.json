@@ -4,8 +4,9 @@
     {
       "q": "Which average do you subtract from the 12-period average?",
       "options": [
-        "26-period exponential moving average",
-        "9-period EMA of MACD"
+        "26-period EMA",
+        "9-period EMA",
+        "12-period EMA"
       ],
       "answer": 0,
       "quote": "MACD (Moving Average Convergence Divergence) is a momentum indicator that subtracts a 26-period exponential moving average from a 12-period one, so it shows whether the short-term trend is pulling away from, or falling back toward, the longer-term trend."
@@ -14,7 +15,8 @@
       "q": "What do shrinking histogram bars warn you about?",
       "options": [
         "momentum is turning up",
-        "momentum is fading"
+        "momentum is fading",
+        "the downtrend is ending"
       ],
       "answer": 1,
       "quote": "Shrinking bars warn that momentum is fading before the lines cross."

@@ -11,10 +11,11 @@
       "quote": "An S/R flip happens when price breaks through a level and the old resistance becomes new support (bullish flip), or the old support becomes new resistance (bearish flip)."
     },
     {
-      "q": "When do traders on the wrong side of the break act?",
+      "q": "Why it works: traders on the wrong side of the break act when ___.",
       "options": [
-        "on big volume",
-        "when price returns to their entry"
+        "price breaks through a level",
+        "price returns to their entry",
+        "the candle closes back inside"
       ],
       "answer": 1,
       "quote": "Why it works: traders on the wrong side of the break act when price returns to their entry."
@@ -23,7 +24,8 @@
       "q": "What does a retest entry give you?",
       "options": [
         "a tight stop",
-        "a guarantee"
+        "a guarantee",
+        "a candle trigger"
       ],
       "answer": 0,
       "quote": "A retest entry gives a tight stop and a clear point where the idea is wrong."

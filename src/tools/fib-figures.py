@@ -73,28 +73,31 @@ def time_axis(out, i_from, i_to, x0, step, yb, every_hours=6, small=False):
 
 def overview(small=False):
     text.minsize = 17 if small else 17
-    W, H = (420, 640) if small else (960, 560)
-    L_, R = (66, 372) if small else (84, 876)
+    start = idx['2026-12-14 12:00'] if small else 0
+    W, H = (420, 880) if small else (960, 560)
+    L_, R = (72, 372) if small else (84, 876)
     T, B = 46, H - 44
     pmin, pmax = 43000, 49000
     y = lambda p: B - (p - pmin) / (pmax - pmin) * (B - T)
-    o = [f'<svg class="fib-chart" viewBox="0 0 {W} {H}" role="img" aria-label="BTC 15-minute candles from Dec 12 to Dec 15 with the three drop-and-bounce swings numbered 1 to 3">']
+    since = 'Dec 14 12:00' if small else 'Dec 12'
+    o = [f'<svg class="fib-chart" viewBox="0 0 {W} {H}" role="img" aria-label="BTC 15-minute candles from {since} to Dec 15 with the three drop-and-bounce swings numbered 1 to 3">']
     price_axis(o, y, range(43000, 49001, 1000), L_, R, small)
-    step = candles(o, rows, L_, R, y, 0, len(rows) - 1, 0.8)
-    time_axis(o, 0, len(rows) - 1, L_, step, H - 16, 6 if not small else 12, small)
-    text(o, L_, 24, 'OKX BTC-USDT perpetual · 15-minute · ET', INK2, 13)
+    step = candles(o, rows, L_, R, y, start, len(rows) - 1, 0.8)
+    time_axis(o, start, len(rows) - 1, L_, step, H - 16, 6 if not small else 12, small)
+    if small:
+        text(o, L_, H - 16, '14 Dec', INK2, 12, 'middle')
+        text(o, L_ + (idx['2026-12-15 12:00'] - start + .5) * step, H - 16, '12:00', INK2, 12, 'middle')
+    text(o, 10 if small else L_, 24, 'OKX BTC-USDT perpetual · 15-minute · ET', INK2, 13)
     for s in SWINGS:
         ih, il, ip = idx[s['hi'][0]], idx[s['lo'][0]], idx[s['pk'][0]]
-        X = lambda i: L_ + (i + 0.5) * step
+        X = lambda i: L_ + (i - start + 0.5) * step
         pts = f'{X(ih):.1f},{y(s["hi"][1]):.1f} {X(il):.1f},{y(s["lo"][1]):.1f} {X(ip):.1f},{y(s["pk"][1]):.1f}'
         o.append(f'<polyline points="{pts}" fill="none" stroke="{COB}" stroke-width="1.6" stroke-dasharray="5 4" opacity=".9"/>')
         for i, p, lab, dy in ((ih, s['hi'][1], fmt(s['hi'][1]), -9), (il, s['lo'][1], fmt(s['lo'][1]), 18), (ip, s['pk'][1], fmt(s['pk'][1]), -9)):
             o.append(f'<circle cx="{X(i):.1f}" cy="{y(p):.1f}" r="3.2" fill="{COB}"/>')
         # numbered badge at the drop low
-        badge(o, X(il), y(s['lo'][1]) + (34 if not small else 36), s['n'])
-        text(o, X(il), y(s['lo'][1]) + (62 if not small else 64), s['name'], INK, 13, 'middle', 700)
-        # price labels
-        pass
+        badge(o, X(il), y(s['lo'][1]) + (34 if not small else 50), s['n'])
+        text(o, X(il), y(s['lo'][1]) + (62 if not small else 80), s['name'], INK, 13, 'middle', 700)
     lab_pos = [
         ('45,885', '2026-12-14 19:00', 45885, -14, 'end'),
         ('46,150', '2026-12-15 07:30', 46150, -16, 'middle'),
@@ -104,26 +107,17 @@ def overview(small=False):
         ('44,100', '2026-12-15 19:00', 44100, 6, 'end'),
         ('45,222', '2026-12-15 23:00', 45222, -16, 'end'),
     ]
-    if small:
-        lab_pos = []
-    if False:
-        lab_pos = [
-            ('45,885', '2026-12-14 19:00', 45885, -14, 'end'),
-            ('46,150', '2026-12-15 07:30', 46150, -34, 'middle'),
-            ('45,850', '2026-12-15 13:00', 45850, -32, 'start'),
-            ('43,652', '2026-12-15 01:45', 43652, -14, 'end'),
-            ('44,620', '2026-12-15 10:15', 44620, 24, 'start'),
-            ('44,100', '2026-12-15 19:00', 44100, 6, 'start'),
-            ('45,222', '2026-12-15 23:00', 45222, -14, 'middle'),
-        ]
-    step_all = (R - L_) / len(rows)
+    # The narrow plot has room for one label directly below each low,
+    # then the badge and name. Stagger the two adjacent morning highs.
     for lab, t, p, dy, anc in lab_pos:
-        xx = L_ + (idx[t] + 0.5) * step_all
+        xx = L_ + (idx[t] - start + 0.5) * step
+        if small:
+            dy, anc = {
+                45885: (-16, 'start'), 46150: (-18, 'middle'),
+                45850: (-12, 'start'), 45222: (-16, 'middle')
+            }.get(p, (24, 'middle'))
         dx = {'start': 8, 'end': -8, 'middle': 0}[anc]
         text(o, xx + dx, y(p) + dy, lab, COB if lab in ('43,652', '44,620', '44,100') else INK, 13, anc, 700)
-    # last price
-    last = rows[-1]; xl = L_ + (len(rows) - 0.5) * step
-    pass
     o.append('</svg>')
     return ''.join(o)
 
@@ -131,7 +125,7 @@ def afternoon(small=False, interactive=False):
     i0 = idx['2026-12-15 11:00']; i1 = len(rows) - 1
     text.minsize = 17
     if small:
-        W = 420; L_, R = 66, 404; T = 44
+        W = 420; L_, R = 54, 404; T = 44
         plot_b = 420; H = plot_b + 40 + 4 * 26 + 10
     else:
         W, H = 960, 580; L_, R = 84, 740; T = 40; plot_b = H - 44
@@ -165,7 +159,7 @@ def afternoon(small=False, interactive=False):
     text(o, L_, 24, 'Afternoon swing · 15-minute · ET', INK2, 13)
     if small:
         # level key under the chart, two columns
-        yy = B + 62
+        yy = B + 82
         text(o, L_, yy - 26, 'golden pocket', COB, 12, 'start', 700)
         order = [LEVELS[5], LEVELS[4], LEVELS[3], LEVELS[2], LEVELS[1], LEVELS[0]]
         for k, (s_, p) in enumerate(order):

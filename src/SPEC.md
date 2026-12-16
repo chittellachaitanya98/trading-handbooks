@@ -2,7 +2,7 @@
 
 ## Scope and navigation
 
-The cover opens the contents. The reader has a book tree, a chapter column and an outline with scroll tracking. Below 1200 px the outline moves into the article. Below 768 px the tree opens in a drawer. Books I, II and III contain all 25 canvas chapters. Book IV contains the 13 playbook chapters. Previous and next links follow published order across books.
+The cover opens the contents. The reader has a book tree, a chapter column and an outline with scroll tracking. Below 1200 px the outline moves into the article. Below 768 px the tree opens in a drawer. Books I, II and III contain all 25 canvas chapters. Book IV contains the 13 playbook chapters. The Live lessons section follows the four volumes and contains one additional chapter. Previous and next links follow published order across books.
 
 Routes are relative to the deployment folder. Source citations use the original links and load only on activation. The cover is `index.html`, the reference pages are `contents/index.html` and `glossary/index.html`, and chapters use `read/<book>/<slug>/index.html`. Headings, figures and lesson steps have stable fragment targets. The error page computes a relative base for nested paths under `/trading-handbooks/`.
 
@@ -14,6 +14,12 @@ Routes are relative to the deployment folder. Source citations use the original 
 - Cards use Show answer and Show question. Enter and Space activate the button. Arrow keys change cards. A live region announces the new face and the counter includes the title. Selecting text preserves the current face.
 - Quiz choices appear in random order. The next button refers to the verdict and verbatim quote. The last question offers another attempt.
 - Without JavaScript the cover uses its poster. Chapters, both card faces, steps, answers, Golden Rules and source charts remain readable. Reduced motion shows final states. Use local fonts and libraries. Use the Desk lab light and dark palettes. Check both themes at 390 and 1440 px for 12 px minimum rendered text, targets of at least 24 px, no page overflow and no external requests.
+
+## Local study and offline use
+
+- `practice/index.html` and `review/index.html` use the reference template. The static question lists and card posters work without scripts. The review page embeds the checked cards and chapter links as JSON. Practice uses a new seed per attempt for both question order and option order.
+- `th:progress:v1` stores chapter completion, last and best self-check scores, question totals and dates. The practice record retains the best fraction. `th:srs:v1` maps card IDs to a Leitner box and a local calendar day number. Boxes 1 through 5 use intervals of 0, 1, 3, 7 and 16 days. The Practice reset clears both records after confirmation. The reading preference in `th:reading:v1` remains independent.
+- The relative manifest and worker share the deployment directory. The build hashes the worker template and output files. The shell includes Review and Practice. The worker refreshes saved HTML in the background. Cache other assets on first use, including the WebGL module when the cover requests it. Bypass MP4 and range requests.
 
 ## Data contract
 

@@ -12,12 +12,12 @@
       "answer": 2
     },
     {
-      "q": "What do we trade on?",
+      "q": "We all trade on ___ and expected results.",
       "quote": "We all trade on price action and expected results.",
       "options": [
-        "70% win rate",
-        "price action and expected results",
-        "100% win"
+        "your reward",
+        "price action",
+        "the direction"
       ],
       "answer": 1
     },

@@ -14,16 +14,19 @@
       "q": "Which volume do you subtract from market buy volume to get CVD?",
       "options": [
         "Resting limit bids",
-        "market sell volume"
+        "market sell volume",
+        "Resting limit asks",
+        "market buy volume"
       ],
       "answer": 1,
       "quote": "CVD is the running total of market buy volume minus market sell volume."
     },
     {
-      "q": "Which orders absorb many market orders while price stays still?",
+      "q": "___ take many market orders and price does not move.",
       "options": [
         "Large resting orders",
-        "Market sell"
+        "market sells",
+        "buyers who lift asks"
       ],
       "answer": 0,
       "quote": "Large resting orders take many market orders and price does not move."

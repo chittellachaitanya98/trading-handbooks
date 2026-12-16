@@ -32,12 +32,11 @@
       "answer": 0
     },
     {
-      "q": "Which side is crowded when funding is high and positive?",
+      "q": "If the funding rate is high and positive, the ___ side is crowded.",
       "quote": "If the funding rate is high and positive, the long side is crowded.",
       "options": [
-        "Dip buyers",
-        "the long side",
-        "Shorts"
+        "short",
+        "long"
       ],
       "answer": 1
     },

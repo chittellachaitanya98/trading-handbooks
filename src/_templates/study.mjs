@@ -1,4 +1,5 @@
 import { escape as e, plain } from '../tools/chapter.mjs';
+import { clipPlate } from './clips.mjs';
 
 function lesson({ id, data, title, steps, type, figure }) {
   const list = steps.map(step => {
@@ -40,8 +41,8 @@ function mini(name, figures) {
   return `<svg class="${e(name)}" viewBox="0 0 260 140" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${drawing}</svg>`;
 }
 
-function deck({ cards }, figures) {
-  const stack = cards.map(c => `<div class="flashcard">
+function posters(cards, figures) {
+  return cards.map(c => `<div class="flashcard">
     <div class="strip label">${c.strip.map(e).join(' · ')}</div>
     <div class="faces">
       <div class="front">
@@ -57,6 +58,9 @@ function deck({ cards }, figures) {
     </div>
     <button class="flip" hidden>Show answer</button>
   </div>`).join('');
+}
+
+function deck(stack) {
   return `<section class="deck study" id="flashcards" aria-labelledby="deck-title">
     <header><h2 id="deck-title">Flashcards</h2>
       <div class="controls" hidden><button aria-label="Previous card">←</button>
@@ -98,6 +102,12 @@ export function addStudy(chapter, stage, cards, quiz) {
     const anchor = chapter.outline.findLastIndex(item => html.indexOf(`id="${item.id}"`) < after);
     chapter.outline.splice(anchor + 1, 0, { id, title, study: true });
     html = html.slice(0, after) + markup + html.slice(after);
+  }
+  function afterFigure(number) {
+    const plate = [...html.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi)]
+      .find(match => match[0].includes(`data-fig="${number}"`));
+    if (!plate) throw Error(`Missing figure ${number} in ${chapter.id}`);
+    return plate.index + plate[0].length;
   }
   if (chapter.id === 'p2-ch4') {
     html = html.replace('</dl>', '</dl><a class="related" href="../../pb/price-cvd-oi/index.html#explorer">See the OI and CVD explorer</a>');
@@ -167,12 +177,17 @@ export function addStudy(chapter, stage, cards, quiz) {
       if (step.note) check(step.note);
       if (stage.type === 'figure' && !figures.has(step.figure ?? stage.figure)) throw Error('Missing step figure');
     });
-    const plate = [...html.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi)]
-      .find(match => stage.afterFigure && match[0].includes(`data-fig="${stage.afterFigure}"`));
-    if (stage.afterFigure && !plate) throw Error('Missing stage anchor in ' + chapter.id);
-    insert(plate ? plate.index + plate[0].length : html.length, lesson(stage), stage.id, stage.title);
+    insert(stage.afterFigure ? afterFigure(stage.afterFigure) : html.length, lesson(stage), stage.id, stage.title);
+  }
+  for (const clip of chapter.clips) {
+    const anchor = 'clip-' + clip.id;
+    insert(afterFigure(clip.afterFigure), clipPlate(clip), anchor, 'Explainer clip');
+    chapter.entries.push({ book: chapter.book.title, chapter: chapter.title, subtopic: 'Explainer clip · ' + clip.title,
+      anchor, href: chapter.href + '#' + anchor, snippets: clip.transcript.flat() });
   }
   if (cards?.cards.length) {
+    chapter.cards = cards.cards;
+    chapter.posters = posters(cards.cards, figures);
     const block = /<div\b[^>]*class=["']proscons["'][^>]*>/i.exec(html);
     let end = html.length;
     if (block) {
@@ -182,7 +197,7 @@ export function addStudy(chapter, stage, cards, quiz) {
         if (!depth) { end = block.index + tag.index + tag[0].length; break; }
       }
     }
-    insert(end, deck(cards, figures), 'flashcards', 'Flashcards');
+    insert(end, deck(chapter.posters), 'flashcards', 'Flashcards');
   }
   if (quiz?.questions.length) chapter.outline.push({ id: 'self-check', title: 'Self-check', study: true });
   return html;

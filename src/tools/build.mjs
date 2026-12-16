@@ -1,4 +1,8 @@
 import * as fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { head } from '../_templates/head.mjs';
+import { practice, review } from '../_templates/learning.mjs';
+import { clipList } from '../_templates/clips.mjs';
 import { dirname } from 'node:path';
 import { annotate, escape, plain, slug } from './chapter.mjs';
 import { addStudy } from '../_templates/study.mjs';
@@ -36,6 +40,16 @@ const books = [];
 const ids = new Set();
 const routes = new Set();
 const search = [];
+const clips = await json('content/clips.json');
+const clipFiles = new Set();
+for (const { id } of clips) {
+  if (!/^[\w-]+$/.test(id) || clipFiles.has(`assets/clips/${id}.mp4`)) throw Error('Invalid or duplicate clip: ' + id);
+  for (const ext of ['mp4', 'poster.webp', 'poster.jpg', 'vtt']) {
+    const file = `assets/clips/${id}.${ext}`;
+    await fs.access(file);
+    clipFiles.add(file);
+  }
+}
 for (const path of await files('content/books/*/book.json')) {
   const book = await json(path);
   if (!/^[\w-]+$/.test(book.key) || books.some(b => b.key === book.key)) throw Error(`Invalid or duplicate key in ${path}`);
@@ -79,6 +93,7 @@ for (const book of books) {
     Object.assign(chapter, annotate(chapter, () => `${book.order}.${++figure}`));
     chapter.explorer = await studyData('explorers', chapter.id);
     chapter.quiz = await studyData('quizzes', chapter.id);
+    chapter.clips = clips.filter(clip => clip.chapter === chapter.id);
     const stage = await studyData('stages', chapter.id);
     if (stage && !/^[\w-]+$/.test(stage.id)) throw Error(`Invalid stage id: ${stage.id}`);
     chapter.html = addStudy(chapter, stage, await studyData('flashcards', chapter.id), chapter.quiz);
@@ -87,6 +102,22 @@ for (const book of books) {
 }
 
 const published = books.flatMap(b => b.chapters);
+for (const clip of clips) {
+  if (!ids.has(clip.chapter)) throw Error('Unknown clip chapter: ' + clip.chapter);
+}
+for (const path of await files('content/flashcards/*.json')) {
+  if (!ids.has(path.split('/').at(-1).slice(0, -5))) throw Error('Unknown flashcard chapter: ' + path);
+}
+const offlineMessage = 'This page is not saved on this device. Connect to the internet to open it.';
+for (const [anchor, name, path, snippets] of [
+  ['review', 'Review', 'review/index.html', ['Flashcards · Spaced repetition']],
+  ['practice', 'Practice', 'practice/index.html', ['Mixed quiz questions']],
+  ['offline', 'You are offline', 'offline.html', [offlineMessage]],
+  ['clips', 'Clips', 'contents/index.html', clips.map(clip => clip.title)]
+]) {
+  search.unshift({ book: 'The Trading Handbooks', chapter: name, subtopic: '', anchor,
+    href: path + '#' + anchor, snippets });
+}
 const volumes = books.filter(b => b.kind !== 'section');
 const rules = (await json('content/golden-rules.json')).rules;
 const terms = (await json('content/glossary.json')).terms;
@@ -111,8 +142,9 @@ await fs.rm(dist, { recursive: true, force: true });
 await fs.mkdir(dist);
 for (const dir of ['assets', 'vendor']) {
   await fs.cp(dir, dist + '/' + dir, { recursive: true, filter: async path =>
+    !['assets/fonts-src', 'assets/js/search-local.js', 'assets/js/playbook.js', 'vendor/anime.min.js'].includes(path) &&
     !path.split('/').some(part => part.startsWith('.')) &&
-    (path === 'vendor/LICENSES.txt' || (await fs.lstat(path)).isDirectory() || /\.(?:js|css|woff2)$/.test(path)) });
+    (path === 'vendor/LICENSES.txt' || clipFiles.has(path) || (await fs.lstat(path)).isDirectory() || /\.(?:js|css|woff2|png)$/.test(path)) });
 }
 async function output(path, data) {
   path = dist + '/' + path;
@@ -125,6 +157,8 @@ async function render(path, template, fields, current) {
   const source = await read(`_templates/${template}.html`);
   const values = {
     PREFIX: prefix,
+    HEAD: head(prefix, template === 'reference' ? fields.ID : template, current),
+    PAGE_CLASS: 'toc',
     TOC: source.includes('{{TOC}}') ? tree(books, prefix, current) : '',
     ACTIONS: actions(prefix, path),
     DIALOGS: dialogs(prefix, rules),
@@ -134,18 +168,25 @@ async function render(path, template, fields, current) {
     if (!Object.hasOwn(values, key)) throw Error(`Unknown template field: ${key}`);
     return values[key];
   });
-  await output(path, html);
+  const page = html.replace('</body>', `  <footer class="print-url" hidden>${path}</footer>\n</body>`);
+  await output(path, page.replace(/<img\b[^>]*>/gi, tag => tag.replace(/^<img/i,
+    '<img' + (/\sloading=/i.test(tag) ? '' : ' loading="lazy"') + (/\sdecoding=/i.test(tag) ? '' : ' decoding="async"'))));
 }
 
 await output('.nojekyll', '');
-await output('404.html', await read('_templates/404.html'));
+await output('manifest.webmanifest', await read('manifest.webmanifest'));
+await render('404.html', '404', { ID: 'not-found', TITLE: 'Page not found', CODE: '404', MESSAGE: 'Check the address. Use the contents to find a chapter.' });
+await render('offline.html', '404', { ID: 'offline', TITLE: 'You are offline', CODE: 'Offline', MESSAGE: offlineMessage });
+await render('review/index.html', 'reference', { TITLE: 'Review', ID: 'review', PAGE_CLASS: '', BODY: review(books, published) });
+await render('practice/index.html', 'reference', { TITLE: 'Practice', ID: 'practice', PAGE_CLASS: '', BODY: practice(books, published) });
 await render('index.html', 'index', {
   CHAPTERS: published.length,
   COUNT: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][volumes.length] ?? volumes.length,
   VOLUMES: volumes.map(b => `<li><span class="roman">${escape(b.roman)}</span><span>${escape(b.title)}</span></li>`).join('\n'),
   META: escape(books.find(b => b.pageMeta)?.pageMeta ?? ''),
 });
-await render('contents/index.html', 'reference', { TITLE: 'Contents', ID: 'contents', BODY: tree(books, '../', null, true) });
+await render('contents/index.html', 'reference', { TITLE: 'Contents', ID: 'contents',
+  BODY: tree(books, '../', null, true) + clipList(clips, published) });
 await render('glossary/index.html', 'reference', { TITLE: 'Glossary', ID: 'glossary', BODY: glossary(books, terms) });
 for (const [i, c] of published.entries()) {
   await render(c.href, 'chapter', {
@@ -153,9 +194,7 @@ for (const [i, c] of published.entries()) {
     CRUMB: c.book.kind === 'section' ? escape(c.book.label ?? c.book.title) : 'Book ' + escape(c.book.roman) + ' · ' + escape(c.book.title),
     SECTION: c.book.kind === 'section' ? escape(c.book.label ?? c.book.title) : 'Book ' + escape(c.book.roman),
     DESC: escape(c.book.kind === 'section' ? `${c.title} from ${c.book.label ?? c.book.title} of The Trading Handbooks.` : `${c.title} from Book ${c.book.roman} of The Trading Handbooks.`),
-    LESSON_JS: c.book.key === 'll' ? '<script defer src="../../../assets/js/fib-lesson.js"></script>' : '',
     ROMAN: escape(c.book.roman), KEY: c.book.key, BODY: c.html,
-    PLAYBOOK: c.html.includes('data-playbook=') ? '<script defer src="../../../assets/js/playbook.js"></script>' : '',
     HEADING: c.title !== c.heading
       ? `<span class="visually-hidden">${escape(c.title.slice(0, -c.heading.length))}</span>${escape(c.heading)}`
       : escape(c.title),
@@ -164,6 +203,21 @@ for (const [i, c] of published.entries()) {
     OUTLINE: outline(c), QUIZ: quiz(c.quiz), PAGER: pager(published[i - 1], published[i + 1]),
   }, c);
 }
-await output('search-index.json', JSON.stringify(search, null, 2) + '\n');
+await output('search-index.json', JSON.stringify(search) + '\n');
 // A classic script also works when the browser blocks fetch from file://.
 await output('assets/js/search-local.js', `document.currentScript.entries = ${JSON.stringify(search)};\n`);
+
+// Hash the complete edition, including articles that are only cached on demand.
+const worker = await read('_templates/sw.js');
+const hash = createHash('sha256').update(worker);
+const shell = [];
+for (const file of (await fs.readdir(dist, { recursive: true })).sort()) {
+  const path = dist + '/' + file;
+  if (!(await fs.stat(path)).isFile()) continue;
+  hash.update(file).update(await fs.readFile(path));
+  // WebGL is opt-in by capability and motion preference. Cache it on first use.
+  if (!file.startsWith('read/') && !file.startsWith('assets/clips/') && !['.nojekyll', 'vendor/three.trim.min.js', 'vendor/LICENSES.txt',
+      'assets/js/search-local.js'].includes(file)) shell.push('./' + file);
+}
+await output('sw.js', worker.replace('{{HASH}}', hash.digest('hex').slice(0, 16))
+  .replace('{{SHELL}}', JSON.stringify(shell)));

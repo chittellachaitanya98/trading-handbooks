@@ -2,10 +2,11 @@
   "chapter": "p1-ch8",
   "questions": [
     {
-      "q": "What path do charts suggest?",
+      "q": "Charts show where prices have been, where they are now and suggest only ___.",
       "options": [
         "the path of least resistance",
-        "a prediction"
+        "a triple bull div on the 4h",
+        "a live bearish flip on BTC"
       ],
       "answer": 0,
       "quote": "Charts show where prices have been, where they are now and suggest only the path of least resistance."
@@ -14,7 +15,9 @@
       "q": "What does the lesson on Brandt's breakout post say to wait for?",
       "options": [
         "a breakout",
-        "the retest"
+        "the retest",
+        "a divergence",
+        "momentum agreement"
       ],
       "answer": 1,
       "quote": "Wait for the retest or skip the trade."
@@ -23,7 +26,9 @@
       "q": "What does the lesson call a divergence?",
       "options": [
         "a possibility",
-        "a prediction"
+        "a prediction",
+        "a tool",
+        "a discipline"
       ],
       "answer": 0,
       "quote": "Lesson for 05: a divergence is a possibility, and where RSI sits decides how much to trust it."

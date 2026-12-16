@@ -2,10 +2,11 @@
   "chapter": "p1-ch1",
   "questions": [
     {
-      "q": "What do you read in technical analysis?",
+      "q": "Technical analysis is reading ___ (candles, levels and indicators) to decide where a trade has an edge and where it is wrong.",
       "options": [
         "price history",
-        "the exact stop"
+        "the exact stop",
+        "the big picture"
       ],
       "answer": 0,
       "quote": "Technical analysis is reading price history (candles, levels and indicators) to decide where a trade has an edge and where it is wrong."
@@ -14,16 +15,19 @@
       "q": "Which stock does the handbook use as an example of AI stocks?",
       "options": [
         "BTC",
-        "NVDA"
+        "NVDA",
+        "ETH",
+        "NASDAQ"
       ],
       "answer": 1,
       "quote": "This handbook walks one chain of decisions, from the big picture to the exact stop, using AI stocks (NVDA), BTC/ETH, gold, NASDAQ, the S&P 500 and NIFTY 50."
     },
     {
-      "q": "What does each part answer?",
+      "q": "Each part answers the question ___ leaves open: where is the level, who is fighting at it, is there momentum behind it, and what does it cost to be wrong.",
       "options": [
-        "the question the previous one leaves open",
-        "the big picture"
+        "the previous one",
+        "the big picture",
+        "the exact stop"
       ],
       "answer": 0,
       "quote": "Each part answers the question the previous one leaves open: where is the level, who is fighting at it, is there momentum behind it, and what does it cost to be wrong."

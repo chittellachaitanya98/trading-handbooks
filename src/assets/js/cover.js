@@ -5,9 +5,7 @@ let canvas = document.getElementById('cover-gl');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const portrait = matchMedia('(max-aspect-ratio: 1/1), (max-width: 43rem)');
 
-function createScene(THREE) {
-  const context = canvas.getContext('webgl2', { antialias: devicePixelRatio < 1.5, alpha: false });
-  if (!context) throw new Error('WebGL unavailable');
+function createScene(THREE, context) {
 
   const renderer = new THREE.WebGLRenderer({ canvas, context });
   renderer.debug.onShaderError = () => { throw new Error('Shader unavailable'); };
@@ -223,10 +221,12 @@ async function motion() {
   if (reduced.matches || failed) return dispose();
   const token = ++generation;
   try {
-    const THREE = await import('../../vendor/three.module.min.js');
+    const context = canvas.getContext('webgl2', { antialias: devicePixelRatio < 1.5, alpha: false });
+    if (!context) return fail();
+    const THREE = await import('../../vendor/three.trim.min.js');
     if (token !== generation || reduced.matches) return;
     if (!scene) {
-      scene = createScene(THREE);
+      scene = createScene(THREE, context);
       canvas.addEventListener('webglcontextlost', contextLost);
       canvas.addEventListener('webglcontextrestored', contextRestored);
     }

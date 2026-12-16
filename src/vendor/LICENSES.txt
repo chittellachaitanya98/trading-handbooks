@@ -3,7 +3,7 @@ Third-party software and fonts
 
 MIT License
 
-three.js r170
+three.js r170 (trimmed ESM bundle, three.trim.min.js)
 Copyright 2010-2024 Three.js Authors
 
 SVG.js 3.2.4
@@ -12,7 +12,7 @@ Copyright Wout Fierens <wout@mick-wout.com>
 Motion 11.18.2
 Copyright (c) Framer B.V. and Motion contributors
 
-anime.js 3.2.2
+anime.js 3.2.2 (source tree only)
 Copyright (c) 2023 Julian Garnier
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

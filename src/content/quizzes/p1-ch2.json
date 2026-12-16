@@ -2,10 +2,11 @@
   "chapter": "p1-ch2",
   "questions": [
     {
-      "q": "What does the candle body show?",
+      "q": "The body shows ___ and the wicks show the attempts that were rejected.",
       "options": [
         "the result",
-        "the attempts that were rejected"
+        "the high",
+        "the low"
       ],
       "answer": 0,
       "quote": "The body shows the result and the wicks show the attempts that were rejected."

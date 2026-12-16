@@ -12,11 +12,11 @@
       "quote": "Market cap is the last traded price times all coins in circulation."
     },
     {
-      "q": "What does order book depth measure near the current price?",
+      "q": "Order book depth is the dollar value of ___ near the current price.",
       "options": [
         "all coins in circulation",
-        "the dollar value of resting buy and sell orders",
-        "The real size of a cascade"
+        "resting buy and sell orders",
+        "the next group of liquidations"
       ],
       "answer": 1,
       "quote": "Order book depth is the dollar value of resting buy and sell orders near the current price."
@@ -32,11 +32,11 @@
       "quote": "A market order takes the best bids first and keeps going until the order is full."
     },
     {
-      "q": "What can stop the loop in the cascade diagram?",
+      "q": "The loop stops when pockets end or ___.",
       "options": [
-        "pockets end or real buyers arrive",
-        "Thin bids run out",
-        "Next pocket triggers"
+        "real buyers arrive",
+        "bids run out",
+        "more longs close by force"
       ],
       "answer": 0,
       "quote": "The loop stops when pockets end or real buyers arrive."

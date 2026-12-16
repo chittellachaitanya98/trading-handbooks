@@ -5,16 +5,18 @@
       "q": "What does a stop order become when price touches it?",
       "options": [
         "a pool of liquidity",
-        "a market sell order"
+        "a market sell order",
+        "a volatility buffer"
       ],
       "answer": 1,
       "quote": "A stop order becomes a market sell order when price touches it."
     },
     {
-      "q": "How far beyond the zone does the volatility buffer put the stop?",
+      "q": "Put the stop 1x to ___x ATR beyond the support or resistance zone.",
       "options": [
-        "1x to 1.5x ATR",
-        "2 times the stop distance"
+        "1.5",
+        "2.50",
+        "4.00"
       ],
       "answer": 0,
       "quote": "Put the stop 1x to 1.5x ATR beyond the support or resistance zone."

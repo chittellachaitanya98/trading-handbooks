@@ -14,8 +14,8 @@
       "q": "What does the previous box leave open?",
       "options": [
         "a question",
-        "the five boxes",
-        "Trade decision"
+        "Stop orders",
+        "Forced orders"
       ],
       "answer": 0,
       "quote": "Each box fixes a question that the box before it leaves open."

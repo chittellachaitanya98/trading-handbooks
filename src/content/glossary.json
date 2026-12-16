@@ -47,7 +47,7 @@
       "book": "p3",
       "chapter": "p3-ch3",
       "definition": "Equal highs. Short stops and breakout buy orders wait above. This is buy-side liquidity.",
-      "context": "A liquidity pool is a price zone where many resting orders wait, such as stop orders and breakout orders."
+      "context": "This is buy-side liquidity."
     },
     {
       "term": "Candlestick",
@@ -114,7 +114,7 @@
       "book": "p3",
       "chapter": "p3-ch5",
       "definition": "Much trading here. Price often slows or moves sideways. It acts as a magnet.",
-      "context": "Volume profile shows volume by price instead of volume by time."
+      "context": "High-volume node (HVN) Much trading here. Price often slows or moves sideways. It acts as a magnet."
     },
     {
       "term": "HL",
@@ -175,7 +175,7 @@
       "book": "p3",
       "chapter": "p3-ch5",
       "definition": "Little trading here. Price often moves fast through this gap.",
-      "context": "Volume profile shows volume by price instead of volume by time."
+      "context": "Low-volume node (LVN) Little trading here. Price often moves fast through this gap."
     },
     {
       "term": "MACD",
@@ -247,7 +247,8 @@
       "term": "Point of control (POC)",
       "book": "p3",
       "chapter": "p3-ch5",
-      "definition": "The price with the most traded volume."
+      "definition": "The price with the most traded volume.",
+      "context": "Point of control (POC) The price with the most traded volume."
     },
     {
       "term": "Position trading",
@@ -303,7 +304,7 @@
       "book": "p3",
       "chapter": "p3-ch3",
       "definition": "Equal lows. Long stops wait below. This is sell-side liquidity.",
-      "context": "A liquidity pool is a price zone where many resting orders wait, such as stop orders and breakout orders."
+      "context": "This is sell-side liquidity."
     },
     {
       "term": "Short stop",
@@ -358,7 +359,7 @@
       "book": "p3",
       "chapter": "p3-ch5",
       "definition": "Charts show tick volume, a count of price changes.",
-      "context": "Spot gold has no central tape."
+      "context": "Spot gold has no central tape. Charts show tick volume, a count of price changes."
     },
     {
       "term": "Volume",

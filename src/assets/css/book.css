@@ -2,6 +2,7 @@
 @import "reader.css";
 @import "plates.css";
 @import "study.css";
+@import "learning.css";
 
 :root {
   color-scheme: light dark;
@@ -17,9 +18,9 @@
   --bull: #7D97FF;
   --bear: #5B6478;
   --shadow: 0 1px 2px rgb(20 33 61 / .06), 0 8px 24px rgb(20 33 61 / .08);
-  --display: "Bricolage Grotesque", system-ui, sans-serif;
-  --text: "Newsreader", Georgia, serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --display: "Bricolage Grotesque", "Desk Symbols", system-ui, sans-serif;
+  --text: "Newsreader", "Desk Symbols", Georgia, serif;
+  --mono: "IBM Plex Mono", "Desk Symbols", ui-monospace, monospace;
   --rail: clamp(260px, 22vw, 336px);
   --gutter: clamp(18px, 4vw, 64px);
   --target: 24px;

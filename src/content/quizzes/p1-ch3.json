@@ -5,7 +5,9 @@
       "q": "What stops a fall at support?",
       "options": [
         "buying demand",
-        "selling supply"
+        "selling supply",
+        "stop orders",
+        "A wick sweep"
       ],
       "answer": 0,
       "quote": "Support is a price zone where buying demand has repeatedly been strong enough to stop a fall; resistance is a zone where selling supply has repeatedly stopped a rise."
@@ -14,7 +16,9 @@
       "q": "What do you mark around a group of wicks and closes?",
       "options": [
         "one exact line",
-        "a shaded zone"
+        "a shaded zone",
+        "a candle trigger",
+        "the next zone"
       ],
       "answer": 1,
       "quote": "Orders cluster across a band of prices, so mark a shaded zone around the wicks and closes that cluster instead of one exact line."
@@ -23,7 +27,8 @@
       "q": "Where does price close after a wick sweep through a zone?",
       "options": [
         "back inside",
-        "just beyond it"
+        "just beyond it",
+        "through the zone"
       ],
       "answer": 0,
       "quote": "A wick sweep is different: price pokes through the zone to hit stop orders, then closes back inside, which is a rejection and not a break."

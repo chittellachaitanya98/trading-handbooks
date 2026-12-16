@@ -5,7 +5,9 @@
       "q": "What sets your size?",
       "options": [
         "the stop",
-        "the candle"
+        "the candle",
+        "momentum",
+        "the location"
       ],
       "answer": 0,
       "quote": "Trade the location, confirm with the candle, check momentum for fuel, and let the stop decide your size."
@@ -14,7 +16,9 @@
       "q": "What do you use to confirm the location?",
       "options": [
         "momentum",
-        "the candle"
+        "the candle",
+        "the stop",
+        "a wick"
       ],
       "answer": 1,
       "quote": "Trade the location, confirm with the candle, check momentum for fuel, and let the stop decide your size."

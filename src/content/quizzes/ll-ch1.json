@@ -2,11 +2,12 @@
  "chapter": "ll-ch1",
  "questions": [
   {
-   "q": "Which retracement zone is the \"golden pocket\"?",
+   "q": "Where does the golden pocket begin?",
    "options": [
-    "61.8%–65%",
+    "61.8%",
     "23.6%",
-    "78.6%"
+    "78.6%",
+    "50%"
    ],
    "answer": 0,
    "quote": "61.8%–65% = the \"golden pocket\", the most-watched zone"
@@ -24,16 +25,17 @@
    "q": "The fib tells you WHERE to look. What tells you WHAT is happening?",
    "options": [
     "The candles",
-    "Extensions"
+    "Extensions",
+    "Confluence"
    ],
    "answer": 0,
    "quote": "The fib tells you WHERE to look. The candles tell you WHAT is happening."
   },
   {
-   "q": "What did the afternoon bounce do inside the golden pocket?",
+   "q": "Weaker. ___ inside the golden pocket.",
    "options": [
     "Rejected",
-    "Acceptance"
+    "stalled"
    ],
    "answer": 0,
    "quote": "Weaker. Rejected inside the golden pocket."
@@ -42,8 +44,8 @@
    "q": "What shows that sellers are in control until price reclaims the last lower high?",
    "options": [
     "Shrinking bounces + lower highs",
-    "flat/higher lows",
-    "a tightening range"
+    "Lower highs plus flat/higher lows",
+    "Extreme fear and price hugging the lower band"
    ],
    "answer": 0,
    "quote": "Shrinking bounces + lower highs = sellers in control until price reclaims the last lower high."

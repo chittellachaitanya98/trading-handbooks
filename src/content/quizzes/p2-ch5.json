@@ -4,7 +4,7 @@
     {
       "q": "Which contracts does OI count?",
       "options": [
-        "every call and put",
+        "every call and put for one stock or index and one expiry date",
         "option contracts that stay open and are not yet closed"
       ],
       "answer": 1,
@@ -14,7 +14,9 @@
       "q": "Which value is the denominator of PCR?",
       "options": [
         "total call open interest",
-        "total put open interest"
+        "total put open interest",
+        "Change in OI",
+        "option prices"
       ],
       "answer": 0,
       "quote": "PCR is total put open interest divided by total call open interest."

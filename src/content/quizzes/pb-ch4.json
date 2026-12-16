@@ -33,10 +33,10 @@
     },
     {
       "q": "Where does the middle path move the stop?",
-      "quote": "The middle path takes a partial at TP1, then moves the stop to a structure level.",
+      "quote": "The middle path takes a partial at TP1, then moves the stop to a structure level. For a long, set that level below the last higher low.",
       "options": [
         "breakeven",
-        "TP3",
+        "the last higher low",
         "a structure level"
       ],
       "answer": 2

@@ -5,21 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{TITLE}} — The Trading Handbooks</title>
   <meta name="description" content="{{DESC}}">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F5F1">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1320">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="{{PREFIX}}assets/css/book.css">
-  <script defer src="{{PREFIX}}vendor/motion.min.js"></script>
-  <script defer src="{{PREFIX}}assets/js/motion.js"></script>
-  <script defer src="{{PREFIX}}vendor/svg.min.js"></script>
-  <script defer src="{{PREFIX}}assets/js/rr-math.js"></script>
-  <script defer src="{{PREFIX}}assets/js/study.js"></script>
-  <script defer src="{{PREFIX}}assets/js/explorer.js"></script>
-  {{PLAYBOOK}}
-  <script defer src="{{PREFIX}}assets/js/plates.js"></script>
-  <script defer src="{{PREFIX}}assets/js/book.js"></script>
-  <link rel="stylesheet" href="{{PREFIX}}assets/css/fib.css">
-  {{LESSON_JS}}
+  {{HEAD}}
 </head>
 <body class="reader" data-chapter="{{ID}}">
   <a class="skip-link" href="#chapter">Skip to chapter</a>
@@ -41,11 +27,13 @@
     </div>
     <div class="toc">{{TOC}}</div>
     {{ACTIONS}}
+    <p class="key-help reading-help" hidden>Press R to turn reading mode on or off.</p>
   </nav>
   <main id="chapter" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Breadcrumbs">
       <a href="{{PREFIX}}contents/index.html#book-{{KEY}}">{{CRUMB}}</a>
       <span aria-hidden="true">›</span><span aria-current="page">{{TITLE}}</span>
+      <button class="reading-toggle" type="button" aria-pressed="false" aria-keyshortcuts="r" hidden>Reading mode <kbd>[R]</kbd></button>
     </nav>
     {{OUTLINE}}
     <article>

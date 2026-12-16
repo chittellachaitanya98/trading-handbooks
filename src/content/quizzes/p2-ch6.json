@@ -12,10 +12,11 @@
       "quote": "Compression: the range gets tight."
     },
     {
-      "q": "When do you enter a breakout trade?",
+      "q": "Enter only after ___ on higher volume.",
       "options": [
-        "while candles get smaller",
-        "after a candle body closes outside the range on higher volume"
+        "A wick pushes outside the range",
+        "a candle body closes outside the range",
+        "The candle closes back inside the range"
       ],
       "answer": 1,
       "quote": "Enter only after a candle body closes outside the range on higher volume."
@@ -24,7 +25,9 @@
       "q": "What does old resistance become on the retest?",
       "options": [
         "support",
-        "the measured move"
+        "the measured move",
+        "a target",
+        "the stop"
       ],
       "answer": 0,
       "quote": "Old resistance becomes support."
@@ -33,7 +36,8 @@
       "q": "What do you add to the breakout level for the measured move?",
       "options": [
         "the range height",
-        "the stop"
+        "the stop",
+        "old resistance"
       ],
       "answer": 0,
       "quote": "Add the range height to the breakout level."
@@ -41,8 +45,10 @@
     {
       "q": "What makes a fakeout more likely?",
       "options": [
-        "Thin volume and news events",
-        "higher volume"
+        "Thin volume",
+        "higher volume",
+        "a close outside",
+        "A retest"
       ],
       "answer": 0,
       "quote": "Thin volume and news events make fakeouts more likely."

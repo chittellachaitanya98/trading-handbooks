@@ -22,10 +22,11 @@
       "quote": "Expectancy = 0.4 x 2 - 0.6 x 1 = 0.2R."
     },
     {
-      "q": "What is slippage?",
+      "q": "Slippage is the gap between ___ and the price you get.",
       "options": [
-        "the gap between the price you expect and the price you get",
-        "your planned risk in dollars"
+        "the price you expect",
+        "flat support",
+        "resistance"
       ],
       "answer": 0,
       "quote": "Slippage is the gap between the price you expect and the price you get."
@@ -34,7 +35,8 @@
       "q": "How many units does the example use for a stop distance of 2.50 dollars?",
       "options": [
         "100",
-        "40"
+        "40",
+        "10,000"
       ],
       "answer": 1,
       "quote": "If the stop distance is 2.50 dollars, buy 40 units."
