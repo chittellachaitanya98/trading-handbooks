@@ -1,0 +1,405 @@
+{
+ "note": "Every on-screen string and caption is copied verbatim from the chapter source. Scene times in seconds at 30 fps, 1280x720.",
+ "clips": [
+  {
+   "id": "candlesticks",
+   "title": "Candlesticks and the bull vs. bear fight",
+   "chapter": "read/p1/candlesticks/",
+   "source": "clip-sources/candlesticks.txt",
+   "duration": 35,
+   "poster": 12,
+   "scenes": [
+    {
+     "s": 0,
+     "e": 7,
+     "name": "Title",
+     "text": [
+      "Candlesticks and the bull vs. bear fight"
+     ],
+     "caption": "A candlestick is one price bar for a chosen period (1 minute, 1 day, 1 week) that records four prices: the open, the high, the low and the close."
+    },
+    {
+     "s": 7,
+     "e": 16,
+     "name": "Bullish",
+     "visual": "One bullish candle draws in: open line at 180, wick up to 188, down to 178, body closes at 186 (cobalt). Labels pop in in that order.",
+     "text": [
+      "Bullish candle (close above open)",
+      "Open 180",
+      "High 188",
+      "Low 178",
+      "Close 186"
+     ],
+     "caption": "The question each candle answers: by the close, who won the fight, buyers or sellers?"
+    },
+    {
+     "s": 16,
+     "e": 25,
+     "name": "Bearish",
+     "visual": "Bearish candle beside it: open 186, high 188, low 178, close 180 (navy/dark).",
+     "text": [
+      "Bearish candle (close below open)",
+      "Open 186",
+      "High 188",
+      "Low 178",
+      "Close 180"
+     ],
+     "caption": "The body shows the result and the wicks show the attempts that were rejected."
+    },
+    {
+     "s": 25,
+     "e": 35,
+     "name": "Anatomy",
+     "visual": "Both candles stay; callout lines point to body, upper wick, lower wick, one at a time.",
+     "text": [
+      "Body: open to close. It shows who won the period.",
+      "Upper wick: price pushed up, sellers rejected it.",
+      "Lower wick: price pushed down, buyers rejected it."
+     ],
+     "caption": "Body: open to close. It shows who won the period."
+    }
+   ]
+  },
+  {
+   "id": "liquidity-sweeps",
+   "title": "Liquidity sweeps and smart stop-loss placement",
+   "chapter": "read/p2/liquidity-sweeps/",
+   "source": "clip-sources/liquidity-sweeps.txt",
+   "duration": 45,
+   "poster": 20,
+   "scenes": [
+    {
+     "s": 0,
+     "e": 7,
+     "name": "Title",
+     "text": [
+      "Liquidity sweeps and smart stop-loss placement"
+     ],
+     "caption": "A liquidity sweep, also called a stop hunt, is a quick move through an obvious price level that triggers clustered stop orders, then price returns back across the level."
+    },
+    {
+     "s": 7,
+     "e": 15,
+     "name": "Stops cluster",
+     "visual": "Horizontal support line labelled Support; small stop-order dots stack just below it; a few candles drift down toward it.",
+     "text": [
+      "Support",
+      "Stop orders",
+      "1",
+      "Stops cluster"
+     ],
+     "caption": "1 Obvious support. Stop orders cluster below it."
+    },
+    {
+     "s": 15,
+     "e": 23,
+     "name": "Sweep",
+     "visual": "One candle's wick stabs below support into the dots; dots flash and vanish.",
+     "text": [
+      "2",
+      "Sweep fires the stops"
+     ],
+     "caption": "2 A wick sweeps below support. The stops fire."
+    },
+    {
+     "s": 23,
+     "e": 30,
+     "name": "Reclaim",
+     "visual": "Next candle closes back above the line.",
+     "text": [
+      "3",
+      "Reclaim"
+     ],
+     "caption": "3 A candle closes back above support."
+    },
+    {
+     "s": 30,
+     "e": 37,
+     "name": "Rally",
+     "visual": "Candles climb; the path draws up.",
+     "text": [
+      "4",
+      "Reversal rally"
+     ],
+     "caption": "4 Buyers push price up in a reversal rally."
+    },
+    {
+     "s": 37,
+     "e": 45,
+     "name": "Real breakdown",
+     "visual": "Compare panel: full body closes below support, weak bounce, no reclaim (A, B, C).",
+     "text": [
+      "Real breakdown",
+      "A",
+      "Full body closes below",
+      "B",
+      "Weak bounce",
+      "C",
+      "No reclaim"
+     ],
+     "caption": "C Price never reclaims support. Sellers lead."
+    }
+   ]
+  },
+  {
+   "id": "why-1-5b",
+   "title": "Why $1.5B moves a $1T market",
+   "chapter": "read/p3/why-1-5b-moves-1t/",
+   "source": "clip-sources/why-1-5b.txt",
+   "duration": 40,
+   "poster": 19,
+   "scenes": [
+    {
+     "s": 0,
+     "e": 7,
+     "name": "Title",
+     "text": [
+      "Why $1.5B moves a $1T market"
+     ],
+     "caption": "Think of market cap as the sea. The order book is a small plate. A forced sell is a bucket of water that lands on the plate."
+    },
+    {
+     "s": 7,
+     "e": 15,
+     "name": "Sea vs plate",
+     "visual": "Very long bar for market cap; a sliver bar for bids below it (true ratio 5,000:1, so the sliver is a hairline).",
+     "text": [
+      "Market cap: about $1T. Illustrative.",
+      "Real resting bids within 2% of price: about $200M. Illustrative.",
+      "This bar is about 5,000 times shorter than the bar above."
+     ],
+     "caption": "The exchange does not sell into $1T. It sells into the few hundred million dollars of bids that wait near price."
+    },
+    {
+     "s": 15,
+     "e": 24,
+     "name": "Zoom",
+     "visual": "Zoom transition; two bars on the same new ruler: bids 200 units, forced sells 1500 units (7.5x).",
+     "text": [
+      "Zoom in. Both bars below use the same new ruler.",
+      "Real bids: $200M",
+      "Forced sells: $1.5B",
+      "7.5 times the bids"
+     ],
+     "caption": "The forced sell is far larger than the real bids. Price must fall to find more buyers."
+    },
+    {
+     "s": 24,
+     "e": 40,
+     "name": "Cascade",
+     "visual": "Four-step loop cards appear in a cycle with an arrow from 4 back to 2.",
+     "text": [
+      "1",
+      "Price reaches a pocket",
+      "BTC falls to $95,000.",
+      "25x longs reach their forced-close price.",
+      "2",
+      "Exchange sells at market",
+      "Forced sell orders of $1.5B enter the order book.",
+      "3",
+      "Thin bids run out",
+      "$200M of bids fill the first part.",
+      "Price gaps lower.",
+      "4",
+      "Next pocket triggers",
+      "At $93,800 more longs close by force.",
+      "Step 2 starts again."
+     ],
+     "caption": "Illustrative prices. The loop stops when pockets end or real buyers arrive."
+    }
+   ]
+  },
+  {
+   "id": "liquidation-heatmap",
+   "title": "How to read a liquidation heatmap",
+   "chapter": "read/p3/liquidation-heatmap/",
+   "source": "clip-sources/liquidation-heatmap.txt",
+   "duration": 50,
+   "poster": 28,
+   "scenes": [
+    {
+     "s": 0,
+     "e": 8,
+     "name": "Title",
+     "text": [
+      "How to read a liquidation heatmap"
+     ],
+     "caption": "A liquidation heatmap is a chart that estimates the price levels where many leveraged positions would close by force."
+    },
+    {
+     "s": 8,
+     "e": 22,
+     "name": "Bands",
+     "visual": "Dark heatmap panel (the only dark card). Price line at centre labelled Price: $97,000. Bands fade in at distances 1%, 2%, 4%, 10% above and below (proportional). 25x long and 50x short bands brightest (yellow), others dim.",
+     "text": [
+      "Price: $97,000",
+      "Short 10x: 10%",
+      "Short 25x: 4%",
+      "Short 50x: 2%",
+      "Short 100x: 1%",
+      "Long 100x: 1%",
+      "Long 50x: 2%",
+      "Long 25x: 4%",
+      "Long 10x: 10%",
+      "Above price: short liquidations. Forced buys.",
+      "Below price: long liquidations. Forced sells.",
+      "Illustrative"
+     ],
+     "caption": "The tool uses open interest, leverage tiers, and entry price ranges."
+    },
+    {
+     "s": 22,
+     "e": 38,
+     "name": "Path",
+     "visual": "A price path draws: drifts down to the 25x long band (1), wicks through it (2), turns up to the 50x short band (3).",
+     "text": [
+      "1",
+      "2",
+      "3",
+      "1  Price drifts toward the bright 25x long band.",
+      "2  Price sweeps the band. Forced sells run out.",
+      "3  Price turns up and reaches the 50x short band."
+     ],
+     "caption": "Price often sweeps a bright band and then turns."
+    },
+    {
+     "s": 38,
+     "e": 50,
+     "name": "Rule",
+     "visual": "Light card with the rule; a magnet icon made of simple shapes (no text inside).",
+     "text": [
+      "Treat a bright band as a magnet and not as a wall. Price can stop early or turn away.",
+      "This does not happen every time."
+     ],
+     "caption": "Wait for the sweep, then for a candle close back inside the range, then for volume. Never enter only because a band is bright."
+    }
+   ]
+  },
+  {
+   "id": "rr-breakeven",
+   "title": "Risk versus reward",
+   "chapter": "read/pb/risk-versus-reward/",
+   "source": "clip-sources/rr-breakeven.txt",
+   "duration": 45,
+   "poster": 30,
+   "scenes": [
+    {
+     "s": 0,
+     "e": 7,
+     "name": "Title",
+     "text": [
+      "Risk versus reward"
+     ],
+     "caption": "Risk plus fees must stay below the reward. Generally find 1:2 setups."
+    },
+    {
+     "s": 7,
+     "e": 21,
+     "name": "Reward bars",
+     "visual": "Four rows, $1 risk bar (navy) vs reward bar (cobalt) growing to $1, $2, $3, $5.",
+     "text": [
+      "Risk",
+      "Reward",
+      "$1",
+      "$1",
+      "1:1",
+      "$2",
+      "1:2",
+      "$3",
+      "1:3",
+      "$5",
+      "1:5",
+      "Risk + fees must stay below reward"
+     ],
+     "caption": "Risk plus fees must stay below the reward."
+    },
+    {
+     "s": 21,
+     "e": 37,
+     "name": "Breakeven",
+     "visual": "Bar chart of breakeven win rate before fees: 50% (1:1), 33.3% (1:2), 25% (1:3), 16.7% (1:5); numbers roll up; 1:2 highlighted.",
+     "text": [
+      "Breakeven win rate before fees",
+      "50%",
+      "1:1",
+      "33.3%",
+      "1:2",
+      "25%",
+      "1:3",
+      "16.7%",
+      "1:5"
+     ],
+     "caption": "The breakeven win rate before fees is 1 divided by 1 plus R. At 1:2, that rate is 33.3%."
+    },
+    {
+     "s": 37,
+     "e": 45,
+     "name": "Takeaway",
+     "visual": "Card with the takeaway lines.",
+     "text": [
+      "A 50% win rate at 1:2 is very strong. Win rate and R:R work together.",
+      "Total risk must be 1% of portfolio value."
+     ],
+     "caption": "A 50% win rate at 1:2 is very strong. Win rate and R:R work together."
+    }
+   ]
+  },
+  {
+   "id": "fib-golden-pocket",
+   "title": "Fibonacci golden pocket, live BTC lesson",
+   "chapter": "read/ll/fib-live-btc/",
+   "source": "/workspace/trading-lessons/fib-lesson/lesson.md",
+   "duration": 40,
+   "poster": 24,
+   "scenes": [
+    {
+     "s": 0,
+     "e": 6,
+     "name": "Title",
+     "text": [
+      "61.8%–65% = the \"golden pocket\", the most-watched zone"
+     ],
+     "caption": "The fib tells you WHERE to look. The candles tell you WHAT is happening."
+    },
+    {
+     "s": 6,
+     "e": 18,
+     "name": "Draw the fib",
+     "visual": "Real 15-minute candles from content/lessons/chart-data.json for 2026-12-15 11:00 to 23:45 ET. Anchor dot at the 45,850 high (13:00), drag line to the 44,100 low (19:00); fib levels draw in one by one.",
+     "text": [
+      "45,850",
+      "44,100",
+      "23.6% = 44,513",
+      "38.2% = 44,769",
+      "50% = 44,975",
+      "61.8% = 45,182",
+      "65% = 45,238",
+      "78.6% = 45,476"
+     ],
+     "caption": "Downtrend: drag the fib tool from the swing HIGH to the swing LOW. Uptrend: from the swing LOW to the swing HIGH."
+    },
+    {
+     "s": 18,
+     "e": 30,
+     "name": "Rejection",
+     "visual": "Golden pocket band (45,182 to 45,238) glows; candles after the low replay up to the 45,222 high at 23:00 and turn down.",
+     "text": [
+      "golden pocket 45,182 to 45,238",
+      "45,222"
+     ],
+     "caption": "Weaker. Rejected inside the golden pocket. Price ~44,933 at 11:45 PM"
+    },
+    {
+     "s": 30,
+     "e": 40,
+     "name": "Lower highs",
+     "visual": "Three peaks marked with a descending dashed line.",
+     "text": [
+      "Lower highs: 46,150, then 45,850, then 45,222."
+     ],
+     "caption": "Lower highs: 46,150, then 45,850, then 45,222. That is the definition of a downtrend on this timeframe."
+    }
+   ]
+  }
+ ]
+}

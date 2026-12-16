@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+A liquidity sweep, also called a stop hunt, is a quick move through an obvious price level that triggers clustered stop orders, then price returns back across the level.
+
+00:00:07.000 --> 00:00:15.000
+1 Obvious support. Stop orders cluster below it.
+
+00:00:15.000 --> 00:00:23.000
+2 A wick sweeps below support. The stops fire.
+
+00:00:23.000 --> 00:00:30.000
+3 A candle closes back above support.
+
+00:00:30.000 --> 00:00:37.000
+4 Buyers push price up in a reversal rally.
+
+00:00:37.000 --> 00:00:45.000
+C Price never reclaims support. Sellers lead.

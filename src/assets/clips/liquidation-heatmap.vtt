@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+A liquidation heatmap is a chart that estimates the price levels where many leveraged positions would close by force.
+
+00:00:08.000 --> 00:00:22.000
+The tool uses open interest, leverage tiers, and entry price ranges.
+
+00:00:22.000 --> 00:00:38.000
+Price often sweeps a bright band and then turns.
+
+00:00:38.000 --> 00:00:50.000
+Wait for the sweep, then for a candle close back inside the range, then for volume. Never enter only because a band is bright.

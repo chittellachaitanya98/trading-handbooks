@@ -1,0 +1,246 @@
+[
+  {
+    "id": "candlesticks",
+    "chapter": "p1-ch2",
+    "title": "Candlesticks and the bull vs. bear fight",
+    "duration_s": 35,
+    "afterFigure": "1.1",
+    "transcript": [
+      [
+        "Candlesticks and the bull vs. bear fight",
+        "A candlestick is one price bar for a chosen period (1 minute, 1 day, 1 week) that records four prices: the open, the high, the low and the close."
+      ],
+      [
+        "Bullish candle (close above open)",
+        "Open 180",
+        "High 188",
+        "Low 178",
+        "Close 186",
+        "The question each candle answers: by the close, who won the fight, buyers or sellers?"
+      ],
+      [
+        "Bearish candle (close below open)",
+        "Open 186",
+        "High 188",
+        "Low 178",
+        "Close 180",
+        "The body shows the result and the wicks show the attempts that were rejected."
+      ],
+      [
+        "Body: open to close. It shows who won the period.",
+        "Upper wick: price pushed up, sellers rejected it.",
+        "Lower wick: price pushed down, buyers rejected it.",
+        "Body: open to close. It shows who won the period."
+      ]
+    ]
+  },
+  {
+    "id": "liquidity-sweeps",
+    "chapter": "p2-ch7",
+    "title": "Liquidity sweeps and smart stop-loss placement",
+    "duration_s": 45,
+    "afterFigure": "2.13",
+    "transcript": [
+      [
+        "Liquidity sweeps and smart stop-loss placement",
+        "A liquidity sweep, also called a stop hunt, is a quick move through an obvious price level that triggers clustered stop orders, then price returns back across the level."
+      ],
+      [
+        "Support",
+        "Stop orders",
+        "1",
+        "Stops cluster",
+        "1 Obvious support. Stop orders cluster below it."
+      ],
+      [
+        "2",
+        "Sweep fires the stops",
+        "2 A wick sweeps below support. The stops fire."
+      ],
+      [
+        "3",
+        "Reclaim",
+        "3 A candle closes back above support."
+      ],
+      [
+        "4",
+        "Reversal rally",
+        "4 Buyers push price up in a reversal rally."
+      ],
+      [
+        "Real breakdown",
+        "A",
+        "Full body closes below",
+        "B",
+        "Weak bounce",
+        "C",
+        "No reclaim",
+        "C Price never reclaims support. Sellers lead."
+      ]
+    ]
+  },
+  {
+    "id": "why-1-5b",
+    "chapter": "p3-ch2",
+    "title": "Why $1.5B moves a $1T market",
+    "duration_s": 40,
+    "afterFigure": "3.2",
+    "transcript": [
+      [
+        "Why $1.5B moves a $1T market",
+        "Think of market cap as the sea. The order book is a small plate. A forced sell is a bucket of water that lands on the plate."
+      ],
+      [
+        "Market cap: about $1T. Illustrative.",
+        "Real resting bids within 2% of price: about $200M. Illustrative.",
+        "This bar is about 5,000 times shorter than the bar above.",
+        "The exchange does not sell into $1T. It sells into the few hundred million dollars of bids that wait near price."
+      ],
+      [
+        "Zoom in. Both bars below use the same new ruler.",
+        "Real bids: $200M",
+        "Forced sells: $1.5B",
+        "7.5 times the bids",
+        "The forced sell is far larger than the real bids. Price must fall to find more buyers."
+      ],
+      [
+        "1",
+        "Price reaches a pocket",
+        "BTC falls to $95,000.",
+        "25x longs reach their forced-close price.",
+        "2",
+        "Exchange sells at market",
+        "Forced sell orders of $1.5B enter the order book.",
+        "3",
+        "Thin bids run out",
+        "$200M of bids fill the first part.",
+        "Price gaps lower.",
+        "4",
+        "Next pocket triggers",
+        "At $93,800 more longs close by force.",
+        "Step 2 starts again.",
+        "Illustrative prices. The loop stops when pockets end or real buyers arrive."
+      ]
+    ]
+  },
+  {
+    "id": "liquidation-heatmap",
+    "chapter": "p3-ch4",
+    "title": "How to read a liquidation heatmap",
+    "duration_s": 50,
+    "afterFigure": "3.6",
+    "transcript": [
+      [
+        "How to read a liquidation heatmap",
+        "A liquidation heatmap is a chart that estimates the price levels where many leveraged positions would close by force."
+      ],
+      [
+        "Price: $97,000",
+        "Short 10x: 10%",
+        "Short 25x: 4%",
+        "Short 50x: 2%",
+        "Short 100x: 1%",
+        "Long 100x: 1%",
+        "Long 50x: 2%",
+        "Long 25x: 4%",
+        "Long 10x: 10%",
+        "Above price: short liquidations. Forced buys.",
+        "Below price: long liquidations. Forced sells.",
+        "Illustrative",
+        "The tool uses open interest, leverage tiers, and entry price ranges."
+      ],
+      [
+        "1",
+        "2",
+        "3",
+        "1  Price drifts toward the bright 25x long band.",
+        "2  Price sweeps the band. Forced sells run out.",
+        "3  Price turns up and reaches the 50x short band.",
+        "Price often sweeps a bright band and then turns."
+      ],
+      [
+        "Treat a bright band as a magnet and not as a wall. Price can stop early or turn away.",
+        "This does not happen every time.",
+        "Wait for the sweep, then for a candle close back inside the range, then for volume. Never enter only because a band is bright."
+      ]
+    ]
+  },
+  {
+    "id": "rr-breakeven",
+    "chapter": "pb-ch2",
+    "title": "Risk versus reward",
+    "duration_s": 45,
+    "afterFigure": "4.1",
+    "transcript": [
+      [
+        "Risk versus reward",
+        "Risk plus fees must stay below the reward. Generally find 1:2 setups."
+      ],
+      [
+        "Risk",
+        "Reward",
+        "$1",
+        "$1",
+        "1:1",
+        "$2",
+        "1:2",
+        "$3",
+        "1:3",
+        "$5",
+        "1:5",
+        "Risk + fees must stay below reward",
+        "Risk plus fees must stay below the reward."
+      ],
+      [
+        "Breakeven win rate before fees",
+        "50%",
+        "1:1",
+        "33.3%",
+        "1:2",
+        "25%",
+        "1:3",
+        "16.7%",
+        "1:5",
+        "The breakeven win rate before fees is 1 divided by 1 plus R. At 1:2, that rate is 33.3%."
+      ],
+      [
+        "A 50% win rate at 1:2 is very strong. Win rate and R:R work together.",
+        "Total risk must be 1% of portfolio value.",
+        "A 50% win rate at 1:2 is very strong. Win rate and R:R work together."
+      ]
+    ]
+  },
+  {
+    "id": "fib-golden-pocket",
+    "chapter": "ll-ch1",
+    "title": "Fibonacci golden pocket, live BTC lesson",
+    "duration_s": 40,
+    "afterFigure": "L.1",
+    "transcript": [
+      [
+        "61.8%–65% = the \"golden pocket\", the most-watched zone",
+        "The fib tells you WHERE to look. The candles tell you WHAT is happening."
+      ],
+      [
+        "45,850",
+        "44,100",
+        "23.6% = 44,513",
+        "38.2% = 44,769",
+        "50% = 44,975",
+        "61.8% = 45,182",
+        "65% = 45,238",
+        "78.6% = 45,476",
+        "Downtrend: drag the fib tool from the swing HIGH to the swing LOW. Uptrend: from the swing LOW to the swing HIGH."
+      ],
+      [
+        "golden pocket 45,182 to 45,238",
+        "45,222",
+        "Weaker. Rejected inside the golden pocket. Price ~44,933 at 11:45 PM"
+      ],
+      [
+        "Lower highs: 46,150, then 45,850, then 45,222.",
+        "Lower highs: 46,150, then 45,850, then 45,222. That is the definition of a downtrend on this timeframe."
+      ]
+    ]
+  }
+]

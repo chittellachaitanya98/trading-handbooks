@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+A candlestick is one price bar for a chosen period (1 minute, 1 day, 1 week) that records four prices: the open, the high, the low and the close.
+
+00:00:07.000 --> 00:00:16.000
+The question each candle answers: by the close, who won the fight, buyers or sellers?
+
+00:00:16.000 --> 00:00:25.000
+The body shows the result and the wicks show the attempts that were rejected.
+
+00:00:25.000 --> 00:00:35.000
+Body: open to close. It shows who won the period.
