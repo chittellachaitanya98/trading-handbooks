@@ -1,0 +1,52 @@
+/* Fibonacci live lesson */
+.fib-plate .fib-narrow { display: none; }
+@container (width < 670px) {
+  .fib-plate .plate-art > svg.fib-chart { display: none; }
+  .fib-plate .fib-narrow { display: block; }
+}
+.prose .table-scroll { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.prose .table-scroll:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.prose table { width: 100%; border-collapse: collapse; font: 400 15px/1.45 var(--text); min-width: 640px; }
+.prose th, .prose td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.prose thead th { font: 600 13px/1.3 var(--mono); color: var(--ink-2); }
+.prose tbody th { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.fib-toggle { display: flex; gap: 8px; margin-top: 1rem; }
+.fib-toggle button, .fib-replay button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ink-2); background: var(--card); color: var(--ink); font: 600 14px var(--display); cursor: pointer; }
+.fib-toggle button[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: var(--card); }
+.fib-readout { margin: .75rem 0 0; padding: 10px 14px; border-radius: 12px; background: var(--cobalt-soft); font: 500 16px/1.45 var(--text); color: var(--ink); }
+.fib-lab { margin: 2.5rem 0; padding: clamp(14px, 3cqi, 28px); border-radius: 20px; background: var(--card); box-shadow: 0 10px 30px rgba(20, 33, 61, .08); }
+.fib-steps { padding-left: 1.4rem; }
+.fib-steps .hint, .fib-panel .hint, .step-help { color: var(--ink-2); font-size: 15px; }
+.fib-ui { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr); gap: 20px; align-items: start; }
+.fib-chart-box { min-width: 0; background: var(--base); border-radius: 14px; padding: 6px; }
+.fib-chart-box svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.fib-chart-box text { font-family: var(--mono); }
+.fib-chart-box .anchor { cursor: grab; }
+.fib-chart-box .anchor.armed .ring { animation: fib-pulse 1.6s ease-in-out infinite; }
+.fib-chart-box .anchor:focus-visible .ring { stroke-width: 4; }
+@keyframes fib-pulse { 50% { r: 11; opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .fib-chart-box .anchor.armed .ring { animation: none; } }
+.fib-panel { display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.45; }
+.fib-panel .label { color: var(--cobalt); font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.fib-panel h4 { margin: 4px 0 8px; font: 750 26px/1.15 var(--display); }
+.fib-panel p { margin: 0 0 8px; }
+.fib-panel .note { color: var(--ink-2); }
+.fib-panel .controls { display: flex; gap: 10px; margin-top: 6px; }
+.fib-panel .controls button { min-height: 44px; min-width: 88px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ink-2); background: var(--card); color: var(--ink); font: 600 15px var(--display); cursor: pointer; }
+.fib-panel .controls .primary { background: var(--cobalt); border-color: var(--cobalt); color: var(--card); }
+.fib-panel .controls button[aria-disabled="true"] { opacity: .45; }
+.fib-replay { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.fib-replay label { display: grid; gap: 4px; font: 500 14px var(--display); color: var(--ink-2); flex: 1 1 160px; }
+.fib-replay input { width: 100%; height: 32px; accent-color: var(--cobalt); }
+.fib-ui .timeline { grid-column: 1 / -1; display: flex; justify-content: center; gap: 14px; }
+.fib-ui .timeline button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; cursor: pointer; color: var(--ink); }
+.fib-ui .timeline span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--ink-2); font: 600 14px var(--mono); }
+.fib-ui .timeline .passed span { color: var(--cobalt); background: var(--cobalt-soft); border-color: currentColor; }
+.fib-ui .timeline [aria-current] span { color: var(--card); background: var(--cobalt); border-color: var(--cobalt); box-shadow: 0 0 0 5px var(--cobalt-soft); }
+.fib-ui .step-help { grid-column: 1 / -1; text-align: center; margin: 0; }
+.fib-ui { grid-template-columns: minmax(0, 1fr); }
+.fib-panel { max-width: 44rem; }
+.fib-ui .step-panel, .fib-panel .controls { }
+.section-mark { color: var(--cobalt); font-size: 10px; }
+.fib-plate .plate-art > svg.fib-chart, .fib-plate .fib-narrow svg { max-width: 100%; }
+.section-mark { font-size: 12px; }

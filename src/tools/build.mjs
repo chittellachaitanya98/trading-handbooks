@@ -87,6 +87,7 @@ for (const book of books) {
 }
 
 const published = books.flatMap(b => b.chapters);
+const volumes = books.filter(b => b.kind !== 'section');
 const rules = (await json('content/golden-rules.json')).rules;
 const terms = (await json('content/glossary.json')).terms;
 for (const item of terms) {
@@ -140,8 +141,8 @@ await output('.nojekyll', '');
 await output('404.html', await read('_templates/404.html'));
 await render('index.html', 'index', {
   CHAPTERS: published.length,
-  COUNT: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][books.length] ?? books.length,
-  VOLUMES: books.map(b => `<li><span class="roman">${escape(b.roman)}</span><span>${escape(b.title)}</span></li>`).join('\n'),
+  COUNT: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][volumes.length] ?? volumes.length,
+  VOLUMES: volumes.map(b => `<li><span class="roman">${escape(b.roman)}</span><span>${escape(b.title)}</span></li>`).join('\n'),
   META: escape(books.find(b => b.pageMeta)?.pageMeta ?? ''),
 });
 await render('contents/index.html', 'reference', { TITLE: 'Contents', ID: 'contents', BODY: tree(books, '../', null, true) });
@@ -149,6 +150,10 @@ await render('glossary/index.html', 'reference', { TITLE: 'Glossary', ID: 'gloss
 for (const [i, c] of published.entries()) {
   await render(c.href, 'chapter', {
     ID: c.id, TITLE: escape(c.title), TITLE_ID: c.titleId, BOOK: escape(c.book.title),
+    CRUMB: c.book.kind === 'section' ? escape(c.book.label ?? c.book.title) : 'Book ' + escape(c.book.roman) + ' · ' + escape(c.book.title),
+    SECTION: c.book.kind === 'section' ? escape(c.book.label ?? c.book.title) : 'Book ' + escape(c.book.roman),
+    DESC: escape(c.book.kind === 'section' ? `${c.title} from ${c.book.label ?? c.book.title} of The Trading Handbooks.` : `${c.title} from Book ${c.book.roman} of The Trading Handbooks.`),
+    LESSON_JS: c.book.key === 'll' ? '<script defer src="../../../assets/js/fib-lesson.js"></script>' : '',
     ROMAN: escape(c.book.roman), KEY: c.book.key, BODY: c.html,
     PLAYBOOK: c.html.includes('data-playbook=') ? '<script defer src="../../../assets/js/playbook.js"></script>' : '',
     HEADING: c.title !== c.heading

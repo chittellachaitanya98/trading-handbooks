@@ -1,6 +1,7 @@
+export const sectionName = book => book.kind === 'section' ? e(book.label ?? book.title) : 'Book ' + e(book.roman);
 import { escape as e, slug } from '../tools/chapter.mjs';
 
-const roman = book => `<span class="roman"><span class="volume-label">Volume </span>${e(book.roman)}</span>`;
+const roman = book => book.kind === 'section' ? `<span class="roman section-mark" aria-hidden="true">●</span>` : `<span class="roman"><span class="volume-label">Volume </span>${e(book.roman)}</span>`;
 const progress = id => `<span class="progress" aria-hidden="true"><span data-progress="${id}"></span></span>`;
 
 function row(chapter, prefix, current, full) {
@@ -48,7 +49,7 @@ export function pager(prev, next) {
   function card(c, direction, rel) {
     if (!c) return '';
     return `<a rel="${rel}" href="../../../${c.href}"><span class="label">${direction}</span>
-      <span class="book-name">Book ${e(c.book.roman)} · ${e(c.book.title)}</span>
+      <span class="book-name">${c.book.kind === 'section' ? e(c.book.label ?? c.book.title) : sectionName(c.book) + ' · ' + e(c.book.title)}</span>
       <span>${e(c.title)}</span></a>`;
   }
   return `<nav class="pager" aria-label="Chapters">${card(prev, '← Previous', 'prev')}${card(next, 'Next →', 'next')}</nav>`;
@@ -78,7 +79,7 @@ export function glossary(books, terms) {
       ? `${e(item.emphasis)}<details><summary>Full sentence</summary>${e(item.definition)}</details>`
       : e(item.definition);
     return `<div id="${slug(item.term)}"><dt>${e(item.term)}</dt><dd>${item.context ? `<p>${e(item.context)}</p>` : ''}${definition}
-      <a href="../${href}">Book ${e(book.roman)} · ${e(chapter.title)}</a></dd></div>`;
+      <a href="../${href}">${book.kind === 'section' ? e(book.label ?? book.title) : 'Book ' + e(book.roman)} · ${e(chapter.title)}</a></dd></div>`;
   }).join('\n');
   return `<label class="label" hidden>Filter glossary<input type="search" autocomplete="off"></label>
     <dl>${entries}</dl><p role="status"></p>`;

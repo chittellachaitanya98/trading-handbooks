@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{TITLE}} — The Trading Handbooks</title>
-  <meta name="description" content="{{TITLE}} from Book {{ROMAN}} of The Trading Handbooks.">
+  <meta name="description" content="{{DESC}}">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F5F1">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1320">
   <link rel="icon" href="data:,">
@@ -18,6 +18,8 @@
   {{PLAYBOOK}}
   <script defer src="{{PREFIX}}assets/js/plates.js"></script>
   <script defer src="{{PREFIX}}assets/js/book.js"></script>
+  <link rel="stylesheet" href="{{PREFIX}}assets/css/fib.css">
+  {{LESSON_JS}}
 </head>
 <body class="reader" data-chapter="{{ID}}">
   <a class="skip-link" href="#chapter">Skip to chapter</a>
@@ -28,7 +30,7 @@
       </svg>
     </button>
     <noscript><a href="{{PREFIX}}contents/index.html">Contents</a></noscript>
-    <span class="folio">Book {{ROMAN}} · {{TITLE}}</span>
+    <span class="folio">{{SECTION}} · {{TITLE}}</span>
     <span class="progress" aria-hidden="true"><span data-progress="{{ID}}"></span></span>
   </header>
   <dialog id="drawer" aria-label="Contents"></dialog>
@@ -42,13 +44,13 @@
   </nav>
   <main id="chapter" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Breadcrumbs">
-      <a href="{{PREFIX}}contents/index.html#book-{{KEY}}">Book {{ROMAN}} · {{BOOK}}</a>
+      <a href="{{PREFIX}}contents/index.html#book-{{KEY}}">{{CRUMB}}</a>
       <span aria-hidden="true">›</span><span aria-current="page">{{TITLE}}</span>
     </nav>
     {{OUTLINE}}
     <article>
       <header class="opener">
-        <p class="label">Book {{ROMAN}}{{CHAPTER_LABEL}}</p>
+        <p class="label">{{SECTION}}{{CHAPTER_LABEL}}</p>
         {{NUMERAL}}
         <h1 id="{{TITLE_ID}}">{{HEADING}}</h1>
       </header>

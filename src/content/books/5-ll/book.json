@@ -1,0 +1,17 @@
+{
+ "key": "ll",
+ "order": 5,
+ "roman": "",
+ "kind": "section",
+ "label": "Live lessons",
+ "title": "Live lessons",
+ "source": "/workspace/trading-lessons/fib-lesson/lesson.md",
+ "chapters": [
+  {
+   "id": "ll-ch1",
+   "n": 1,
+   "title": "Fibonacci Levels + Price Action — Live BTC Lesson (Dec 15, 2026)",
+   "file": "chapters/01-fib-live-btc.html"
+  }
+ ]
+}

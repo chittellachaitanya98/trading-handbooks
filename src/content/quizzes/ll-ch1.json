@@ -1,0 +1,52 @@
+{
+ "chapter": "ll-ch1",
+ "questions": [
+  {
+   "q": "Which retracement zone is the \"golden pocket\"?",
+   "options": [
+    "61.8%–65%",
+    "23.6%",
+    "78.6%"
+   ],
+   "answer": 0,
+   "quote": "61.8%–65% = the \"golden pocket\", the most-watched zone"
+  },
+  {
+   "q": "In a downtrend, where do you drag the fib tool from and to?",
+   "options": [
+    "from the swing LOW to the swing HIGH",
+    "from the swing HIGH to the swing LOW"
+   ],
+   "answer": 1,
+   "quote": "Downtrend: drag the fib tool from the swing HIGH to the swing LOW. Uptrend: from the swing LOW to the swing HIGH."
+  },
+  {
+   "q": "The fib tells you WHERE to look. What tells you WHAT is happening?",
+   "options": [
+    "The candles",
+    "Extensions"
+   ],
+   "answer": 0,
+   "quote": "The fib tells you WHERE to look. The candles tell you WHAT is happening."
+  },
+  {
+   "q": "What did the afternoon bounce do inside the golden pocket?",
+   "options": [
+    "Rejected",
+    "Acceptance"
+   ],
+   "answer": 0,
+   "quote": "Weaker. Rejected inside the golden pocket."
+  },
+  {
+   "q": "What shows that sellers are in control until price reclaims the last lower high?",
+   "options": [
+    "Shrinking bounces + lower highs",
+    "flat/higher lows",
+    "a tightening range"
+   ],
+   "answer": 0,
+   "quote": "Shrinking bounces + lower highs = sellers in control until price reclaims the last lower high."
+  }
+ ]
+}

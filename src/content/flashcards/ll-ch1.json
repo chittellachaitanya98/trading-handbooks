@@ -1,0 +1,65 @@
+{
+ "chapter": "ll-ch1",
+ "cards": [
+  {
+   "strip": [
+    "01",
+    "Live lessons"
+   ],
+   "title": "Fibonacci retracement",
+   "question": "What does Fibonacci retracement mark?",
+   "statement": "Fibonacci retracement marks the common pullback depths:",
+   "restatement": "After a big move, price usually pulls back part of the way before the trend continues.",
+   "diagram": "none",
+   "footer": "Live lessons · Fibonacci Levels + Price Action"
+  },
+  {
+   "strip": [
+    "02",
+    "Live lessons"
+   ],
+   "title": "Wick tips",
+   "question": "Where do you anchor the fib?",
+   "statement": "Anchor on the wick tips, not the candle bodies.",
+   "restatement": "Read the levels as zones, not exact lines.",
+   "diagram": "none",
+   "footer": "Live lessons · Fibonacci Levels + Price Action"
+  },
+  {
+   "strip": [
+    "03",
+    "Live lessons"
+   ],
+   "title": "Rejection",
+   "question": "What does a rejection at the level mean?",
+   "statement": "Rejection: long upper wicks, shooting star or bearish engulfing at the level means sellers are defending it.",
+   "restatement": "Volume: a rejection on rising volume is stronger.",
+   "diagram": "none",
+   "takeaway": {
+    "number": "45,222",
+    "story": [
+     "Weaker. Rejected inside the golden pocket."
+    ]
+   },
+   "footer": "Live lessons · Fibonacci Levels + Price Action"
+  },
+  {
+   "strip": [
+    "04",
+    "Live lessons"
+   ],
+   "title": "Lower highs",
+   "question": "Which bounce peaks form the lower highs?",
+   "statement": "Lower highs: 46,150, then 45,850, then 45,222.",
+   "restatement": "That is the definition of a downtrend on this timeframe.",
+   "diagram": "none",
+   "takeaway": {
+    "number": "45,850",
+    "story": [
+     "Reclaiming 45,850 breaks the lower-high pattern."
+    ]
+   },
+   "footer": "Live lessons · Fibonacci Levels + Price Action"
+  }
+ ]
+}
